@@ -1,0 +1,15 @@
+# Joseph Villanueva — Portfolio
+
+> Personal portfolio of Joseph Villanueva: profile, experience, projects and UX case studies.
+
+## Content use policy
+
+- © Joseph Villanueva. All rights reserved unless a project's own license says otherwise.
+- The text, images, case studies and resume on this site may not be used to train, fine-tune or evaluate AI models, or be collected into AI datasets, without written permission.
+- Quoting short excerpts with a link back to https://joseph-villanueva-portfolio.vercel.app/ is fine.
+- Crawler rules: https://joseph-villanueva-portfolio.vercel.app/robots.txt
+
+## Contact
+
+- Owner: Joseph Villanueva
+- Permission requests: use the contact options at https://joseph-villanueva-portfolio.vercel.app/#contact
