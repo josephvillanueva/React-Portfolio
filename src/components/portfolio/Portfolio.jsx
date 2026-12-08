@@ -182,7 +182,7 @@ const projects = [
       "An operator console for parking lots with several entrances. It parks each vehicle in the closest open slot that fits its size and charges by time parked, with a flat first three hours, hourly rates by slot size, a daily rate and continuous stays.",
     architecture: {
       src: SLOTWISE_ARCH,
-      alt: "Next.js pages call the GraphQL endpoint through Apollo Client. Apollo Server 5 checks the signed session cookie, and TypeGraphQL resolvers validate input, run nearest-fit slot allocation and the fee rules, and store lots, entrances, slots, distances, vehicles and operators in PostgreSQL through TypeORM.",
+      alt: "Next.js pages call the GraphQL endpoint through Apollo Client. Apollo Server 5 checks the session cookie and validated config, and thin resolvers call a ParkingService that runs each command in one transaction with slot rows locked. Allocation and fee rules live in a pure domain layer, and TypeORM adapters with versioned migrations store the data in PostgreSQL.",
     },
     tech: [
       "Next.js 15",
@@ -205,7 +205,7 @@ const projects = [
       "A room inventory for small hotels. Add, edit and remove rooms with validated rates and capacity, filter by type and availability, search by room number, and see totals at a glance. Data stays in the browser.",
     architecture: {
       src: ROOMLEDGER_ARCH,
-      alt: "Standalone Angular components send actions to a signal-based RoomService, which enforces unique room numbers, derives filters and counts, and saves the inventory to localStorage with sample rooms on first visit.",
+      alt: "OnPush Angular components talk to a signal-based RoomStore, which uses pure domain functions for rules, filters and counts, and saves through a storage port with a versioned key, a localStorage adapter with an in-memory fallback, and a backup of corrupt data.",
     },
     tech: [
       "Angular 22",
@@ -225,7 +225,7 @@ const projects = [
       "A posts board with an Angular client and an Express and MongoDB REST API. Posts can be created, edited, deleted and paged, with validation on both ends and one consistent JSON error format.",
     architecture: {
       src: INKWELL_ARCH,
-      alt: "Angular components call a PostsService that sends REST requests to an Express 5 API with Helmet, restricted CORS and a body size limit. Zod validates input, the posts router uses a repository interface, and the Mongoose implementation stores posts in MongoDB while tests use an in-memory implementation.",
+      alt: "Angular pages use a signal list store and a typed PostsApi with an error interceptor to call an Express 5 API with Helmet, CORS, rate limits, request ids and timeouts. A Zod-validated router calls a PostsService over a repository interface backed by Mongoose, with an in-memory twin for tests. A shared package holds the Post contract and validation limits for both sides.",
     },
     tech: [
       "Angular 22",
