@@ -17,6 +17,9 @@ import BAYAD from "../../assets/bayad.jpg";
 import GALAW from "../../assets/galaw-preview.webp";
 import NWG_GUIDE from "../../assets/nwg-guide-preview.webp";
 import DESENSITIZER from "../../assets/desensitizer-preview.svg";
+import SLOTWISE from "../../assets/slotwise-preview.svg";
+import ROOMLEDGER from "../../assets/roomledger.jpg";
+import INKWELL from "../../assets/inkwell.jpg";
 import BACKLOG_BOARD_ARCH from "../../assets/architecture/backlog-board.svg";
 import OBJECT_DETECTOR_ARCH from "../../assets/architecture/ai-object-detector.svg";
 import GIPHY_CLONE_ARCH from "../../assets/architecture/giphy-clone.svg";
@@ -26,6 +29,9 @@ import FRAUD_MASTER_ARCH from "../../assets/architecture/fraud-master.svg";
 import KAIN_EVERYONE_ARCH from "../../assets/architecture/kain-everyone.svg";
 import BAYAD_ARCH from "../../assets/architecture/bayad.svg";
 import GALAW_ARCH from "../../assets/architecture/galaw.svg";
+import SLOTWISE_ARCH from "../../assets/architecture/slotwise.svg";
+import ROOMLEDGER_ARCH from "../../assets/architecture/roomledger.svg";
+import INKWELL_ARCH from "../../assets/architecture/inkwell.svg";
 import SectionHeader from "../sectionHeader/SectionHeader";
 
 const projects = [
@@ -164,6 +170,72 @@ const projects = [
       "AT & Finisher Calculators",
       "Moveset Maker",
       "Community Voting & Comments",
+    ],
+  },
+  {
+    id: 13,
+    image: SLOTWISE,
+    imageAlt: "Synthetic Slotwise illustration of a lot with three entrances, sized slots, a highlighted nearest-fit slot and a fee preview, not a screenshot",
+    title: "Slotwise: Parking Lot Allocation & Fees",
+    github: "https://github.com/josephvillanueva/slotwise",
+    description:
+      "An operator console for parking lots with several entrances. It parks each vehicle in the closest open slot that fits its size and charges by time parked, with a flat first three hours, hourly rates by slot size, a daily rate and continuous stays.",
+    architecture: {
+      src: SLOTWISE_ARCH,
+      alt: "Next.js pages call the GraphQL endpoint through Apollo Client. Apollo Server 5 checks the signed session cookie, and TypeGraphQL resolvers validate input, run nearest-fit slot allocation and the fee rules, and store lots, entrances, slots, distances, vehicles and operators in PostgreSQL through TypeORM.",
+    },
+    tech: [
+      "Next.js 15",
+      "TypeScript",
+      "GraphQL (Apollo Server 5)",
+      "TypeGraphQL",
+      "TypeORM",
+      "PostgreSQL",
+      "Chakra UI",
+      "Vitest",
+    ],
+  },
+  {
+    id: 14,
+    image: ROOMLEDGER,
+    imageAlt: "Roomledger screenshot with summary counts, room filters and a table of rooms with rates, capacity, amenities and status",
+    title: "Roomledger: Hotel Room Inventory",
+    github: "https://github.com/josephvillanueva/roomledger",
+    description:
+      "A room inventory for small hotels. Add, edit and remove rooms with validated rates and capacity, filter by type and availability, search by room number, and see totals at a glance. Data stays in the browser.",
+    architecture: {
+      src: ROOMLEDGER_ARCH,
+      alt: "Standalone Angular components send actions to a signal-based RoomService, which enforces unique room numbers, derives filters and counts, and saves the inventory to localStorage with sample rooms on first visit.",
+    },
+    tech: [
+      "Angular 22",
+      "TypeScript",
+      "Signals",
+      "Reactive Forms",
+      "Vitest",
+    ],
+  },
+  {
+    id: 15,
+    image: INKWELL,
+    imageAlt: "Inkwell screenshot showing the latest posts as cards with edit and delete actions",
+    title: "Inkwell: Posts Board on the MEAN Stack",
+    github: "https://github.com/josephvillanueva/inkwell",
+    description:
+      "A posts board with an Angular client and an Express and MongoDB REST API. Posts can be created, edited, deleted and paged, with validation on both ends and one consistent JSON error format.",
+    architecture: {
+      src: INKWELL_ARCH,
+      alt: "Angular components call a PostsService that sends REST requests to an Express 5 API with Helmet, restricted CORS and a body size limit. Zod validates input, the posts router uses a repository interface, and the Mongoose implementation stores posts in MongoDB while tests use an in-memory implementation.",
+    },
+    tech: [
+      "Angular 22",
+      "Angular Material",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Mongoose",
+      "Zod",
+      "Vitest",
     ],
   },
   {
