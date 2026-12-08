@@ -4,6 +4,7 @@ import BAYAD from "../../assets/bayad.jpg";
 import SPEND from "../../assets/spend-master.jpg";
 import FRAUD from "../../assets/fraud-master.jpg";
 import DESENSITIZER from "../../assets/desensitizer-preview.svg";
+import ENGINEERING from "../../assets/engineering-case-study.jpg";
 import SectionHeader from "../sectionHeader/SectionHeader";
 
 // Case-study narratives describe observable product features and the decisions
@@ -208,6 +209,59 @@ const caseStudies = [
     next:
       "Test whether reviewers understand why a case was flagged and can override or investigate a recommendation appropriately.",
   },
+  {
+    number: "05",
+    id: "engineering-case-study",
+    category: "Software architecture · Full-stack engineering",
+    title: "Slotwise, Roomledger & Inkwell",
+    subtitle: "Three small products held to one production engineering standard.",
+    problemLine:
+      "When business rules live inside resolvers, components or route handlers, they can only be tested by running the whole stack, and they drift between client and server.",
+    solutionLine:
+      "Each product keeps its rules in plain, tested code, puts storage behind an interface, validates every boundary and gates every pull request.",
+    image: ENGINEERING,
+    alt: "Slotwise illustration with Roomledger and Inkwell screenshots under the heading Three products, one engineering standard",
+    links: [
+      { label: "Slotwise source", url: "https://github.com/josephvillanueva/slotwise" },
+      { label: "Roomledger source", url: "https://github.com/josephvillanueva/roomledger" },
+      { label: "Inkwell source", url: "https://github.com/josephvillanueva/inkwell" },
+    ],
+    format: "Source-based engineering walkthrough",
+    audience: "Parking operators, small hotel front desks, and writers publishing short posts",
+    scope: "Domain modeling · Concurrency · Data contracts · Automated testing · CI",
+    challenge:
+      "Each product has rules that cost money or trust when they are wrong: a parking fee, a slot given to two cars, a room list lost after a bad save, an API that leaks a database error. Rules buried in framework code are slow to test and easy to break when the framework changes.",
+    goal:
+      "Keep the rules in plain code that tests can run in milliseconds, make every boundary explicit (GraphQL, REST, browser storage, the database), and fail safely and visibly when something outside the app misbehaves.",
+    flow: [
+      "Model rules as pure functions",
+      "Put storage behind a port",
+      "Validate at every boundary",
+      "Fail safely and visibly",
+      "Gate every pull request",
+    ],
+    decisions: [
+      {
+        title: "Keep business rules framework-free",
+        detail:
+          "Slotwise's nearest-fit allocation and fee rules, and Roomledger's room rules and counts, are pure functions with no framework imports. Inkwell's limits live in one shared package used by the client form, the Zod schemas and the Mongoose schema, so they cannot drift. Isolating the fee rules exposed a real billing bug, where a car returning after more than an hour was charged as a continuing stay, and it is now fixed and covered by tests.",
+      },
+      {
+        title: "Design for concurrency and bad data",
+        detail:
+          "Slotwise parks and checks out in one transaction with the chosen slot row locked, so two requests cannot take the same slot, and lot creation is atomic. Roomledger validates stored data on load, migrates older versions and backs up corrupt data instead of crashing. Inkwell retries its database connection with backoff, separates liveness from readiness, and applies request timeouts and write rate limits.",
+      },
+      {
+        title: "Test without infrastructure",
+        detail:
+          "Persistence sits behind interfaces with in-memory implementations of the same contract, so 393 tests across the three repositories run without a database. Strict TypeScript, type-aware linting, GitHub Actions and CircleCI run on every pull request, and each repository records its decisions in an architecture document and ADRs.",
+      },
+    ],
+    outcome:
+      "Three documented repositories with layered architecture, strict typing and 393 automated tests (145 Slotwise, 107 Roomledger, 141 Inkwell). Dependency alerts were cleared by replacing end-of-life test and lint tooling (Karma, Jest 29, ESLint 8) rather than dismissing them.",
+    next:
+      "Run Slotwise's transactions, row locks and first migration against a real PostgreSQL, add CI integration tests for Inkwell's Mongoose repository against a disposable database, and load-test concurrent parking to confirm a slot is never assigned twice.",
+  },
 ];
 
 const UXCaseStudies = () => (
@@ -350,6 +404,17 @@ const UXCaseStudies = () => (
               >
                 {study.linkLabel} ↗
               </a>}
+              {study.links?.map((link, linkIndex) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkIndex === 0 ? "btn btn-primary" : "btn"}
+                >
+                  {link.label} ↗
+                </a>
+              ))}
               {study.status && <p className="ux_case_category">{study.status}</p>}
               <a href="#contact" className="ux_case_contact_link">
                 Discuss this project →
