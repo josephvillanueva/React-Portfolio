@@ -178,7 +178,7 @@ const projects = [
   {
     id: 13,
     image: SLOTWISE,
-    imageAlt: "Slotwise screenshot of a parking lot with three entrances, showing vacant slots in green and parked vehicles in red",
+    imageAlt: "Slotwise screenshot of a parking lot seen from above, with parked cars in their bays and the nearest open slot highlighted in yellow",
     title: "Slotwise: Parking Lot Allocation & Fees",
     github: "https://github.com/josephvillanueva/slotwise",
     description:
