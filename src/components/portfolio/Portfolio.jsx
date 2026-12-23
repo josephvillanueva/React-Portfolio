@@ -12,12 +12,12 @@ import RECIPE_RANDOMIZER from "../../assets/recipe-randomizer.jpg";
 import BACKLOG_BOARD from "../../assets/backlog-board.jpg";
 import SPEND_MASTER from "../../assets/spend-master.jpg";
 import FRAUD_MASTER from "../../assets/fraud-master.jpg";
-import KAIN_EVERYONE from "../../assets/kain-everyone.jpg";
-import BAYAD from "../../assets/bayad.jpg";
+import KAIN_EVERYONE from "../../assets/kain-everyone-screens.webp";
+import BAYAD from "../../assets/bayad-screens.webp";
 import GALAW from "../../assets/galaw-preview.webp";
 import NWG_GUIDE from "../../assets/nwg-guide-preview.webp";
-import DESENSITIZER from "../../assets/desensitizer-preview.svg";
-import SLOTWISE from "../../assets/slotwise-preview.svg";
+import DESENSITIZER from "../../assets/desensitizer-screen.webp";
+import SLOTWISE from "../../assets/slotwise-screen.webp";
 import ROOMLEDGER from "../../assets/roomledger.jpg";
 import INKWELL from "../../assets/inkwell.jpg";
 import BACKLOG_BOARD_ARCH from "../../assets/architecture/backlog-board.svg";
@@ -38,7 +38,7 @@ const projects = [
   {
     id: 12,
     image: DESENSITIZER,
-    imageAlt: "Synthetic Desensitizer illustration with replacement tokens and readable business rules, not a document screenshot",
+    imageAlt: "Desensitizer screenshot with made-up findings: names and organizations listed with a decision, confidence and replacement token",
     title: "Desensitizer: Local Document Privacy & AI Governance",
     github: "https://github.com/josephvillanueva/Desensitizer",
     description:
@@ -57,6 +57,7 @@ const projects = [
   {
     id: 9,
     image: BAYAD,
+    imageAlt: "Three Bayad phone screens with sample data: a group and its members, the balance summary, and spending by category",
     title: "Bayad: Split Bills, Track Money and Settle Up",
     // The code lives in a private repository, so the card has no View Code
     // button.
@@ -115,6 +116,7 @@ const projects = [
   {
     id: 10,
     image: GALAW,
+    imageAlt: "Galaw Today screen with the daily workout card, weekly progress and morning routine",
     title: "Galaw: Fitness, Fasting and Accountability on Your Phone",
     // The code lives in a private repository, so the card links only to the app.
     demo: "https://galaw-na.vercel.app/",
@@ -139,6 +141,7 @@ const projects = [
   {
     id: 8,
     image: KAIN_EVERYONE,
+    imageAlt: "Three Kain @everyone phone screens with sample data: a lunch group poll, the ranch of shared QR codes, and the games list",
     title: "Kain @everyone: Lunch QRs, Polls and Games",
     // The code lives in a private repository, so the card links only to the app.
     demo: "https://kain-everyone.vercel.app/",
@@ -175,7 +178,7 @@ const projects = [
   {
     id: 13,
     image: SLOTWISE,
-    imageAlt: "Synthetic Slotwise illustration of a lot with three entrances, sized slots, a highlighted nearest-fit slot and a fee preview, not a screenshot",
+    imageAlt: "Slotwise screenshot of a parking lot with three entrances, showing vacant slots in green and parked vehicles in red",
     title: "Slotwise: Parking Lot Allocation & Fees",
     github: "https://github.com/josephvillanueva/slotwise",
     description:

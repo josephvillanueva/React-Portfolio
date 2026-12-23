@@ -6,6 +6,12 @@ import { FaSms } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 import SectionHeader from "../sectionHeader/SectionHeader";
 
+const OPTIONS = [
+  { Icon: MdOutlineEmail, label: "Email me", value: "josephgvillanueva24@gmail.com", href: "mailto:josephgvillanueva24@gmail.com" },
+  { Icon: RiMessengerLine, label: "Message me on Messenger", value: "Joseph G. Villanueva", href: "https://m.me/bracezz/", external: true },
+  { Icon: FaSms, label: "Text me", value: "+63 917 527 0524", href: "sms:+639175270524" },
+];
+
 function Contact() {
   const form = useRef();
   // idle | sending | sent | error. The form only clears on success, so a failed
@@ -38,33 +44,28 @@ function Contact() {
         lead="Open to Product Owner conversations."
       />
       <div className="container contact_container">
-        <div className="contact_options">
-          <article className="contact_option">
-            <MdOutlineEmail className="contact_option_icon" />
-            <h3>Email</h3>
-            <p className="contact_option_value">josephgvillanueva24@gmail.com</p>
-            <a href="mailto:josephgvillanueva24@gmail.com">Send an email</a>
-          </article>
-          <article className="contact_option">
-            <RiMessengerLine className="contact_option_icon" />
-            <h3>Messenger</h3>
-            <p className="contact_option_value">Joseph G. Villanueva</p>
-            <a href="https://m.me/bracezz/" target="_blank" rel="noreferrer">
-              Send a message
-            </a>
-          </article>
-          <article className="contact_option">
-            <FaSms className="contact_option_icon" />
-            <h3>Phone Number</h3>
-            <p className="contact_option_value">+63 917 527 0524</p>
-            <p>Send a text!</p>
-          </article>
-        </div>
-        <form ref={form} onSubmit={sendEmail}>
+        <ul className="contact_options">
+          {OPTIONS.map(({ Icon, label, value, href, external }) => (
+            <li key={label}>
+              <a
+                className="contact_option"
+                href={href}
+                {...(external && { target: "_blank", rel: "noreferrer" })}
+              >
+                <Icon className="contact_option_icon" aria-hidden="true" />
+                <span>
+                  <span className="contact_option_label">{label}</span>
+                  <span className="contact_option_value">{value}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <form ref={form} onSubmit={sendEmail} className="contact_form">
           <input
             type="text"
             name="name"
-            placeholder="Your Full Name"
+            placeholder="Your full name"
             aria-label="Your full name"
             autoComplete="name"
             required
@@ -72,7 +73,7 @@ function Contact() {
           <input
             type="email"
             name="email"
-            placeholder="Your Email"
+            placeholder="Your email"
             aria-label="Your email"
             autoComplete="email"
             required
@@ -80,8 +81,8 @@ function Contact() {
           <textarea
             name="message"
             cols="30"
-            rows="10"
-            placeholder="Your Message"
+            rows="6"
+            placeholder="Your message"
             aria-label="Your message"
             required
           ></textarea>
@@ -90,7 +91,7 @@ function Contact() {
             className="btn btn-primary"
             disabled={status === "sending"}
           >
-            {status === "sending" ? "Sending…" : "Send Message"}
+            {status === "sending" ? "Sending…" : "Send message"}
           </button>
           <p
             className={`contact_status contact_status-${status}`}

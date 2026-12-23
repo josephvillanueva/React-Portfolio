@@ -1,9 +1,9 @@
 import React from "react";
 import "./uxCaseStudies.css";
-import BAYAD from "../../assets/bayad.jpg";
+import BAYAD from "../../assets/bayad-screens.webp";
 import SPEND from "../../assets/spend-master.jpg";
 import FRAUD from "../../assets/fraud-master.jpg";
-import DESENSITIZER from "../../assets/desensitizer-preview.svg";
+import DESENSITIZER from "../../assets/desensitizer-screen.webp";
 import ENGINEERING from "../../assets/engineering-case-study.jpg";
 import SectionHeader from "../sectionHeader/SectionHeader";
 
@@ -22,7 +22,7 @@ const caseStudies = [
     solutionLine:
       "A local workflow suggests identifying spans, lets the analyst decide, and checks the protected copy before release.",
     image: DESENSITIZER,
-    alt: "Synthetic Desensitizer product illustration showing replacement tokens and readable business rules, with no real document data",
+    alt: "Desensitizer screenshot with made-up findings, each with a decision, confidence and replacement token",
     url: "https://github.com/josephvillanueva/Desensitizer",
     linkLabel: "Explore the source",
     status: "Experimental Windows applications. Not an anonymity or compliance guarantee.",
@@ -220,7 +220,7 @@ const caseStudies = [
     solutionLine:
       "Each product keeps its rules in plain, tested code, puts storage behind an interface, validates every boundary and gates every pull request.",
     image: ENGINEERING,
-    alt: "Slotwise illustration with Roomledger and Inkwell screenshots under the heading Three products, one engineering standard",
+    alt: "Slotwise, Roomledger and Inkwell screenshots under the heading Three products, one engineering standard",
     links: [
       { label: "Slotwise source", url: "https://github.com/josephvillanueva/slotwise" },
     ],
