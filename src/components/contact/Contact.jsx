@@ -14,12 +14,19 @@ const OPTIONS = [
 
 function Contact() {
   const form = useRef();
-  // idle | sending | sent | error. The form only clears on success, so a failed
+  // idle | sending | sent | error | blank. The form only clears on success, so a failed
   // send never throws away what the visitor typed.
   const [status, setStatus] = useState("idle");
 
   const sendEmail = (e) => {
     e.preventDefault();
+    // "required" accepts spaces, so check for real text too.
+    const blank = [...form.current.querySelectorAll("[required]")].find((field) => !field.value.trim());
+    if (blank) {
+      setStatus("blank");
+      blank.focus();
+      return;
+    }
     setStatus("sending");
 
     emailjs
@@ -97,6 +104,7 @@ function Contact() {
             className={`contact_status contact_status-${status}`}
             role="status"
           >
+            {status === "blank" && "Add your name, email and a message first."}
             {status === "sent" && "Thanks, your message was sent."}
             {status === "error" &&
               "Something went wrong. Your message is still here; try again or email me directly."}

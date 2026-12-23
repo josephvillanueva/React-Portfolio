@@ -46,3 +46,17 @@ nav a.active{
         font-size: var(--text-base);
     }
 }
+
+/* Nine items share the width on narrow phones, so the ends stay on screen. */
+@media screen and (max-width: 400px) {
+    nav {
+        width: calc(100% - 1rem);
+        justify-content: space-between;
+        gap: 0;
+        padding: 0.5rem;
+    }
+
+    nav a {
+        padding: 0.45rem;
+    }
+}

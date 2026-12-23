@@ -383,6 +383,7 @@
 }
 
 .ux_case_contact_link {
+  padding-block: 0.4rem;
   font-size: var(--text-sm);
 }
 

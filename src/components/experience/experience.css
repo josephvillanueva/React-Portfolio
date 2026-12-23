@@ -128,7 +128,7 @@
   font-size: var(--text-xs);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
-  background: rgba(77, 181, 255, 0.1);
+  background: var(--color-chip);
   border: 1px solid var(--color-primary-variant);
   color: var(--color-primary);
 }
