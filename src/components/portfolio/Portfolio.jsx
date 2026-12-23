@@ -98,7 +98,7 @@ const projects = [
     id: 7,
     image: FRAUD_MASTER,
     title: "Fraud Master: Credit Memo Risk Review",
-    github: "https://github.com/josephvillanueva/fraud-master",
+    // The code lives in a private repository, so the card has no source link.
     demo: "https://fraud-master-demo.netlify.app/",
     architecture: {
       src: FRAUD_MASTER_ARCH,
@@ -200,7 +200,7 @@ const projects = [
     image: ROOMLEDGER,
     imageAlt: "Roomledger screenshot with summary counts, room filters and a table of rooms with rates, capacity, amenities and status",
     title: "Roomledger: Hotel Room Inventory",
-    github: "https://github.com/josephvillanueva/roomledger",
+    // The code lives in a private repository, so the card has no source link.
     description:
       "A room inventory for small hotels. Add, edit and remove rooms with validated rates and capacity, filter by type and availability, search by room number, and see totals at a glance. Data stays in the browser.",
     architecture: {
@@ -220,7 +220,7 @@ const projects = [
     image: INKWELL,
     imageAlt: "Inkwell screenshot showing the latest posts as cards with edit and delete actions",
     title: "Inkwell: Posts Board on the MEAN Stack",
-    github: "https://github.com/josephvillanueva/inkwell",
+    // The code lives in a private repository, so the card has no source link.
     description:
       "A posts board with an Angular client and an Express and MongoDB REST API. Posts can be created, edited, deleted and paged, with validation on both ends and one consistent JSON error format.",
     architecture: {
