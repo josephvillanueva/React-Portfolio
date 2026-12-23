@@ -1,0 +1,39 @@
+version: 2.1
+
+# Standby only. GitHub Actions is the normal CI. These jobs run only on branches
+# named circleci/*, which the fallback script pushes when Actions is unavailable.
+# Keep the commands the same as in .github/workflows/ci.yml.
+jobs:
+  check:
+    docker:
+      - image: cimg/node:22.22
+    resource_class: small
+    working_directory: ~/project
+    environment:
+      CI: "true"
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - npm-v1-{{ arch }}-{{ checksum "package-lock.json" }}
+      - run:
+          name: Install locked dependencies
+          command: npm ci
+      - save_cache:
+          key: npm-v1-{{ arch }}-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+      - run:
+          name: Lint
+          command: npm run lint
+      - run:
+          name: Build
+          command: npm run build
+
+workflows:
+  fallback:
+    jobs:
+      - check:
+          filters: &standby
+            branches:
+              only: /circleci\/.*/
