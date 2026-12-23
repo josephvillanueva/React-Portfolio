@@ -203,7 +203,7 @@ const projects = [
   {
     id: 14,
     image: ROOMLEDGER,
-    imageAlt: "Roomledger screenshot with summary counts, room filters and a table of rooms with rates, capacity, amenities and status",
+    imageAlt: "Roomledger with the headline 3 of 5 rooms free right now, a bar showing room status, and a table of rooms with rates and amenities",
     title: "Roomledger: Hotel Room Inventory",
     // The code lives in a private repository, so the card has no source link.
     description:
@@ -223,7 +223,7 @@ const projects = [
   {
     id: 15,
     image: INKWELL,
-    imageAlt: "Inkwell screenshot showing the latest posts as cards with edit and delete actions",
+    imageAlt: "Inkwell showing the latest posts as a reading page, with serif titles and dates beside each post",
     title: "Inkwell: Posts Board on the MEAN Stack",
     // The code lives in a private repository, so the card has no source link.
     description:
