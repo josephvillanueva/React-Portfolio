@@ -1,0 +1,22 @@
+version: 2.1
+
+# Standby only. GitHub Actions is the normal CI. This runs only for branches
+# named circleci/*, which the fallback script pushes when Actions is unavailable.
+jobs:
+  check:
+    docker:
+      - image: cimg/node:22.22
+    resource_class: small
+    steps:
+      - checkout
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+workflows:
+  fallback:
+    jobs:
+      - check:
+          filters:
+            branches:
+              only: /circleci\/.*/
