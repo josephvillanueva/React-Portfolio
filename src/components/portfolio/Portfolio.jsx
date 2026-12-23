@@ -182,7 +182,7 @@ const projects = [
     image: SLOTWISE,
     imageAlt: "Slotwise screenshot of a parking lot seen from above, with parked cars in their bays and the nearest open slot highlighted in yellow",
     title: "Slotwise: Parking Lot Allocation & Fees",
-    github: "https://github.com/josephvillanueva/slotwise",
+    // The code lives in a private repository, so the card has no source link.
     description:
       "An operator console for parking lots with several entrances. It parks each vehicle in the closest open slot that fits its size and charges by time parked, with a flat first three hours, hourly rates by slot size, a daily rate and continuous stays.",
     architecture: {
