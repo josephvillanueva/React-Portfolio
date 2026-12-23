@@ -221,9 +221,7 @@ const caseStudies = [
       "Each product keeps its rules in plain, tested code, puts storage behind an interface, validates every boundary and gates every pull request.",
     image: ENGINEERING,
     alt: "Slotwise, Roomledger and Inkwell screenshots under the heading Three products, one engineering standard",
-    links: [
-      { label: "Slotwise source", url: "https://github.com/josephvillanueva/slotwise" },
-    ],
+    links: [],
     format: "Source-based engineering walkthrough",
     audience: "Parking operators, small hotel front desks, and writers publishing short posts",
     scope: "Domain modeling · Concurrency · Data contracts · Automated testing · CI",
