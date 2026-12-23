@@ -1,81 +1,106 @@
 .container.contact_container {
-  width: 58%;
+  max-width: 1000px;
   display: grid;
-  grid-template-columns: 30% 50%;
-  gap: 12%;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: var(--space-8);
 }
 
 .contact_options {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+  display: grid;
+  gap: var(--space-3);
 }
 
 .contact_option {
-  background-color: var(--color-bg-variant);
-  padding: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-bg-variant);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-md);
-  text-align: center;
-  border: 1px solid transparent;
+  color: var(--color-white);
   transition: var(--transition);
-  /* The email address is a single unbreakable token and overflows the card
-     without this. */
-  overflow-wrap: anywhere;
-  min-width: 0;
 }
 
 .contact_option:hover {
-  background: transparent;
-  background-color: var(--color-primary-variant);
+  border-color: var(--color-primary);
+}
+
+.contact_option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .contact_option_icon {
-  font-size: var(--text-xl);
-  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 1.35rem;
 }
 
-.contact_option a,
-.contact_option p {
-  margin-top: 0.7rem;
-  display: inline-block;
+.contact_option > span {
+  min-width: 0;
+}
+
+.contact_option_label,
+.contact_option_value {
+  display: block;
+  /* The email address is one unbreakable token. */
+  overflow-wrap: anywhere;
+}
+
+.contact_option_label {
+  font-weight: 500;
+}
+
+.contact_option_value {
   font-size: var(--text-xs);
+  color: var(--color-light);
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+.contact_form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-input,
-textarea {
+.contact_form textarea,
+.contact_form .contact_status {
+  grid-column: 1 / -1;
+}
+
+.contact_form .btn {
+  justify-self: start;
+}
+
+.contact_form input,
+.contact_form textarea {
   width: 100%;
-  padding: 1.5rem;
+  padding: var(--space-4);
   border-radius: var(--radius-sm);
   background: transparent;
   border: 2px solid var(--color-primary-variant);
-  resize: none;
+  resize: vertical;
   color: var(--color-white);
   /* Form controls do not inherit the page font by default, which left the
      textarea placeholder in a monospace face. */
   font: inherit;
 }
 
-@media screen and (max-width: 1024px) {
-  .container.contact_container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+.contact_form input:focus-visible,
+.contact_form textarea:focus-visible {
+  border-color: var(--color-primary);
 }
 
-@media screen and (max-width: 600px) {
-  .container.contact_container {
-    width: var(--container-width-sm);
-  }
+.contact_status:empty {
+  display: none;
 }
 
 .contact_status {
-  min-height: 1.5em;
   font-size: var(--text-sm);
   color: var(--color-light);
 }
@@ -84,14 +109,25 @@ textarea {
   color: var(--color-danger);
 }
 
-.contact_option h3 {
-  font-size: var(--text-base);
+@media screen and (max-width: 1024px) {
+  .container.contact_container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* Same specificity as ".contact_option p", which makes paragraphs inline. */
-.contact_option .contact_option_value {
-  display: block;
-  margin-top: 0;
-  font-size: var(--text-xs);
-  color: var(--color-white);
+@media screen and (max-width: 760px) {
+  .container.contact_container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .contact_form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact_form .btn {
+    justify-self: stretch;
+    text-align: center;
+  }
 }

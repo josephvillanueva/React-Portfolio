@@ -10,14 +10,18 @@ import {
 } from "framer-motion";
 import { BsMicrosoft } from "react-icons/bs";
 import {
+  SiAngular,
   SiAnthropic,
   SiClaude,
   SiCss,
+  SiDotnet,
+  SiExpress,
   SiFastify,
   SiFigma,
   SiFramer,
   SiGit,
   SiGithub,
+  SiGithubactions,
   SiGithubcopilot,
   SiGooglegemini,
   SiGooglecloud,
@@ -26,6 +30,7 @@ import {
   SiJavascript,
   SiJira,
   SiLit,
+  SiMongodb,
   SiNear,
   SiNextdotjs,
   SiNodedotjs,
@@ -42,6 +47,7 @@ import {
   SiTypescript,
   SiVercel,
   SiVite,
+  SiVitest,
 } from "react-icons/si";
 import {
   TbApi,
@@ -111,18 +117,22 @@ const skills = [
   { name: "TypeScript", category: "Languages", Icon: SiTypescript, color: "#3178c6" },
   { name: "HTML", category: "Languages", Icon: SiHtml5, color: "#e34f26" },
   { name: "CSS", category: "Languages", Icon: SiCss, color: "#663399" },
+  { name: "C# / .NET", category: "Languages", Icon: SiDotnet, color: "#8a63f0" },
   { name: "Solidity", category: "Languages", Icon: SiSolidity, color: "#a8b1ff" },
 
   { name: "React", category: "Frontend", Icon: SiReact, color: "#61dafb" },
   { name: "Next.js", category: "Frontend", Icon: SiNextdotjs, color: "var(--color-white)" },
+  { name: "Angular", category: "Frontend", Icon: SiAngular, color: "#dd0031" },
   { name: "TanStack Query", category: "Frontend", Icon: SiReactquery, color: "#ff4154" },
   { name: "Tailwind CSS", category: "Frontend", Icon: SiTailwindcss, color: "#38bdf8" },
   { name: "Framer Motion", category: "Frontend", Icon: SiFramer, color: "var(--color-white)" },
   { name: "Lit", category: "Frontend", Icon: SiLit, color: "#6c9bff" },
 
   { name: "Node.js", category: "Backend & Cloud", Icon: SiNodedotjs, color: "#5fa04e" },
+  { name: "Express", category: "Backend & Cloud", Icon: SiExpress, color: "var(--color-white)" },
   { name: "Supabase", category: "Backend & Cloud", Icon: SiSupabase, color: "#3ecf8e" },
   { name: "PostgreSQL", category: "Backend & Cloud", Icon: SiPostgresql, color: "#4169e1" },
+  { name: "MongoDB", category: "Backend & Cloud", Icon: SiMongodb, color: "#47a248" },
   { name: "REST APIs", category: "Backend & Cloud", Icon: TbApi },
   { name: "GraphQL", category: "Backend & Cloud", Icon: SiGraphql, color: "#e10098" },
   { name: "Fastify", category: "Backend & Cloud", Icon: SiFastify, color: "var(--color-white)" },
@@ -132,10 +142,12 @@ const skills = [
 
   { name: "Git", category: "Tools", Icon: SiGit, color: "#f05032" },
   { name: "GitHub", category: "Tools", Icon: SiGithub, color: "var(--color-white)" },
+  { name: "GitHub Actions", category: "Tools", Icon: SiGithubactions, color: "#2088ff" },
   { name: "Figma", category: "Tools", Icon: SiFigma, color: "#f24e1e" },
   { name: "Jira", category: "Tools", Icon: SiJira, color: "#2684ff" },
   { name: "Postman", category: "Tools", Icon: SiPostman, color: "#ff6c37" },
   { name: "Vite", category: "Tools", Icon: SiVite, color: "#9d7cff" },
+  { name: "Vitest", category: "Tools", Icon: SiVitest, color: "#6da13f" },
   { name: "Vercel", category: "Tools", Icon: SiVercel, color: "var(--color-white)" },
 ];
 
@@ -179,6 +191,12 @@ const LINKS = {
   Jira: "https://www.atlassian.com/software/jira",
   Postman: "https://www.postman.com/",
   Vite: "https://vite.dev/",
+  "C# / .NET": "https://dotnet.microsoft.com/",
+  Angular: "https://angular.dev/",
+  Express: "https://expressjs.com/",
+  MongoDB: "https://www.mongodb.com/",
+  "GitHub Actions": "https://github.com/features/actions",
+  Vitest: "https://vitest.dev/",
   Vercel: "https://vercel.com/",
 };
 
