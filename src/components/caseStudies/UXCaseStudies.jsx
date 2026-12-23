@@ -122,7 +122,7 @@ const caseStudies = [
     solutionLine:
       "An overview leads into a guided analysis with role-scoped data and local findings that work without AI.",
     image: SPEND,
-    alt: "Spend Master procurement analytics dashboard preview",
+    alt: "Spend Master dashboard with a plum header, total spend as the headline and the split by business unit",
     url: "https://spend-master-demo.netlify.app/",
     linkLabel: "Explore Spend Master demo",
     audience: "Procurement and business users exploring spend patterns",
@@ -171,7 +171,7 @@ const caseStudies = [
     solutionLine:
       "Rules route cases to Investigate, Review or Straight-through, with case-level explanations beside each triage.",
     image: FRAUD,
-    alt: "Fraud Master credit memo risk review interface preview",
+    alt: "Fraud Master case queue on a dark screen, with credit memos ranked by risk score",
     url: "https://fraud-master-demo.netlify.app/",
     linkLabel: "Explore Fraud Master demo",
     audience: "Reviewers triaging credit-memo risk",

@@ -80,6 +80,7 @@ const projects = [
   {
     id: 6,
     image: SPEND_MASTER,
+    imageAlt: "Spend Master dashboard with a plum header, total spend as the headline and the split by business unit",
     title: "Spend Master: Procurement Spend Analytics",
     github: "https://github.com/josephvillanueva/spend-master",
     demo: "https://spend-master-demo.netlify.app/",
@@ -98,6 +99,7 @@ const projects = [
   {
     id: 7,
     image: FRAUD_MASTER,
+    imageAlt: "Fraud Master case queue on a dark screen, with credit memos ranked by risk score",
     title: "Fraud Master: Credit Memo Risk Review",
     // The code lives in a private repository, so the card has no source link.
     demo: "https://fraud-master-demo.netlify.app/",
