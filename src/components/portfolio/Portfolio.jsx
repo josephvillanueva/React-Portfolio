@@ -226,8 +226,9 @@ const projects = [
     imageAlt: "Inkwell showing the latest posts as a reading page, with serif titles and dates beside each post",
     title: "Inkwell: Posts Board on the MEAN Stack",
     // The code lives in a private repository, so the card has no source link.
+    demo: "https://inkwell-josephvillanueva.vercel.app/",
     description:
-      "A posts board with an Angular client and an Express and MongoDB REST API. Posts can be created, edited, deleted and paged, with validation on both ends and one consistent JSON error format.",
+      "A posts board with an Angular client and an Express and MongoDB REST API. Posts can be created, edited, deleted and paged, with validation on both ends and a warning before you overwrite someone else's edit. The live demo keeps your posts in your own browser.",
     architecture: {
       src: INKWELL_ARCH,
       alt: "Angular pages use a signal list store and a typed PostsApi with an error interceptor to call an Express 5 API with Helmet, CORS, rate limits, request ids and timeouts. A Zod-validated router calls a PostsService over a repository interface backed by Mongoose, with an in-memory twin for tests. A shared package holds the Post contract and validation limits for both sides.",
