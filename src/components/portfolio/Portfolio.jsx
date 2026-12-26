@@ -37,6 +37,7 @@ import SLOTWISE_ARCH from "../../assets/architecture/slotwise.svg";
 import ROOMLEDGER_ARCH from "../../assets/architecture/roomledger.svg";
 import INKWELL_ARCH from "../../assets/architecture/inkwell.svg";
 import SectionHeader from "../sectionHeader/SectionHeader";
+import Mascot from "../mascot/Mascot";
 
 const projects = [
   {
@@ -61,6 +62,7 @@ const projects = [
   {
     id: 16,
     image: SAPI,
+    mascot: "sapi",
     imageAlt: "Sapi settings with a sample list of steps, and the small card showing the running profile and a Stop button",
     title: "Sapi: Safer Mouse & Keyboard Automation",
     // The repository is private; the download includes this build's source.
@@ -77,6 +79,7 @@ const projects = [
   {
     id: 17,
     image: BANTAY,
+    mascot: "bantay",
     imageAlt: "Bantay with made-up trackers, showing a price alert for a desk lamp and its recent checks",
     title: "Bantay: Web Page Tracking & Alerts",
     // The code lives in a private repository, so the card has no source link.
@@ -91,6 +94,7 @@ const projects = [
   {
     id: 9,
     image: BAYAD,
+    mascot: "bayad",
     imageAlt: "Three Bayad phone screens with sample data: a group and its members, the balance summary, and spending by category",
     title: "Bayad: Split Bills, Track Money and Settle Up",
     // The code lives in a private repository, so the card has no View Code
@@ -152,6 +156,7 @@ const projects = [
   {
     id: 10,
     image: GALAW,
+    mascot: "galaw",
     imageAlt: "Galaw Today screen with the daily workout card, weekly progress and morning routine",
     title: "Galaw: Fitness, Fasting and Accountability on Your Phone",
     // The code lives in a private repository, so the card links only to the app.
@@ -177,6 +182,7 @@ const projects = [
   {
     id: 8,
     image: KAIN_EVERYONE,
+    mascot: "kain",
     imageAlt: "Three Kain @everyone phone screens with sample data: a lunch group poll, the ranch of shared QR codes, and the games list",
     title: "Kain @everyone: Lunch QRs, Polls and Games",
     // The code lives in a private repository, so the card links only to the app.
@@ -459,7 +465,7 @@ const Portfolio = () => {
           a11y={{ containerMessage: "Portfolio projects", containerRoleDescriptionMessage: "carousel", itemRoleDescriptionMessage: "project", wrapperLiveRegion: false }}
         >
         {projects.map((project) => {
-          const { id, image, imageAlt, title, github, demo, download, tech, architecture, status, description } =
+          const { id, image, imageAlt, mascot, title, github, demo, download, tech, architecture, status, description } =
             project;
           return (
             <SwiperSlide key={id} className="portfolio_slide">
@@ -467,6 +473,7 @@ const Portfolio = () => {
               <div className="portfolio_item_content">
                 <div className="portfolio_item-image">
                   <img src={image} alt={imageAlt || title} loading="lazy" />
+                  {mascot && <Mascot name={mascot} />}
                 </div>
               </div>
               <div className="portfolio_item_container">
