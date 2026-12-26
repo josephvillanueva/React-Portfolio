@@ -17,6 +17,8 @@ import BAYAD from "../../assets/bayad-screens.webp";
 import GALAW from "../../assets/galaw-preview.webp";
 import NWG_GUIDE from "../../assets/nwg-guide-preview.webp";
 import DESENSITIZER from "../../assets/desensitizer-screen.webp";
+import SAPI from "../../assets/sapi-screen.webp";
+import BANTAY from "../../assets/bantay-screen.webp";
 import SLOTWISE from "../../assets/slotwise-screen.webp";
 import ROOMLEDGER from "../../assets/roomledger.jpg";
 import INKWELL from "../../assets/inkwell.jpg";
@@ -29,6 +31,8 @@ import FRAUD_MASTER_ARCH from "../../assets/architecture/fraud-master.svg";
 import KAIN_EVERYONE_ARCH from "../../assets/architecture/kain-everyone.svg";
 import BAYAD_ARCH from "../../assets/architecture/bayad.svg";
 import GALAW_ARCH from "../../assets/architecture/galaw.svg";
+import SAPI_ARCH from "../../assets/architecture/sapi.svg";
+import BANTAY_ARCH from "../../assets/architecture/bantay.svg";
 import SLOTWISE_ARCH from "../../assets/architecture/slotwise.svg";
 import ROOMLEDGER_ARCH from "../../assets/architecture/roomledger.svg";
 import INKWELL_ARCH from "../../assets/architecture/inkwell.svg";
@@ -53,6 +57,35 @@ const projects = [
       "Human Review",
       "AI Governance",
     ],
+  },
+  {
+    id: 16,
+    image: SAPI,
+    imageAlt: "Sapi settings with a sample list of steps, and the small card showing the running profile and a Stop button",
+    title: "Sapi: Safer Mouse & Keyboard Automation",
+    // The code lives in a private repository, so the card has no source link.
+    description:
+      "A Windows app that repeats clicks, keys, waits and scripts from named profiles. It can require the right window before every click, wait for something to appear on screen, and stops when you move the mouse. Includes schedules, dry runs, a command line and a private phone status page.",
+    status: "Based on Move Mouse by sw3103, GPL-3.0.",
+    architecture: {
+      src: SAPI_ARCH,
+      alt: "The main card, tray and command line start or stop a run loop on Windows. Named profiles and schedules supply its steps. Before each click or key press, safety checks confirm the target window and that the user has not taken over, and screen checks can wait for a color or image. The run state goes to a log and an optional read-only phone page.",
+    },
+    tech: ["C#", "WPF", ".NET Framework", "Windows API", "PowerShell Tests", "Tailscale"],
+  },
+  {
+    id: 17,
+    image: BANTAY,
+    imageAlt: "Bantay with made-up trackers, showing a price alert for a desk lamp and its recent checks",
+    title: "Bantay: Web Page Tracking & Alerts",
+    // The code lives in a private repository, so the card has no source link.
+    description:
+      "Right-click any text or number in Firefox to follow it, then get an alert when it changes, appears or passes a limit. Alerts go to Telegram, Discord, Slack, ntfy or any web address, and are saved and retried after an outage. Includes reminders, quiet hours, a test mode and AI routine starts.",
+    architecture: {
+      src: BANTAY_ARCH,
+      alt: "A Firefox extension opens due pages in the background and sends the tracked parts to a Python service that answers only on the same computer. Its rules decide when an alert is new, and a queue saved to disk sends it to the chosen channel with retries. An alert can also start a Claude routine the user turned on. Trackers, state and tokens stay in local files.",
+    },
+    tech: ["Firefox Extension", "JavaScript", "Python", "Local HTTP API", "Telegram Bot API", "Claude Code"],
   },
   {
     id: 9,

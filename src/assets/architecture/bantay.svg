@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 668" width="1240" height="668" role="img" aria-labelledby="t"><title id="t">Bantay architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.bg{fill:var(--bg)}
+.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1;stroke-dasharray:5 4}
+.zlabel{fill:var(--zoneLabel);font-size:12px;font-weight:700;letter-spacing:.08em}
+.zsub{fill:var(--text);font-size:12px}
+.node{fill:var(--node);stroke:var(--nodeStroke);stroke-width:1.2}
+.node.key{stroke:var(--accent);stroke-width:2}
+.ntitle{fill:var(--title);font-size:14px;font-weight:600}
+.ntext{fill:var(--text);font-size:12px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.head{fill:var(--edge)}
+.pill{fill:var(--pill);stroke:var(--zoneStroke);stroke-width:1}
+.elabel{fill:var(--edgeText);font-size:11.5px}
+.legend{fill:var(--text);font-size:12px}
+</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1240" height="668" rx="14"/>
+<rect class="zone" x="16" y="16" width="1208" height="174" rx="12"/><text class="zlabel" x="36" y="46">FIREFOX EXTENSION</text><text class="zsub" x="36" y="66">Reads pages with the sign-ins you already have. Asks permission once per website.</text>
+<rect class="zone" x="16" y="226" width="1208" height="150" rx="12"/><text class="zlabel" x="36" y="256">LOCAL SERVICE</text><text class="zsub" x="36" y="276">Python standard library. Answers on 127.0.0.1 only.</text>
+<rect class="zone" x="16" y="412" width="1208" height="212" rx="12"/><text class="zlabel" x="36" y="442">RESULTS AND STORAGE</text><text class="zsub" x="36" y="462">Channel tokens stay on the computer.</text>
+<path class="edge" d="M330,170 L330,290" marker-end="url(#arrow)"/>
+<path class="edge" d="M604,170 L604,290" marker-end="url(#arrow)"/>
+<path class="edge" d="M378,327 L454,327" marker-end="url(#arrow)"/>
+<path class="edge" d="M754,327 L860,327" marker-end="url(#arrow)"/>
+<path class="edge" d="M1032,364 L1032,490" marker-end="url(#arrow)"/>
+<path class="edge" d="M604,364 L604,490" marker-end="url(#arrow)"/>
+<path class="edge" d="M500,364 L500,390 Q500,400 490,400 L350,400 Q340,400 340,410 L340,490" marker-end="url(#arrow)"/>
+<rect class="node" x="48" y="96" width="300" height="74" rx="10"/><text class="ntitle" x="64" y="123">Track this</text><text class="ntext" x="64" y="144">Right-click any text or number</text><text class="ntext" x="64" y="161">Finds a lasting address for it</text>
+<rect class="node" x="454" y="96" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="123">Page reader</text><text class="ntext" x="470" y="144">Opens due pages in the background</text><text class="ntext" x="470" y="161">Sends back only the tracked parts</text>
+<rect class="node" x="48" y="290" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="317">List screen</text><text class="ntext" x="64" y="338">Trackers, limits, recent checks</text><text class="ntext" x="64" y="355">Test mode, channels, quiet hours</text>
+<rect class="node key" x="454" y="290" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="317">Rules</text><text class="ntext" x="470" y="338">Limits, words, changes, reminders</text><text class="ntext" x="470" y="355">Decides when an alert is new</text>
+<rect class="node key" x="860" y="290" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="317">Alert queue</text><text class="ntext" x="876" y="338">Saved to disk before sending</text><text class="ntext" x="876" y="355">Retries after outages and restarts</text>
+<rect class="node" x="48" y="490" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="517">Claude routines</text><text class="ntext" x="64" y="538">Starts only the ones you turn on</text><text class="ntext" x="64" y="555">One at a time, with chosen access</text>
+<rect class="node" x="454" y="490" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="517">Local files</text><text class="ntext" x="470" y="538">Trackers, state and activity log</text><text class="ntext" x="470" y="555">Addresses and tokens kept apart</text>
+<rect class="node" x="860" y="490" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="517">Alert channels</text><text class="ntext" x="876" y="538">Telegram, Discord, Slack, ntfy</text><text class="ntext" x="876" y="555">or any web address</text>
+<rect class="pill" x="285" y="198" width="91" height="20" rx="5"/><text class="elabel" x="330" y="212" text-anchor="middle">picked part</text>
+<rect class="pill" x="565" y="198" width="77" height="20" rx="5"/><text class="elabel" x="604" y="212" text-anchor="middle">page text</text>
+<rect class="pill" x="782" y="317" width="51" height="20" rx="5"/><text class="elabel" x="807" y="331" text-anchor="middle">alert</text>
+<rect class="pill" x="1010" y="391" width="44" height="20" rx="5"/><text class="elabel" x="1032" y="405" text-anchor="middle">send</text>
+<rect class="pill" x="394" y="390" width="51" height="20" rx="5"/><text class="elabel" x="420" y="404" text-anchor="middle">start</text>
+<rect class="pill" x="582" y="390" width="44" height="20" rx="5"/><text class="elabel" x="604" y="404" text-anchor="middle">save</text>
+<path class="edge" d="M36,642 L70,642" marker-end="url(#arrow)"/><text class="legend" x="80" y="646">Call or data flow</text><rect class="node key" x="240" y="634" width="22" height="16" rx="4"/><text class="legend" x="270" y="646">Core logic</text></svg>

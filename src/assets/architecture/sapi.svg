@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 668" width="1240" height="668" role="img" aria-labelledby="t"><title id="t">Sapi architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.bg{fill:var(--bg)}
+.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1;stroke-dasharray:5 4}
+.zlabel{fill:var(--zoneLabel);font-size:12px;font-weight:700;letter-spacing:.08em}
+.zsub{fill:var(--text);font-size:12px}
+.node{fill:var(--node);stroke:var(--nodeStroke);stroke-width:1.2}
+.node.key{stroke:var(--accent);stroke-width:2}
+.ntitle{fill:var(--title);font-size:14px;font-weight:600}
+.ntext{fill:var(--text);font-size:12px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.head{fill:var(--edge)}
+.pill{fill:var(--pill);stroke:var(--zoneStroke);stroke-width:1}
+.elabel{fill:var(--edgeText);font-size:11.5px}
+.legend{fill:var(--text);font-size:12px}
+</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1240" height="668" rx="14"/>
+<rect class="zone" x="16" y="16" width="1208" height="174" rx="12"/><text class="zlabel" x="36" y="46">CONTROL</text><text class="zsub" x="36" y="66">Ways to start, stop and watch a run.</text>
+<rect class="zone" x="16" y="226" width="1208" height="150" rx="12"/><text class="zlabel" x="36" y="256">SAPI ON WINDOWS</text><text class="zsub" x="36" y="276">WPF on .NET Framework, extended from Move Mouse (GPL-3.0).</text>
+<rect class="zone" x="16" y="412" width="1208" height="212" rx="12"/><text class="zlabel" x="36" y="442">SAFETY AND OUTPUT</text><text class="zsub" x="36" y="462">Checked again before every click or key press.</text>
+<path class="edge" d="M340,170 L340,198 Q340,208 350,208 L510,208 Q520,208 520,218 L520,290" marker-end="url(#arrow)"/>
+<path class="edge" d="M650,170 L650,290" marker-end="url(#arrow)"/>
+<path class="edge" d="M1032,290 L1032,170" marker-end="url(#arrow)"/>
+<path class="edge" d="M378,327 L454,327" marker-end="url(#arrow)"/>
+<path class="edge" d="M754,327 L860,327" marker-end="url(#arrow)"/>
+<path class="edge" d="M604,364 L604,490" marker-end="url(#arrow)"/>
+<path class="edge" d="M454,527 L378,527" marker-end="url(#arrow)"/>
+<path class="edge" d="M754,527 L860,527" marker-end="url(#arrow)"/>
+<rect class="node" x="48" y="96" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="123">Main card and tray</text><text class="ntext" x="64" y="144">One click to start or stop</text><text class="ntext" x="64" y="161">Time in this pass, reason for a stop</text>
+<rect class="node" x="454" y="96" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="123">Command line</text><text class="ntext" x="470" y="144">start, stop, status, use NAME</text><text class="ntext" x="470" y="161">Private pipe, JSON replies</text>
+<rect class="node" x="860" y="96" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="123">Phone status page</text><text class="ntext" x="876" y="144">Read only, off by default</text><text class="ntext" x="876" y="161">Private Tailscale link</text>
+<rect class="node" x="48" y="290" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="317">Profiles and schedules</text><text class="ntext" x="64" y="338">Named layouts with backups</text><text class="ntext" x="64" y="355">Start, stop and blackout times</text>
+<rect class="node key" x="454" y="290" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="317">Run loop</text><text class="ntext" x="470" y="338">Runs the steps in order</text><text class="ntext" x="470" y="355">Pauses on lock, battery or blackout</text>
+<rect class="node" x="860" y="290" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="317">Run state and log</text><text class="ntext" x="876" y="338">Profile, loops and last pass</text><text class="ntext" x="876" y="355">A line for every start and stop</text>
+<rect class="node" x="48" y="490" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="517">Mouse and keyboard</text><text class="ntext" x="64" y="538">Click, scroll, move and type</text><text class="ntext" x="64" y="555">A dry run sends none of these</text>
+<rect class="node key" x="454" y="490" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="517">Safety checks</text><text class="ntext" x="470" y="538">Target window is in front</text><text class="ntext" x="470" y="555">You took over, or Ctrl+Alt+F10</text>
+<rect class="node" x="860" y="490" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="517">Screen checks</text><text class="ntext" x="876" y="538">Wait for a color or an image</text><text class="ntext" x="876" y="555">Then stop, restart or skip ahead</text>
+<rect class="pill" x="381" y="198" width="97" height="20" rx="5"/><text class="elabel" x="430" y="212" text-anchor="middle">start / stop</text>
+<rect class="pill" x="615" y="198" width="71" height="20" rx="5"/><text class="elabel" x="650" y="212" text-anchor="middle">commands</text>
+<rect class="pill" x="390" y="317" width="51" height="20" rx="5"/><text class="elabel" x="416" y="331" text-anchor="middle">steps</text>
+<rect class="pill" x="778" y="317" width="58" height="20" rx="5"/><text class="elabel" x="807" y="331" text-anchor="middle">report</text>
+<rect class="pill" x="1003" y="205" width="58" height="20" rx="5"/><text class="elabel" x="1032" y="219" text-anchor="middle">status</text>
+<rect class="pill" x="565" y="391" width="77" height="20" rx="5"/><text class="elabel" x="604" y="405" text-anchor="middle">next step</text>
+<rect class="pill" x="390" y="517" width="51" height="20" rx="5"/><text class="elabel" x="416" y="531" text-anchor="middle">input</text>
+<rect class="pill" x="785" y="517" width="44" height="20" rx="5"/><text class="elabel" x="807" y="531" text-anchor="middle">look</text>
+<path class="edge" d="M36,642 L70,642" marker-end="url(#arrow)"/><text class="legend" x="80" y="646">Call or data flow</text><rect class="node key" x="240" y="634" width="22" height="16" rx="4"/><text class="legend" x="270" y="646">Core logic</text></svg>
