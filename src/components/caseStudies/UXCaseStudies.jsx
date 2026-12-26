@@ -76,7 +76,7 @@ const caseStudies = [
       "Sapi can require the right window before every click, stops when you take over, and says why it stopped.",
     image: SAPI,
     alt: "Sapi settings with a sample list of steps, and the small card showing the running profile, its time in this pass and a Stop button",
-    status: "Personal Windows app based on Move Mouse by sw3103 (GPL-3.0). The code is private.",
+    status: "Built on Move Mouse, an open-source app by sw3103.",
     format: "Source-based product walkthrough with sample data",
     audience: "Someone repeating the same clicks and keys on their own Windows PC",
     scope: "Desktop UX · Automation safety · Windows integration",
@@ -135,7 +135,7 @@ const caseStudies = [
       "Right-click the exact text or number to follow, choose when it matters, and get a message in plain words.",
     image: BANTAY,
     alt: "Bantay with made-up trackers for a lamp's price and stock, ferry seats and a parcel, showing a price alert and recent checks",
-    status: "Personal tool: a signed Firefox extension with a service on the same PC. The code is private.",
+    status: "Personal project for Firefox on Windows.",
     format: "Source-based product walkthrough with sample data",
     audience: "Someone waiting on a price, a seat, a status or a limit on a web page",
     scope: "Browser extension · Interaction design · Local service",
@@ -545,7 +545,7 @@ const UXCaseStudies = () => (
                   {link.label} ↗
                 </a>
               ))}
-              {study.status && <p className="ux_case_category">{study.status}</p>}
+              {study.status && <p className="ux_case_status">{study.status}</p>}
               <a href="#contact" className="ux_case_contact_link">
                 Discuss this project →
               </a>

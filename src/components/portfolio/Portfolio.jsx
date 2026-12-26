@@ -66,7 +66,7 @@ const projects = [
     // The code lives in a private repository, so the card has no source link.
     description:
       "A Windows app that repeats clicks, keys, waits and scripts from named profiles. It can require the right window before every click, wait for something to appear on screen, and stops when you move the mouse. Includes schedules, dry runs, a command line and a private phone status page.",
-    status: "Based on Move Mouse by sw3103, GPL-3.0.",
+    status: "Built on Move Mouse, an open-source app by sw3103.",
     architecture: {
       src: SAPI_ARCH,
       alt: "The main card, tray and command line start or stop a run loop on Windows. Named profiles and schedules supply its steps. Before each click or key press, safety checks confirm the target window and that the user has not taken over, and screen checks can wait for a color or image. The run state goes to a log and an optional read-only phone page.",
