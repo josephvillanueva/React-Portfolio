@@ -45,11 +45,10 @@ const ThemeToggle = () => {
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
-      {theme === "dark" ? (
-        <TbSun aria-hidden="true" />
-      ) : (
-        <TbMoon aria-hidden="true" />
-      )}
+      <span className={`icon_swap${theme === "dark" ? " is-on" : ""}`} aria-hidden="true">
+        <TbMoon />
+        <TbSun />
+      </span>
     </button>
   );
 };

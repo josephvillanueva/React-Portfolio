@@ -126,9 +126,36 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Two stacked icons for a toggle button: the first shows when off, the second
+   when on. A transition only runs on a change, so nothing moves on load. */
+.icon_swap {
+  display: grid;
+  place-items: center;
+}
+
+.icon_swap > svg {
+  grid-area: 1 / 1;
+  transition: opacity 220ms ease-out, transform 220ms ease-out;
+}
+
+.icon_swap > :last-child,
+.icon_swap.is-on > :first-child {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.icon_swap.is-on > :last-child {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .icon_swap > svg {
+    transition: none;
   }
 }
 
