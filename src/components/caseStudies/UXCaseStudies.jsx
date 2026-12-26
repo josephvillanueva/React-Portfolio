@@ -8,6 +8,7 @@ import SAPI from "../../assets/sapi-screen.webp";
 import BANTAY from "../../assets/bantay-screen.webp";
 import ENGINEERING from "../../assets/engineering-case-study.jpg";
 import SectionHeader from "../sectionHeader/SectionHeader";
+import Mascot from "../mascot/Mascot";
 
 // Case-study narratives describe observable product features and the decisions
 // those flows are designed to support. They intentionally do not claim
@@ -75,6 +76,7 @@ const caseStudies = [
     solutionLine:
       "Sapi can require the right window before every click, stops when you take over, and says why it stopped.",
     image: SAPI,
+    mascot: "sapi",
     alt: "Sapi settings with a sample list of steps and the options for a recorded scroll, and the small card showing the running profile, its time in this pass and a Stop button",
     links: [
       { url: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.2/Sapi-1.0.2-portable.zip", label: "Download Sapi", arrow: "↓" },
@@ -142,6 +144,7 @@ const caseStudies = [
     solutionLine:
       "Right-click the exact text or number to follow, choose when it matters, and get a message in plain words.",
     image: BANTAY,
+    mascot: "bantay",
     alt: "Bantay with made-up trackers for a lamp's price and stock, ferry seats and a parcel, showing a price alert and recent checks",
     status: "Personal project for Firefox on Windows.",
     format: "Source-based product walkthrough with sample data",
@@ -205,6 +208,7 @@ const caseStudies = [
     solutionLine:
       "Itemized splitting with separate payment recording and approval shows each person's share and what has actually been paid.",
     image: BAYAD,
+    mascot: "bayad",
     alt: "Bayad expense-sharing application preview",
     url: "https://bayad-na.vercel.app/",
     linkLabel: "Explore Bayad",
@@ -420,6 +424,7 @@ const UXCaseStudies = () => (
           <summary className="ux_case_summary">
             <div className="ux_case_image">
               <img src={study.image} alt={study.alt} loading="lazy" />
+              {study.mascot && <Mascot name={study.mascot} />}
             </div>
             <div className="ux_case_teaser">
               <span className="ux_case_number">{study.number} / {String(caseStudies.length).padStart(2, "0")}</span>
