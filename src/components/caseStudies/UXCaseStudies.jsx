@@ -75,7 +75,7 @@ const caseStudies = [
     solutionLine:
       "Sapi can require the right window before every click, stops when you take over, and says why it stopped.",
     image: SAPI,
-    alt: "Sapi settings with a sample list of steps, and the small card showing the running profile, its time in this pass and a Stop button",
+    alt: "Sapi settings with a sample list of steps and the options for a recorded scroll, and the small card showing the running profile, its time in this pass and a Stop button",
     links: [
       { url: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.1/Sapi-1.0.1-portable.zip", label: "Download Sapi", arrow: "↓" },
       { url: "https://github.com/josephvillanueva/React-Portfolio/releases/tag/sapi-1.0.1", label: "Release notes" },
@@ -90,13 +90,17 @@ const caseStudies = [
       "Make a run easy to start, watch and interrupt. Build it from named steps, try it without sending input, and always show what is running or why it stopped.",
     features: [
       { title: "Step-by-step runs", detail: "Click, scroll, move, type, wait, open an app, or run a command or script. Drag steps to reorder them." },
+      { title: "Record a scroll", detail: "Hold the mouse still to save the spot, then scroll the page. Sapi saves how far you went." },
+      { title: "Wheel or jump", detail: "Scroll turn by turn over a time you set, so long lists can load, or jump there at once. The next step waits for the page to settle." },
       { title: "Target window", detail: "Optionally stops when the chosen window isn't in front or something covers the pointer." },
       { title: "Instant takeover", detail: "Moving the mouse or typing stops or pauses the run. Ctrl+Alt+F10 always stops it." },
       { title: "Screen checks", detail: "Waits for a color or image, then continues, restarts or skips ahead." },
-      { title: "Named profiles", detail: "Switch layouts with automatic backups, and import or export them." },
-      { title: "Schedules and blackouts", detail: "Set start, stop and quiet times, with a warning when they overlap." },
+      { title: "Named profiles", detail: "Create, switch, delete, import and export them. Older versions are kept as backups." },
+      { title: "Schedules and blackouts", detail: "Set start, stop and quiet times, and see what comes next. A scheduled stop can never start a run." },
+      { title: "Stop alerts", detail: "Optionally sends a phone message through Bantay when a run fails or finishes by itself." },
       { title: "Dry run", detail: "Logs every step in order without clicking or typing." },
       { title: "Commands and phone status", detail: "Control it from the command line, and check it from a phone on a private, read-only page." },
+      { title: "Built-in help", detail: "Explains every feature, with a search that works offline." },
     ],
     flow: [
       "Build the steps or import a profile",
