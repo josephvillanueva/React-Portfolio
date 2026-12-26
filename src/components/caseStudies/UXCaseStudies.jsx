@@ -4,6 +4,8 @@ import BAYAD from "../../assets/bayad-screens.webp";
 import SPEND from "../../assets/spend-master.jpg";
 import FRAUD from "../../assets/fraud-master.jpg";
 import DESENSITIZER from "../../assets/desensitizer-screen.webp";
+import SAPI from "../../assets/sapi-screen.webp";
+import BANTAY from "../../assets/bantay-screen.webp";
 import ENGINEERING from "../../assets/engineering-case-study.jpg";
 import SectionHeader from "../sectionHeader/SectionHeader";
 
@@ -64,6 +66,124 @@ const caseStudies = [
   },
   {
     number: "02",
+    id: "sapi-case-study",
+    category: "Desktop automation · Windows · Safety",
+    title: "Sapi",
+    subtitle: "Mouse and keyboard automation that gives control back the moment you want it.",
+    problemLine:
+      "Click automation often runs blind: it can click the wrong window, fight you for the mouse, or stop without saying why.",
+    solutionLine:
+      "Sapi can require the right window before every click, stops when you take over, and says why it stopped.",
+    image: SAPI,
+    alt: "Sapi settings with a sample list of steps, and the small card showing the running profile, its time in this pass and a Stop button",
+    status: "Personal Windows app based on Move Mouse by sw3103 (GPL-3.0). The code is private.",
+    format: "Source-based product walkthrough with sample data",
+    audience: "Someone repeating the same clicks and keys on their own Windows PC",
+    scope: "Desktop UX · Automation safety · Windows integration",
+    challenge:
+      "An automation tool uses the same mouse and keyboard as the person at the desk. If a window moves, a page loads slowly or the person comes back, the next click can land in the wrong place. The original app also had to be extended without breaking existing layouts.",
+    goal:
+      "Make a run easy to start, watch and interrupt. Build it from named steps, try it without sending input, and always show what is running or why it stopped.",
+    features: [
+      { title: "Step-by-step runs", detail: "Click, scroll, move, type, wait, open an app, or run a command or script. Drag steps to reorder them." },
+      { title: "Target window", detail: "Optionally stops when the chosen window isn't in front or something covers the pointer." },
+      { title: "Instant takeover", detail: "Moving the mouse or typing stops or pauses the run. Ctrl+Alt+F10 always stops it." },
+      { title: "Screen checks", detail: "Waits for a color or image, then continues, restarts or skips ahead." },
+      { title: "Named profiles", detail: "Switch layouts with automatic backups, and import or export them." },
+      { title: "Schedules and blackouts", detail: "Set start, stop and quiet times, with a warning when they overlap." },
+      { title: "Dry run", detail: "Logs every step in order without clicking or typing." },
+      { title: "Commands and phone status", detail: "Control it from the command line, and check it from a phone on a private, read-only page." },
+    ],
+    flow: [
+      "Build the steps or import a profile",
+      "Try it as a dry run",
+      "Choose the target window",
+      "Start and let go of the mouse",
+      "Take over at any time",
+    ],
+    decisions: [
+      {
+        title: "The person always wins",
+        detail:
+          "Real mouse movement or typing interrupts the run, while small nudges are ignored. Resuming after a chosen idle time is optional, so Sapi never takes the mouse back unexpectedly by default.",
+      },
+      {
+        title: "Check before every input",
+        detail:
+          "With a target window set, its title is checked before each click or key press, not only at the start. It can't prove that a button is still in the same place, which is what screen checks are for.",
+      },
+      {
+        title: "Extend, don't rewrite",
+        detail:
+          "Building on Move Mouse kept its proven actions and layout format. The new parts live in small separate files, and the license and credit stay in place.",
+      },
+    ],
+    outcome:
+      "The app includes a redesigned interface in light and dark themes, a guarded run loop, profile backups, a command line, a private phone page, and tests that replace the mouse and keyboard with stand-ins.",
+    next:
+      "Add an editor for screen checks, which are set up in a file today, and compare them with fixed waits for speed and missed clicks.",
+  },
+  {
+    number: "03",
+    id: "bantay-case-study",
+    category: "Browser extension · Alerts · Local-first",
+    title: "Bantay",
+    subtitle: "Follow one number on any web page and hear about it when it matters.",
+    problemLine:
+      "Many pages have no alerts of their own, and watching a whole page can mean a message for every small change.",
+    solutionLine:
+      "Right-click the exact text or number to follow, choose when it matters, and get a message in plain words.",
+    image: BANTAY,
+    alt: "Bantay with made-up trackers for a lamp's price and stock, ferry seats and a parcel, showing a price alert and recent checks",
+    status: "Personal tool: a signed Firefox extension with a service on the same PC. The code is private.",
+    format: "Source-based product walkthrough with sample data",
+    audience: "Someone waiting on a price, a seat, a status or a limit on a web page",
+    scope: "Browser extension · Interaction design · Local service",
+    challenge:
+      "The useful part of a page is often one number deep inside it, sometimes behind a sign-in. A tracker has to find that part again after the page changes, tell a slow page from a missing value, and avoid sending the same alert twice.",
+    goal:
+      "Let someone point at what they care about, describe when it matters without writing code, and trust that a quiet phone means nothing happened.",
+    features: [
+      { title: "Track this", detail: "Right-click any text or number in Firefox to follow just that part." },
+      { title: "Plain conditions", detail: "Alert when it changes, appears, contains a word or passes a limit. Combine up to nine parts." },
+      { title: "Your alert channels", detail: "Telegram, Discord, Slack, ntfy or any web address." },
+      { title: "Alerts that wait", detail: "Saved before sending and retried after an outage or restart, with the original time." },
+      { title: "Less noise", detail: "Reminders, loudness and quiet hours, with no repeat when only the wording changes." },
+      { title: "Problem warnings", detail: "Tells you when a part goes missing, a page needs a sign-in or Firefox stops checking." },
+      { title: "Claude routines", detail: "An alert can start a chosen AI routine, limited to the access you allow." },
+      { title: "Test mode", detail: "Shows what would be sent or started without doing it." },
+    ],
+    flow: [
+      "Right-click the part to follow",
+      "Choose when to alert",
+      "Preview the message",
+      "Bantay checks in the background",
+      "Get the alert and open the page",
+    ],
+    decisions: [
+      {
+        title: "Keep the extension small",
+        detail:
+          "Firefox only reads pages. Rules, messages and channels live in the local service, so most improvements don't need a new signed extension.",
+      },
+      {
+        title: "Stay on the computer",
+        detail:
+          "The service answers only on the same PC, and Firefox asks before reading each new website. Page content isn't uploaded; only the alert text goes to the channel you pick.",
+      },
+      {
+        title: "Separate the condition from the message",
+        detail:
+          "A number that keeps moving past its limit is one event, not a new alert each time. Tracking the condition on its own keeps the phone quiet without missing the next real change.",
+      },
+    ],
+    outcome:
+      "The tool includes exact element tracking, combined conditions, five kinds of alert channel, a saved alert queue, an activity timeline, routine starts, and automated tests for the rules and the extension.",
+    next:
+      "Test whether a first-time user can set up a useful tracker without help, and measure how often tracked parts survive real website redesigns.",
+  },
+  {
+    number: "04",
     id: "bayad-case-study",
     category: "Personal finance · Multi-person workflows",
     title: "Bayad",
@@ -112,7 +232,7 @@ const caseStudies = [
       "Test whether a first-time participant can verify a complex bill and confirm a settlement without asking the expense creator for help.",
   },
   {
-    number: "03",
+    number: "05",
     id: "spend-case-study",
     category: "Enterprise UX · Decision support",
     title: "Spend Master",
@@ -161,7 +281,7 @@ const caseStudies = [
       "Give users realistic investigation tasks and check whether they can identify the next action, not just interpret a chart.",
   },
   {
-    number: "04",
+    number: "06",
     id: "fraud-case-study",
     category: "Enterprise UX · Explainable review",
     title: "Fraud Master",
@@ -210,7 +330,7 @@ const caseStudies = [
       "Test whether reviewers understand why a case was flagged and can override or investigate a recommendation appropriately.",
   },
   {
-    number: "05",
+    number: "07",
     id: "engineering-case-study",
     category: "Software architecture · Full-stack engineering",
     title: "Slotwise, Roomledger & Inkwell",
@@ -337,6 +457,20 @@ const UXCaseStudies = () => (
                 <p>{study.goal}</p>
               </div>
             </div>
+
+            {study.features && (
+              <div className="ux_case_features">
+                <h4>Features</h4>
+                <ul className="ux_case_feature_grid">
+                  {study.features.map((feature) => (
+                    <li key={feature.title}>
+                      <strong>{feature.title}</strong>
+                      <span>{feature.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="ux_case_flow_block">
               <h4>02 / The main task flow</h4>
