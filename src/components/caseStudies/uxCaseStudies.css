@@ -74,27 +74,34 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 300ms ease;
-}
-
-#galaw-case-study .ux_case_image img {
   object-fit: contain;
 }
 
+/* The box can be taller than the 16:10 pictures, so each one is shown whole on
+   a matching color. */
 #desensitizer-case-study .ux_case_image,
 #sapi-case-study .ux_case_image {
   background: #20203d;
 }
 
-#desensitizer-case-study .ux_case_image img,
-#sapi-case-study .ux_case_image img {
-  object-fit: contain;
-  transform: none;
+#bantay-case-study .ux_case_image {
+  background: #0f1413;
 }
 
-.ux_case_summary:hover .ux_case_image img {
-  transform: scale(1.025);
+#bayad-case-study .ux_case_image {
+  background: #007a56;
+}
+
+#spend-case-study .ux_case_image {
+  background: #491d4e;
+}
+
+#fraud-case-study .ux_case_image {
+  background: #121317;
+}
+
+#engineering-case-study .ux_case_image {
+  background: linear-gradient(#17182d 50%, #2e2f5f 50%);
 }
 
 /* Sits in the teaser text, not over the image, where it hid parts of the
@@ -416,6 +423,11 @@
   gap: 1.4rem;
 }
 
+.ux_case_status {
+  color: var(--color-light);
+  font-size: var(--text-sm);
+}
+
 .ux_case_contact_link {
   padding-block: 0.4rem;
   font-size: var(--text-sm);
@@ -489,7 +501,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ux_case_image img,
   .ux_case_chevron {
     transition: none;
   }
