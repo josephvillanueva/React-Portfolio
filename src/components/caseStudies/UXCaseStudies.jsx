@@ -166,6 +166,7 @@ const caseStudies = [
       { title: "Alerts from other apps", detail: "Another program on the same PC, such as Sapi, can send its alerts through Bantay." },
       { title: "Test mode", detail: "Shows what would be sent or started without doing it." },
       { title: "Check progress and history", detail: "Each tracker shows when it is being checked. Colored bars keep up to 40 checks, and a timeline lists alerts and problems." },
+      { title: "A dog that barks", detail: "The animated dog barks twice, without sound, when you open Bantay and as Check all finishes each tracker." },
       { title: "Built-in help", detail: "Explains every feature, with a search that works offline." },
     ],
     flow: [
