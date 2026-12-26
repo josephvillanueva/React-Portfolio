@@ -81,7 +81,7 @@ const projects = [
     title: "Bantay: Web Page Tracking & Alerts",
     // The code lives in a private repository, so the card has no source link.
     description:
-      "Right-click any text or number in Firefox to follow it, then get an alert when it changes, appears or passes a limit. Alerts go to Telegram, Discord, Slack, ntfy or any web address, and are saved and retried after an outage. Includes reminders, quiet hours, a test mode and AI routine starts.",
+      "Right-click any text or number in Firefox to follow it, then get an alert when it changes, appears or passes a limit. Alerts go to Telegram, Discord, Slack, ntfy or any web address, and are saved and retried after an outage. Includes reminders, quiet hours, alerts from other apps, a test mode, AI routine starts and built-in help.",
     architecture: {
       src: BANTAY_ARCH,
       alt: "A Firefox extension opens due pages in the background and sends the tracked parts to a Python service that answers only on the same computer. Its rules decide when an alert is new, and a queue saved to disk sends it to the chosen channel with retries. An alert can also start a Claude routine the user turned on. Trackers, state and tokens stay in local files.",

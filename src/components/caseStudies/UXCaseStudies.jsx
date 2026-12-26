@@ -154,12 +154,16 @@ const caseStudies = [
     features: [
       { title: "Track this", detail: "Right-click any text or number in Firefox to follow just that part." },
       { title: "Plain conditions", detail: "Alert when it changes, appears, contains a word or passes a limit. Combine up to nine parts." },
+      { title: "Your own words", detail: "Write the message, with the live value and the old one filled in." },
       { title: "Your alert channels", detail: "Telegram, Discord, Slack, ntfy or any web address." },
       { title: "Alerts that wait", detail: "Saved before sending and retried after an outage or restart, with the original time." },
       { title: "Less noise", detail: "Reminders, loudness and quiet hours, with no repeat when only the wording changes." },
-      { title: "Problem warnings", detail: "Tells you when a part goes missing, a page needs a sign-in or Firefox stops checking." },
+      { title: "Problem warnings", detail: "Tells you when a part goes missing, a page needs a sign-in, Firefox stops checking or a routine can't be reached." },
       { title: "Claude routines", detail: "An alert can start a chosen AI routine, limited to the access you allow." },
+      { title: "Alerts from other apps", detail: "Another program on the same PC, such as Sapi, can send its alerts through Bantay." },
       { title: "Test mode", detail: "Shows what would be sent or started without doing it." },
+      { title: "Check history", detail: "Colored bars show the last 30 checks, and a timeline lists recent alerts and problems." },
+      { title: "Built-in help", detail: "Explains every feature, with a search that works offline." },
     ],
     flow: [
       "Right-click the part to follow",
