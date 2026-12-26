@@ -165,7 +165,7 @@ const caseStudies = [
       { title: "Claude routines", detail: "An alert can start a chosen AI routine, limited to the access you allow." },
       { title: "Alerts from other apps", detail: "Another program on the same PC, such as Sapi, can send its alerts through Bantay." },
       { title: "Test mode", detail: "Shows what would be sent or started without doing it." },
-      { title: "Check history", detail: "Colored bars show the last 30 checks, and a timeline lists recent alerts and problems." },
+      { title: "Check progress and history", detail: "Each tracker shows when it is being checked. Colored bars keep up to 40 checks, and a timeline lists alerts and problems." },
       { title: "Built-in help", detail: "Explains every feature, with a search that works offline." },
     ],
     flow: [
