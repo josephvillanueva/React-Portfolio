@@ -76,7 +76,11 @@ const caseStudies = [
       "Sapi can require the right window before every click, stops when you take over, and says why it stopped.",
     image: SAPI,
     alt: "Sapi settings with a sample list of steps, and the small card showing the running profile, its time in this pass and a Stop button",
-    status: "Built on Move Mouse, an open-source app by sw3103.",
+    links: [
+      { url: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.0/Sapi-1.0.0-portable.zip", label: "Download Sapi", arrow: "↓" },
+      { url: "https://github.com/josephvillanueva/React-Portfolio/releases/tag/sapi-1.0.0", label: "Release notes" },
+    ],
+    status: "Windows 10 and 11, 64-bit and 32-bit (11 MB zip). Built on Move Mouse, an open-source app by sw3103.",
     format: "Source-based product walkthrough with sample data",
     audience: "Someone repeating the same clicks and keys on their own Windows PC",
     scope: "Desktop UX · Automation safety · Windows integration",
@@ -542,7 +546,7 @@ const UXCaseStudies = () => (
                   rel="noopener noreferrer"
                   className={linkIndex === 0 ? "btn btn-primary" : "btn"}
                 >
-                  {link.label} ↗
+                  {link.label} {link.arrow ?? "↗"}
                 </a>
               ))}
               {study.status && <p className="ux_case_status">{study.status}</p>}

@@ -63,7 +63,8 @@ const projects = [
     image: SAPI,
     imageAlt: "Sapi settings with a sample list of steps, and the small card showing the running profile and a Stop button",
     title: "Sapi: Safer Mouse & Keyboard Automation",
-    // The code lives in a private repository, so the card has no source link.
+    // The repository is private; the download includes this build's source.
+    download: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.0/Sapi-1.0.0-portable.zip",
     description:
       "A Windows app that repeats clicks, keys, waits and scripts from named profiles. It can require the right window before every click, wait for something to appear on screen, and stops when you move the mouse. Includes schedules, dry runs, a command line and a private phone status page.",
     status: "Built on Move Mouse, an open-source app by sw3103.",
@@ -458,7 +459,7 @@ const Portfolio = () => {
           a11y={{ containerMessage: "Portfolio projects", containerRoleDescriptionMessage: "carousel", itemRoleDescriptionMessage: "project", wrapperLiveRegion: false }}
         >
         {projects.map((project) => {
-          const { id, image, imageAlt, title, github, demo, tech, architecture, status, description } =
+          const { id, image, imageAlt, title, github, demo, download, tech, architecture, status, description } =
             project;
           return (
             <SwiperSlide key={id} className="portfolio_slide">
@@ -506,6 +507,11 @@ const Portfolio = () => {
                       rel="noreferrer"
                     >
                       Live Demo
+                    </a>
+                  )}
+                  {download && (
+                    <a href={download} className="btn btn-primary">
+                      Download
                     </a>
                   )}
                   {status && <p className="portfolio_status">{status}</p>}
