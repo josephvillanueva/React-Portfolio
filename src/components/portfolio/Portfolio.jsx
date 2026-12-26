@@ -64,7 +64,7 @@ const projects = [
     imageAlt: "Sapi settings with a sample list of steps, and the small card showing the running profile and a Stop button",
     title: "Sapi: Safer Mouse & Keyboard Automation",
     // The repository is private; the download includes this build's source.
-    download: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.0/Sapi-1.0.0-portable.zip",
+    download: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.1/Sapi-1.0.1-portable.zip",
     description:
       "A Windows app that repeats clicks, keys, waits and scripts from named profiles. It can require the right window before every click, wait for something to appear on screen, and stops when you move the mouse. Includes schedules, dry runs, a command line and a private phone status page.",
     status: "Built on Move Mouse, an open-source app by sw3103.",
