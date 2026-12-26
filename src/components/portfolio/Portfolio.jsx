@@ -434,7 +434,7 @@ const Portfolio = () => {
         <div className="portfolio_carousel-controls" aria-label="Project carousel controls">
           <p aria-live={isPaused ? "polite" : "off"}>Project {activeIndex + 1} of {projects.length}</p>
           <button type="button" className="portfolio_carousel-arrow" onClick={() => { swiper?.slidePrev(); setIsPaused(true); }} aria-label="Previous projects" title="Previous projects"><IoChevronBack aria-hidden="true" /></button>
-          {!reducedMotion && <button type="button" className="btn portfolio_carousel-toggle" onClick={() => setIsPaused(value => !value)} aria-label={isPaused ? "Play carousel" : "Pause carousel"} title={isPaused ? "Play carousel" : "Pause carousel"}>{isPaused ? <IoPlay aria-hidden="true" /> : <IoPause aria-hidden="true" />}</button>}
+          {!reducedMotion && <button type="button" className="btn portfolio_carousel-toggle" onClick={() => setIsPaused(value => !value)} aria-label={isPaused ? "Play carousel" : "Pause carousel"} title={isPaused ? "Play carousel" : "Pause carousel"}><span className={`icon_swap${isPaused ? " is-on" : ""}`} aria-hidden="true"><IoPause /><IoPlay /></span></button>}
           <button type="button" className="portfolio_carousel-arrow" onClick={() => { swiper?.slideNext(); setIsPaused(true); }} aria-label="Next projects" title="Next projects"><IoChevronForward aria-hidden="true" /></button>
         </div>
         <div
