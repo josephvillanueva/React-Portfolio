@@ -66,7 +66,7 @@ const projects = [
     // The repository is private; the download includes this build's source.
     download: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.1/Sapi-1.0.1-portable.zip",
     description:
-      "A Windows app that repeats clicks, keys, waits and scripts from named profiles. It can require the right window before every click, wait for something to appear on screen, and stops when you move the mouse. Includes schedules, dry runs, a command line and a private phone status page.",
+      "A Windows app that repeats clicks, scrolls, keys and scripts from named profiles. It records a scroll as you do it, can require the right window before every click, and stops when you move the mouse. Includes schedules, stop alerts, dry runs, a command line and built-in help.",
     status: "Built on Move Mouse, an open-source app by sw3103.",
     architecture: {
       src: SAPI_ARCH,
