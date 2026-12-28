@@ -11,10 +11,10 @@ export default function Thinking() {
       <h1>How I think</h1>
       <p className="page_lead">This is how I decide what to build, what can wait and what to say no to</p>
       <ol className="principles">
-        {principles.map(({ title, detail, product: slug }) => {
+        {principles.map(({ title, detail, product: slug }, index) => {
           const product = findProduct(slug);
           return (
-            <li key={title} style={{ "--accent": product.accent }}>
+            <li key={title} className={index % 2 ? undefined : "band"} style={{ "--accent": product.accent }}>
               <div>
                 <h2>{title}</h2>
                 <p>{detail}</p>

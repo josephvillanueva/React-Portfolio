@@ -28,6 +28,9 @@ function ProductPage({ product }) {
   usePage(product.name, product.line);
   const at = products.indexOf(product);
   const next = products[(at + 1) % products.length];
+  // The arrow stays on the same line as the last word of the name.
+  const firstWords = next.name.split(" ");
+  const lastWord = firstWords.pop();
   const { architecture } = project;
 
   return (
@@ -59,7 +62,7 @@ function ProductPage({ product }) {
       {project.status && <p className="note">{project.status}</p>}
 
       {problem ? (
-        <section className="story">
+        <section className="story band">
           <div>
             <h2>The problem</h2>
             <p>{problem}</p>
@@ -88,7 +91,7 @@ function ProductPage({ product }) {
       )}
 
       {path && (
-        <section>
+        <section className="band">
           <h2>How you use it</h2>
           <ol className="path">
             {path.map((stage) => <li key={stage}>{stage}</li>)}
@@ -118,14 +121,14 @@ function ProductPage({ product }) {
       <TechList items={project.tech} />
 
       {toCheck && (
-        <section className="next_test">
+        <section className="next_test band">
           <h2>What I still need to check</h2>
           <p>{toCheck}</p>
         </section>
       )}
 
       <Link to={`/products/${next.slug}`} className="next" style={{ "--accent": next.accent }}>
-        <span>Next: <strong>{next.name}</strong> <PiArrowRightBold aria-hidden="true" /><small>{next.line}</small></span>
+        <span>Next: <strong>{firstWords.map((word) => `${word} `)}<span className="next_end">{lastWord}<PiArrowRightBold aria-hidden="true" /></span></strong><small>{next.line}</small></span>
         <img src={next.slides[0].src} alt="" width="1600" height="1200" loading="lazy" />
       </Link>
     </article>

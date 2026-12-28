@@ -1,3 +1,4 @@
+import { PiArrowSquareOutBold, PiDownloadSimpleBold } from "react-icons/pi";
 import ME from "../assets/me-about-portrait.jpg";
 import CV from "../assets/Joseph_Villanueva_Resume.pdf";
 import { usePage } from "../components/site/usePage";
@@ -46,41 +47,47 @@ export default function About() {
           <p>{"I work at SMITS, the IT company of San Miguel Corporation\nMost of my job is making sure what the business wants is something the team can really build\nI also help decide how we use AI at work, since I use it every day anyway"}</p>
           <p>{"What I really want next is a Product Owner role\nI already do a lot of it at work and on my own products, so I want it to be the actual job"}</p>
           <div className="actions">
-            <a href={CV} download className="btn btn-primary">Download CV</a>
-            <a href="https://www.linkedin.com/in/josephgabrielgvillanueva/" className="btn" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={CV} download className="btn btn-primary"><PiDownloadSimpleBold aria-hidden="true" />Download CV</a>
+            <a href="https://www.linkedin.com/in/josephgabrielgvillanueva/" className="btn" target="_blank" rel="noreferrer">LinkedIn<PiArrowSquareOutBold aria-hidden="true" /></a>
           </div>
         </div>
       </div>
 
-      <dl className="numbers">
+      <dl className="numbers band">
         {NUMBERS.map(([value, label]) => <div key={value}><dt>{value}</dt><dd>{label}</dd></div>)}
       </dl>
 
-      <h2 className="page_sub">Experience</h2>
-      <ol className="roles">
-        {ROLES.map(([when, title, company, detail]) => (
-          <li key={when}>
-            <span className="roles_when">{when}</span>
-            <div>
-              <h3>{title}</h3>
-              <p className="roles_company">{company}</p>
-              {detail && <p>{detail}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
+      <section>
+        <h2 className="page_sub">Experience</h2>
+        <ol className="roles">
+          {ROLES.map(([when, title, company, detail]) => (
+            <li key={when}>
+              <span className="roles_when">{when}</span>
+              <div>
+                <h3>{title}</h3>
+                <p className="roles_company">{company}</p>
+                {detail && <p>{detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <h2 className="page_sub">What I use</h2>
-      <dl className="tools">
-        {TOOLS.map(([group, list]) => <div key={group}><dt>{group}</dt><dd>{list}</dd></div>)}
-      </dl>
+      <section className="band">
+        <h2 className="page_sub">What I use</h2>
+        <dl className="tools">
+          {TOOLS.map(([group, list]) => <div key={group}><dt>{group}</dt><dd>{list}</dd></div>)}
+        </dl>
+      </section>
 
-      <h2 className="page_sub">People I&apos;ve worked with</h2>
-      <ul className="people">
-        {PEOPLE.map(([name, href, how]) => (
-          <li key={name}><a href={href} target="_blank" rel="noreferrer">{name}</a>, {how}</li>
-        ))}
-      </ul>
+      <section>
+        <h2 className="page_sub">People I&apos;ve worked with</h2>
+        <ul className="people">
+          {PEOPLE.map(([name, href, how]) => (
+            <li key={name}><a href={href} target="_blank" rel="noreferrer">{name}</a>, {how}</li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

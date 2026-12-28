@@ -13,6 +13,9 @@ const OLD_LINKS = {
   "#portfolio": "/products", "#contact": "/contact", "#engineering-case-study": "/products/slotwise",
 };
 
+// Sapi follows Bantay and both are green, so its section uses its purple.
+const TINTS = { sapi: "#8f7cf0" };
+
 export default function Home() {
   usePage("", "Products by Joseph Villanueva, Systems Analyst and UI/UX Lead, and why he made each one.");
   const { hash } = useLocation();
@@ -39,9 +42,9 @@ export default function Home() {
       </section>
 
       <section className="wrap showcase" aria-labelledby="showcase-title">
-        <h2 id="showcase-title">Start with these five</h2>
+        <header className="showcase_strip band"><h2 id="showcase-title">Start with these five</h2></header>
         {featured.map((product, index) => (
-          <article className="show" key={product.slug} style={{ "--accent": product.accent }}>
+          <article className="show band" key={product.slug} style={{ "--accent": product.accent, "--tint": TINTS[product.slug] }}>
             <Carousel slides={product.slides} name={product.name} eager={index === 0} />
             <div className="show_text">
               {product.mascot && <img className="show_mascot" src={product.mascot.src} alt={product.mascot.alt} loading="lazy" />}
@@ -53,7 +56,7 @@ export default function Home() {
             </div>
           </article>
         ))}
-        <Link to="/products" className="btn btn-primary showcase_all">See all {products.length}</Link>
+        <div className="showcase_strip band"><Link to="/products" className="btn btn-primary">See all {products.length}</Link></div>
       </section>
 
       <section className="wrap play" aria-labelledby="play-title">

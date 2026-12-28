@@ -7,6 +7,10 @@
 /* The copy puts one thought on each line. */
 .hero_text > p, .show_problem, .game_answer p, .story p, .decisions p, .next_test p, .principles p, .about p, .note, .carousel_foot p { white-space: pre-line; }
 
+/* A section with its own full-width background. The shadow paints past the
+   content column to both edges of the window without making the page wider. */
+.band { --band: color-mix(in srgb, var(--tint, var(--accent, var(--color-primary))) 15%, var(--color-bg)); padding-block: clamp(3rem, 7vw, 5.5rem); background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+
 /* Header */
 .site_header { position: sticky; top: 0; z-index: 10; padding: 0.75rem 1.5rem; background: color-mix(in srgb, var(--color-bg) 82%, transparent); backdrop-filter: blur(14px); }
 .site_header-bar { display: flex; align-items: center; gap: var(--space-6); max-width: 74rem; margin-inline: auto; }
@@ -34,9 +38,9 @@
 @media (max-width: 760px) { .hero { height: calc(100svh - 10.5rem); min-height: 33rem; overflow: visible; margin-bottom: 2.5rem; } .hero_text > p { font-size: var(--text-base); margin-top: var(--space-4); } }
 
 /* Home: featured products */
-.showcase { margin-top: clamp(4rem, 9vw, 7rem); }
-.showcase > h2, .play h2, .page_sub { font-size: var(--text-section); }
-.show { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.showcase_strip { --band: var(--color-bg-variant); padding-block: clamp(2rem, 4vw, 3rem); text-align: center; }
+.showcase h2, .play h2, .page_sub { font-size: var(--text-section); }
+.show { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
 .show:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .show:nth-of-type(even) .carousel { order: 2; }
 .show_mascot { width: auto; height: 5.5rem; margin-bottom: var(--space-3); object-fit: contain; }
@@ -46,11 +50,10 @@
 .show_problem { margin: var(--space-4) 0 var(--space-6); color: var(--color-light); text-wrap: pretty; }
 .show_no { margin: calc(var(--space-6) * -1 + var(--space-4)) 0 var(--space-6); }
 .show_no strong { display: block; color: var(--accent-text, var(--color-light)); font-size: var(--text-sm); font-weight: 600; }
-.showcase_all { display: block; width: fit-content; margin: clamp(3rem, 7vw, 5rem) auto 0; }
 @media (max-width: 860px) { .show, .show:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } .show:nth-of-type(even) .carousel { order: 0; } }
 
 /* The decision game */
-.play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; margin-top: clamp(5rem, 11vw, 9rem); }
+.play { padding-block: clamp(3rem, 7vw, 5.5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
 .play > div:first-child p { margin-top: var(--space-3); color: var(--color-light); }
 .game { min-height: 23rem; display: flex; flex-direction: column; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--radius-lg); background: var(--color-bg-variant); }
 .game_meta { display: flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; color: var(--color-light); font-size: var(--text-sm); }
@@ -69,7 +72,6 @@
 .page { padding-top: clamp(2rem, 6vw, 4.5rem); }
 .page h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: 0; text-wrap: balance; }
 .page_lead { max-width: 40rem; margin-top: var(--space-4); color: var(--color-light); font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
-.page_sub { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .page section { margin-top: clamp(3rem, 7vw, 5rem); }
 .page > section > h2, .story h2 { font-size: var(--text-title); }
 
@@ -114,7 +116,7 @@ section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
 .more summary::-webkit-details-marker { display: none; }
 .more summary:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .more[open] summary { margin-bottom: var(--space-3); }
-.more_hint { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.6rem; color: var(--color-light); font-size: var(--text-sm); }
+.more_hint { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.5rem; color: var(--color-light); font-size: var(--text-sm); }
 .more_hint svg { width: 2.25rem; height: 2.25rem; padding: 0.6rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--color-white); transition: transform 200ms ease; }
 .more[open] .more_hint svg { transform: rotate(180deg); }
 .more[open] .more_show, .more:not([open]) .more_hide { display: none; }
@@ -128,7 +130,8 @@ section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
 .next_test p { max-width: 48rem; margin-top: var(--space-3); font-size: var(--text-lg); text-wrap: pretty; }
 .next { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; align-items: center; gap: var(--space-6); margin-top: clamp(3.5rem, 8vw, 6rem); padding: 1.25rem 1.25rem 1.25rem clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius-lg); background: var(--color-bg-variant); color: var(--color-white); font-size: var(--text-title); line-height: 1.3; }
 .next:hover { background: color-mix(in srgb, var(--accent) 22%, var(--color-bg-variant)); }
-.next svg { width: 1.2rem; height: 1.2rem; vertical-align: -0.15em; transition: transform 200ms ease; }
+.next_end { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+.next svg { flex-shrink: 0; width: 1.2rem; height: 1.2rem; transition: transform 200ms ease; }
 .next:hover svg { transform: translateX(4px); }
 .next small { display: block; margin-top: var(--space-2); color: var(--color-light); font-size: var(--text-base); }
 .next img { height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); }
@@ -141,7 +144,8 @@ section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
 
 /* How I think */
 .principles { counter-reset: rule; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
-.principles li { counter-increment: rule; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(1.5rem, 3.5vw, 2.5rem); }
+.page .play { margin-top: 0; }
+.principles li { counter-increment: rule; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(3rem, 6vw, 4.5rem); }
 .principles h2 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.1; }
 .principles h2::before { content: counter(rule) ". "; color: var(--accent); }
 .principles p { max-width: 36rem; margin: var(--space-3) 0; color: var(--color-light); font-size: var(--text-lg); line-height: 1.6; text-wrap: pretty; }
@@ -179,7 +183,7 @@ section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
 /* Footer */
 @media (hover: hover) { .only-touch { display: none; } }
 @media (hover: none) { .only-keys { display: none; } }
-.site_footer { margin-top: clamp(5rem, 11vw, 9rem); padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; background: var(--color-bg-variant); }
+.site_footer { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; background: var(--color-bg-variant); }
 .site_footer-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-8); }
 .site_footer-lead { max-width: 22ch; text-wrap: balance; margin-bottom: var(--space-6); font-family: var(--font-display); font-size: var(--text-section); font-weight: 800; line-height: 1.1; letter-spacing: 0; }
 .site_footer-links { display: flex; gap: var(--space-2); }
@@ -187,7 +191,7 @@ section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
 .site_footer-end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-8); margin-top: var(--space-12); color: var(--color-light); }
 @media (max-width: 720px) { .site_footer { padding-bottom: 6.5rem; } }
 
-.actions .btn { display: inline-flex; align-items: center; gap: 0.55rem; }
+.actions .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
 .actions .btn svg { flex-shrink: 0; width: 1.15rem; height: 1.15rem; }
 @media (prefers-reduced-motion: reduce) {
   .back svg, .next svg, .more_hint svg { transition: none; }
