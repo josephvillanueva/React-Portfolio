@@ -1,0 +1,27 @@
+.eggs { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.egg_actor { position: absolute; display: grid; justify-items: center; gap: 0.5rem; }
+.egg_actor img { width: auto; height: clamp(7rem, 20vh, 11rem); object-fit: contain; }
+.egg_line { padding: 0.45rem 1rem; border-radius: 99px; background: #fff; color: #16162e; font-weight: 700; font-size: var(--text-sm); box-shadow: 0 8px 24px rgb(0 0 0 / 30%); white-space: nowrap; }
+.egg-bantay .egg_actor { right: 2rem; bottom: 0; animation: egg-peek 4s ease both; }
+.egg-bantay img { animation: egg-bark 0.32s ease 0.7s 4 alternate; }
+.egg-kain .egg_actor { left: 0; bottom: 1rem; animation: egg-run 3.8s linear both; }
+.egg-kain img { animation: egg-hop 0.28s ease infinite alternate; }
+.egg-galaw .egg_actor { left: 50%; bottom: 1rem; margin-left: -4rem; animation: egg-peek 4s ease both; }
+.egg-galaw img, .egg-galaw .egg_line { animation: egg-jump 0.6s cubic-bezier(0.3, 0, 0.4, 1) 0.4s 5 alternate; }
+.egg-sapi .egg_actor { left: 0; top: 0; translate: 45vw 45vh; transition: translate 380ms cubic-bezier(0.2, 0.8, 0.3, 1); animation: egg-fade 4.2s ease both; }
+.egg-sapi img { height: 5rem; }
+.egg-bayad img { position: absolute; top: -8rem; width: 6rem; height: 6rem; object-fit: contain; animation: egg-fall 2.4s ease-in both; }
+.egg_toast { position: absolute; left: 50%; top: 5rem; padding: 0.6rem 1.2rem; border-radius: 99px; background: var(--color-white); color: var(--color-bg); font-size: var(--text-sm); font-weight: 600; translate: -50% -8rem; transition: translate 350ms cubic-bezier(0.2, 0.9, 0.3, 1.2); white-space: nowrap; }
+.egg_toast.is-on { translate: -50% 0; }
+@keyframes egg-peek { 0%, 100% { transform: translateY(110%); } 15%, 85% { transform: none; } }
+@keyframes egg-bark { to { transform: rotate(-9deg) scale(1.08); } }
+@keyframes egg-run { from { transform: translateX(-12rem); } to { transform: translateX(calc(100vw + 4rem)); } }
+@keyframes egg-hop { to { transform: translateY(-14px) rotate(4deg); } }
+@keyframes egg-jump { to { transform: translateY(-9rem); } }
+@keyframes egg-fade { 0%, 100% { opacity: 0; } 10%, 88% { opacity: 1; } }
+@keyframes egg-fall { to { transform: translateY(calc(100vh + 10rem)) rotate(var(--turn)); } }
+@media (prefers-reduced-motion: reduce) {
+  .egg_actor, .egg_actor img, .egg_toast { animation: none !important; transition: none !important; }
+  .egg-kain .egg_actor { left: 2rem; }
+  .egg-bayad img { animation: none; top: auto; bottom: 1rem; }
+}
