@@ -145,7 +145,7 @@ const caseStudies = [
       "Right-click the exact text or number to follow, choose when it matters, and get a message in plain words.",
     image: BANTAY,
     mascot: "bantay",
-    alt: "Bantay with made-up trackers for a lamp's price and stock, ferry seats and a parcel, showing a price alert and recent checks",
+    alt: "Bantay with a made-up desk lamp script: its price trigger is met, stock is being watched and a voucher can't be read, and it sends a Telegram message when any trigger is met",
     status: "Personal project for Firefox on Windows.",
     format: "Source-based product walkthrough with sample data",
     audience: "Someone waiting on a price, a seat, a status or a limit on a web page",

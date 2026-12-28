@@ -80,7 +80,7 @@ const projects = [
     id: 17,
     image: BANTAY,
     mascot: "bantay",
-    imageAlt: "Bantay with made-up trackers, showing a price alert for a desk lamp and its recent checks",
+    imageAlt: "Bantay with a made-up desk lamp script: its price trigger is met, stock is being watched and a voucher can't be read, and it sends a Telegram message when any trigger is met",
     title: "Bantay: Web Page Tracking & Alerts",
     // The code lives in a private repository, so the card has no source link.
     description:
