@@ -1,80 +1,80 @@
 // Real decisions from the products. `built` is what I did; `why` is the reason
-// recorded in each project's notes.
+// recorded in each project's notes. Same voice as stories.js.
 export const decisions = [
   {
     product: "bayad",
-    idea: "Let people pay each other inside Bayad.",
+    idea: "Should people be able to pay each other inside Bayad?",
     built: false,
-    why: "It would be nice, but gateways charge per transaction and I'd need a registered business. So you pay in your own app, upload the proof, and the other person confirms. It's free, and I don't have to hold anyone's money.",
+    why: "Would be nice but gateways charge per transaction and I'd need a registered business\nSo you just pay in your own app and upload the proof\nIt's free and I don't have to hold anyone's money",
   },
   {
     product: "bantay",
-    idea: "Save every alert first before sending it.",
+    idea: "Should Bantay save every alert first before sending it?",
     built: true,
-    why: "If the internet drops and the alert is just gone, you'd think nothing happened. So it's saved first and keeps trying, even after a restart.",
+    why: "If the internet drops and the alert is just gone, you'd think nothing happened\nSo it saves first and keeps trying",
   },
   {
     product: "bayad",
-    idea: "Use paid AI to read receipts so nobody has to type the items.",
+    idea: "Should Bayad use paid AI to read receipts so nobody has to type the items?",
     built: false,
-    why: "Nobody wants to pay for AI just to split a bill. But typing receipts really is annoying, so I came back to it later and made one that's free and runs in the browser.",
+    why: "Nobody wants to pay for AI just to split a bill but typing receipts really is annoying so I came back to it and made a free one",
   },
   {
     product: "kain",
-    idea: "Notify the whole group every time a lunch QR is free.",
+    idea: "Should the whole group get notified every time a lunch QR is free?",
     built: false,
-    why: "It would message whole groups every time someone skips lunch. People would just turn off notifications, and then they'd miss the ones that matter.",
+    why: "It would message everyone every time someone skips lunch\nPeople would just turn it off",
   },
   {
     product: "galaw",
-    idea: "Let people end their fast early without making them feel bad.",
+    idea: "Should people be able to end their fast early without the app making them feel bad?",
     built: true,
-    why: "It's a timer. If you're done, you're done.",
+    why: "It's just a timer\nIf you're done, you're done",
   },
   {
     product: "sapi",
-    idea: "Take the mouse back as soon as you stop moving it.",
+    idea: "Should Sapi take the mouse back as soon as you stop moving it?",
     built: false,
-    why: "Imagine you're reading something and the mouse just moves on its own. You can turn this on and set how long it waits, but it's off by default.",
+    why: "Imagine you're reading something and the mouse just moves on its own lol\nYou can turn it on if you want, but it's off by default",
   },
   {
     product: "bayad",
-    idea: "Simplify debts, so A pays C directly and skips B.",
+    idea: "Should Bayad simplify debts, so A pays C directly and skips B?",
     built: false,
-    why: "It's fewer transfers, but now A is paying someone they never owed, and nobody knows who should confirm it. I'd rather have one more transfer that everyone understands.",
+    why: "It's fewer transfers but now A is paying someone they never owed and nobody knows who should confirm it",
   },
   {
     product: "desensitizer",
-    idea: "Say that the exported document is \"anonymized\".",
+    idea: "Should I say that the exported document is \"anonymized\"?",
     built: false,
-    why: "It would sound better, but I can't prove it. It blocks the export if it finds something left behind, and it still tells you to have someone read it.",
+    why: "It would sound better but I can't prove it\nSo it just tells you to have someone read it first",
   },
 ];
 
 export const principles = [
   {
-    title: "It has to be annoying first",
-    detail: "I don't start with a feature. I start with something that wastes time, like a free lunch nobody eats, or a group chat where everyone is asking who owes who.",
+    title: "Start with the problem, not the feature",
+    detail: "Like a free lunch nobody eats, or a group chat where everyone's asking who owes who\nIf I can't say what the problem is, it's too early to build",
     product: "kain",
   },
   {
-    title: "What does the person really want to know?",
-    detail: "In Bayad it's just two things: how much is mine, and is it paid. If a feature doesn't help with that, it can wait.",
-    product: "bayad",
+    title: "What do they need to know first?",
+    detail: "For a hotel front desk, it's just which room is free\nSo that goes at the top and everything else comes after",
+    product: "roomledger",
   },
   {
-    title: "Some things it just shouldn't do",
-    detail: "Sapi will never fight you for the mouse. Once I decided that, a lot of the other decisions became easier.",
+    title: "Decide what it won't do",
+    detail: "Like Sapi will never fight you for the mouse\nOnce that's clear, the other decisions get easier",
     product: "sapi",
   },
   {
-    title: "Don't just rely on the screen",
-    detail: "If a rule is important, hiding a button isn't enough. In Slotwise the slot itself gets locked, so two cars can't get it even if both people click at the same time.",
-    product: "slotwise",
+    title: "No can also mean not yet",
+    detail: "Nobody wants to pay for AI just to split a bill, so I said no to that\nBut typing receipts really is annoying, so it came back later as a free scanner",
+    product: "bayad",
   },
   {
-    title: "I say what I haven't checked",
-    detail: "I haven't done proper user research on these, so I won't pretend I have numbers. On most product pages I wrote what I still need to check.",
+    title: "Say what we still don't know",
+    detail: "I haven't done proper user research on these so I won't pretend I have numbers\nMost product pages have a part on what I still need to check",
     product: "bantay",
   },
 ];

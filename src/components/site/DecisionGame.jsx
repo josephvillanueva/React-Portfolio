@@ -3,6 +3,11 @@ import { Link } from "react-router-dom";
 import { decisions } from "../../data/decisions";
 import { findProduct } from "../../data/products";
 
+const verdict = (built, answer) => {
+  if (built === answer) return built ? "I said yes too" : "I said no too";
+  return built ? "I said yes" : "I said no";
+};
+
 // The visitor plays product owner on real decisions, then sees what I did.
 export default function DecisionGame({ limit = decisions.length }) {
   const cards = decisions.slice(0, limit);
@@ -14,8 +19,8 @@ export default function DecisionGame({ limit = decisions.length }) {
   if (!card) {
     return (
       <div className="game game_end" role="status">
-        <p className="game_score">We agreed on {agreed} of {cards.length}.</p>
-        <p>{agreed === cards.length ? "All of them? We'd get along." : "We can talk about the rest."}</p>
+        <p className="game_score">We agreed on {agreed} of {cards.length}</p>
+        <p>{agreed === cards.length ? "All of them? We'd get along" : "We can talk about the rest"}</p>
         <div className="actions">
           <button type="button" className="btn" onClick={() => { setIndex(0); setAgreed(0); setAnswer(null); }}>Play again</button>
           {limit < decisions.length
@@ -41,17 +46,17 @@ export default function DecisionGame({ limit = decisions.length }) {
       <p className="game_idea">{card.idea}</p>
       {answer === null ? (
         <div className="actions">
-          <button type="button" className="btn btn-primary" onClick={() => choose(true)}>I&apos;d do it</button>
-          <button type="button" className="btn" onClick={() => choose(false)}>I wouldn&apos;t</button>
+          <button type="button" className="btn btn-primary" onClick={() => choose(true)}>Yes</button>
+          <button type="button" className="btn" onClick={() => choose(false)}>No</button>
         </div>
       ) : (
         <div className="game_answer" role="status">
           <p className="game_verdict">
-            {card.built ? "I did it." : "I didn't."} {answer === card.built ? "Same as you." : "So we don't agree on this one."}
+            {verdict(card.built, answer)}
           </p>
           <p>{card.why}</p>
           <button type="button" className="btn btn-primary" onClick={() => { setIndex(index + 1); setAnswer(null); }}>
-            {index + 1 < cards.length ? "Next" : "See the score"}
+            {index + 1 < cards.length ? "Next" : "See how many we agreed on"}
           </button>
         </div>
       )}

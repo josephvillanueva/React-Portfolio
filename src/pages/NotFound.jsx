@@ -8,8 +8,8 @@ export default function NotFound() {
   return (
     <div className="wrap page lost">
       <img src={mascot.src} alt={mascot.alt} />
-      <h1>Bantay looked. There&apos;s nothing here.</h1>
-      <Link to="/products" className="btn btn-primary">See what I made</Link>
+      <h1>Bantay looked but there&apos;s nothing here</h1>
+      <Link to="/products" className="btn btn-primary">See the products</Link>
     </div>
   );
 }

@@ -29,10 +29,10 @@ export default function Home() {
       <section className="hero">
         <ToyBox />
         <div className="wrap hero_text">
-          <h1>I make apps to fix things that annoy me.</h1>
-          <p>Hi, I&apos;m Joseph. I&apos;m a Systems Analyst and UI/UX Lead at SMITS. When something could be easier, I usually end up building it.</p>
+          <h1>I figure out what&apos;s worth building</h1>
+          <p>{"Hi, I'm Joseph, Systems Analyst and UI/UX Lead at SMITS\nI look for the real problem, decide what goes in first and what can wait, then work with the team to get it out"}</p>
           <div className="actions">
-            <Link to="/products" className="btn btn-primary">See what I made</Link>
+            <Link to="/products" className="btn btn-primary">See the products</Link>
             <Link to="/thinking" className="btn">How I think</Link>
           </div>
         </div>
@@ -48,6 +48,7 @@ export default function Home() {
               <h3><Link to={`/products/${product.slug}`}>{product.name}</Link></h3>
               <p className="show_line">{product.line}</p>
               <p className="show_problem">{product.problem}</p>
+              <p className="show_no"><strong>What I said no to</strong> {product.saidNo}</p>
               <Link to={`/products/${product.slug}`} className="btn" >More about {product.name}</Link>
             </div>
           </article>
@@ -58,7 +59,7 @@ export default function Home() {
       <section className="wrap play" aria-labelledby="play-title">
         <div>
           <h2 id="play-title">What would you do?</h2>
-          <p>These are real things I had to decide on. Pick one, then see if we agree.</p>
+          <p>These are real things I had to decide on, see if we agree</p>
         </div>
         <DecisionGame limit={3} />
       </section>

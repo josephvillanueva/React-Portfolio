@@ -20,7 +20,7 @@ export const projects = [
     github: "https://github.com/josephvillanueva/Desensitizer",
     description:
       "Two Windows applications that combine local rules and model review to tokenize identifying information while preserving business rules and table context for later analysis. Encrypted projects keep mapping decisions and support token rehydration.",
-    status: "Experimental desktop tools. Human review is required, not an anonymity or compliance guarantee.",
+    status: "Still experimental, someone has to review the result and it's not an anonymity or compliance guarantee",
     tech: [
       "C# / .NET 8",
       "WPF",
@@ -38,7 +38,7 @@ export const projects = [
     download: "https://github.com/josephvillanueva/React-Portfolio/releases/download/sapi-1.0.9/Sapi-1.0.9-portable.zip",
     description:
       "A Windows app that repeats clicks, scrolls, keys and scripts from named profiles. It records a scroll as you do it, can require the right window before every click, and stops when you move the mouse. Includes schedules, stop alerts, dry runs, a command line and built-in help.",
-    status: "Built on Move Mouse, an open-source app by sw3103.",
+    status: "Built on Move Mouse, an open-source app by sw3103",
     architecture: {
       src: SAPI_ARCH,
       alt: "The main card, tray and command line start or stop a run loop on Windows. Named profiles and schedules supply its steps. Before each click or key press, safety checks confirm the target window and that the user has not taken over, and screen checks can wait for a color or image. The run state goes to a log and an optional read-only phone page.",
@@ -112,7 +112,7 @@ export const projects = [
     id: 10,
     title: "Galaw: Fitness, Fasting and Accountability on Your Phone",
     demo: "https://galaw-na.vercel.app/",
-    status: "Live with guest mode and Google sign-in. Calendar authorization is verified; appointment synchronization and phone flows remain under validation. Push reminders are not configured.",
+    status: "It's live and you can try it as a guest or sign in with Google\nCalendar sync and some phone parts are still being checked, and push reminders aren't on yet",
     architecture: {
       src: GALAW_ARCH,
       alt: "The phone PWA saves guest and account records to IndexedDB first. Signed-in updates pass through session-checked Next.js APIs to owner-scoped Supabase state and retry-safe receipts. Separate Google Calendar authorization uses server-encrypted credentials and a dedicated calendar, with daily watch maintenance. The reminder queue is implemented but production push is not configured. Community photos use private storage and expiring viewing leases.",
@@ -243,7 +243,7 @@ export const projects = [
     title: "Playible: Next-Gen Fantasy Sports on NEAR",
     // The product has shut down and its site and app no longer resolve, so
     // the card says so instead of linking to dead pages.
-    status: "Product shut down. The app and site are no longer online.",
+    status: "It already shut down, so the app and site aren't online anymore",
     tech: [
       "React.js",
       "Node.js",
@@ -297,6 +297,6 @@ export const projects = [
     id: 18,
     title: "Tambayan: Group Chat for Friends and AIs",
     tech: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "MCP"],
-    status: "I'm still building this one. It's invite only, so there's no public link yet.",
+    status: "I'm still building this one and it's invite only, so there's no public link yet",
   },
 ];

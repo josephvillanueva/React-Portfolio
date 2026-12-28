@@ -6,7 +6,7 @@ export default function ContactPage() {
   return (
     <div className="wrap page">
       <h1>Message me</h1>
-      <p className="page_lead">I&apos;m looking for Product Owner roles, but you can also message me if you have an idea or a problem you want to talk through.</p>
+      <p className="page_lead">I&apos;m looking for Product Owner roles, but you can also message me if you just have an idea</p>
       <Contact />
     </div>
   );

@@ -9,7 +9,7 @@ export default function Thinking() {
   return (
     <div className="wrap page">
       <h1>How I think</h1>
-      <p className="page_lead">I don&apos;t really have a framework with a fancy name. These are just the things I keep going back to when I&apos;m making something.</p>
+      <p className="page_lead">This is how I decide what to build, what can wait and what to say no to</p>
       <ol className="principles">
         {principles.map(({ title, detail, product: slug }) => {
           const product = findProduct(slug);
@@ -28,7 +28,7 @@ export default function Thinking() {
       <section className="play" aria-labelledby="play-title">
         <div>
           <h2 id="play-title">What would you do?</h2>
-          <p>These are eight real things I had to decide on. Pick one, then see if we agree.</p>
+          <p>These are eight real things I had to decide on, see if we agree</p>
         </div>
         <DecisionGame />
       </section>

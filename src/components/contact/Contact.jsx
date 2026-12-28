@@ -1,14 +1,12 @@
 import React, { useRef, useState } from "react";
 import "./contact.css";
-import { MdOutlineEmail } from "react-icons/md";
-import { RiMessengerLine } from "react-icons/ri";
-import { FaSms } from "react-icons/fa";
+import { PiChatCircleText, PiEnvelopeSimple, PiMessengerLogo } from "react-icons/pi";
 import emailjs from "@emailjs/browser";
 
 const OPTIONS = [
-  { Icon: MdOutlineEmail, label: "Email me", value: "josephgvillanueva24@gmail.com", href: "mailto:josephgvillanueva24@gmail.com" },
-  { Icon: RiMessengerLine, label: "Message me on Messenger", value: "Joseph G. Villanueva", href: "https://m.me/bracezz/", external: true },
-  { Icon: FaSms, label: "Text me", value: "+63 917 527 0524", href: "sms:+639175270524" },
+  { Icon: PiEnvelopeSimple, label: "Email me", value: "josephgvillanueva24@gmail.com", href: "mailto:josephgvillanueva24@gmail.com" },
+  { Icon: PiMessengerLogo, label: "Message me on Messenger", value: "Joseph G. Villanueva", href: "https://m.me/bracezz/", external: true },
+  { Icon: PiChatCircleText, label: "Text me", value: "+63 917 527 0524", href: "sms:+639175270524" },
 ];
 
 function Contact() {
@@ -98,10 +96,10 @@ function Contact() {
             className={`contact_status contact_status-${status}`}
             role="status"
           >
-            {status === "blank" && "Add your name, email and a message first."}
-            {status === "sent" && "Thanks, your message was sent."}
+            {status === "blank" && "Add your name, email and a message first"}
+            {status === "sent" && "Got it, thanks for the message"}
             {status === "error" &&
-              "Something went wrong. Your message is still here; try again or email me directly."}
+              "Something went wrong but your message is still here, try again or just email me"}
           </p>
         </form>
       </div>

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { IoChevronBack, IoChevronForward } from "react-icons/io5";
+import { PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
 import "./carousel.css";
 
 // Native scroll snapping does the swiping, so it works with touch, trackpads
@@ -37,10 +37,10 @@ export default function Carousel({ slides, name, eager = false }) {
         {many && (
           <>
             <button type="button" className="carousel_arrow is-back" onClick={() => go(index - 1)} aria-label={`Previous ${name} picture`}>
-              <IoChevronBack aria-hidden="true" />
+              <PiCaretLeftBold aria-hidden="true" />
             </button>
             <button type="button" className="carousel_arrow is-next" onClick={() => go(index + 1)} aria-label={`Next ${name} picture`}>
-              <IoChevronForward aria-hidden="true" />
+              <PiCaretRightBold aria-hidden="true" />
             </button>
           </>
         )}

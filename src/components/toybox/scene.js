@@ -57,7 +57,7 @@ async function makeTexture(product) {
   return texture;
 }
 
-// A 2D pile of balls drawn as glossy spheres. Returns a cleanup function.
+// A 2D pile of balls drawn as spheres. Returns a cleanup function.
 export async function createToyBox({ canvas, products, still, onHover, onOpen }) {
   await document.fonts?.load('800 60px "Inter Tight"').catch(() => {});
   const textures = await Promise.all(products.map(makeTexture));
@@ -65,13 +65,14 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new Scene();
+  // Just a hint of shine. More than this washes out the pictures and names.
   const pmrem = new PMREMGenerator(renderer);
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = environment;
-  const ambient = new AmbientLight("#ffffff");
-  scene.add(ambient);
-  const sun = new DirectionalLight("#ffffff");
-  sun.position.set(-3, 6, 8);
+  scene.environmentIntensity = 0.28;
+  scene.add(new AmbientLight("#ffffff", 1.5));
+  const sun = new DirectionalLight("#ffffff", 0.9);
+  sun.position.set(-5, 9, 6);
   scene.add(sun);
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 50);
   camera.position.z = 20;
@@ -89,28 +90,11 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
   let down = null;
 
   const balls = products.map((product, i) => {
-    const material = new MeshPhysicalMaterial({ map: textures[i], clearcoat: 1 });
+    const material = new MeshPhysicalMaterial({ map: textures[i], roughness: 0.7, clearcoat: 0.45, clearcoatRoughness: 0.28 });
     const mesh = new Mesh(geometry, material);
     scene.add(mesh);
     return { product, mesh, r: 1, x: 0, y: 0, vx: 0, vy: 0, a: 0, spin: 0 };
   });
-
-  // On a light page the same shine reads as glare over the pictures and names,
-  // so the balls turn softer and more matte there.
-  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
-  const relight = () => {
-    const theme = document.documentElement.dataset.theme;
-    const light = theme ? theme === "light" : systemLight.matches;
-    scene.environmentIntensity = light ? 0.2 : 0.5;
-    ambient.intensity = light ? 1.7 : 1;
-    sun.intensity = light ? 0.9 : 1.3;
-    balls.forEach(({ mesh: { material } }) => {
-      material.roughness = light ? 0.85 : 0.5;
-      material.clearcoat = light ? 0.25 : 0.8;
-      material.clearcoatRoughness = light ? 0.45 : 0.2;
-    });
-    if (W > 1) wake();
-  };
 
   const resize = () => {
     const box = canvas.parentElement.getBoundingClientRect();
@@ -135,30 +119,15 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
     wake();
   };
 
+  // Moves the balls, pushes overlapping ones apart, then takes each ball's speed
+  // from how far it really moved. Balls that lean on each other cancel out, so
+  // the pile comes to rest.
   const step = (dt) => {
     for (const ball of balls) {
       if (ball === held) {
         ball.vx = (pointer.x - ball.x) * 14;
         ball.vy = (pointer.y - ball.y) * 14;
       } else ball.vy += GRAVITY * dt;
-      ball.vx *= 1 - 0.35 * dt;
-      ball.x += ball.vx * dt;
-      ball.y += ball.vy * dt;
-      const side = W / 2 - ball.r;
-      const floor = -H / 2 + ball.r;
-      if (Math.abs(ball.x) > side) {
-        ball.x = Math.sign(ball.x) * side;
-        ball.vx *= -0.5;
-      }
-      if (ball.y < floor) {
-        ball.y = floor;
-        ball.vy = Math.abs(ball.vy) < 0.7 ? 0 : -ball.vy * 0.45;
-        ball.vx *= 1 - 1.6 * dt;
-        ball.spin += (-ball.vx / ball.r - ball.spin) * Math.min(1, 12 * dt);
-      }
-      // Each ball is a little bottom-heavy, so its picture ends up the right way round.
-      ball.spin += (-Math.sin(ball.a) * 9 - ball.spin * 1.8) * dt;
-      ball.a += ball.spin * dt;
       if (pointer.active && !held) {
         const dx = ball.x - pointer.x;
         const dy = ball.y - pointer.y;
@@ -170,8 +139,15 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
           ball.vy += (dy / gap) * push + Math.max(0, pointer.vy) * dt * 2;
         }
       }
+      ball.fromX = ball.x;
+      ball.fromY = ball.y;
+      ball.hitX = 0;
+      ball.hitY = 0;
+      ball.touching = false;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
     }
-    for (let pass = 0; pass < 3; pass++) {
+    for (let pass = 0; pass < 8; pass++) {
       for (let i = 0; i < balls.length; i++) {
         for (let j = i + 1; j < balls.length; j++) {
           const p = balls[i];
@@ -183,25 +159,49 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
           if (overlap <= 0) continue;
           const nx = dx / gap;
           const ny = dy / gap;
-          const mp = p.r ** 2;
-          const mq = q.r ** 2;
-          const total = mp + mq;
-          p.x -= nx * overlap * (mq / total) * 0.8;
-          p.y -= ny * overlap * (mq / total) * 0.8;
-          q.x += nx * overlap * (mp / total) * 0.8;
-          q.y += ny * overlap * (mp / total) * 0.8;
-          const closing = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
-          if (closing < 0) {
-            const bounce = closing < -0.8 ? 1.35 : 1;
-            p.vx += nx * closing * bounce * (mq / total);
-            p.vy += ny * closing * bounce * (mq / total);
-            q.vx -= nx * closing * bounce * (mp / total);
-            q.vy -= ny * closing * bounce * (mp / total);
+          const share = q.r ** 2 / (p.r ** 2 + q.r ** 2);
+          const closing = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny;
+          // Only a real knock bounces, and only once per step.
+          if (pass === 0 && closing > 1.5) {
+            p.hitX -= nx * closing * 0.35 * share;
+            p.hitY -= ny * closing * 0.35 * share;
+            q.hitX += nx * closing * 0.35 * (1 - share);
+            q.hitY += ny * closing * 0.35 * (1 - share);
           }
+          p.touching = true;
+          q.touching = true;
+          p.x -= nx * overlap * share;
+          p.y -= ny * overlap * share;
+          q.x += nx * overlap * (1 - share);
+          q.y += ny * overlap * (1 - share);
         }
       }
+      for (const ball of balls) {
+        const side = W / 2 - ball.r;
+        const floor = -H / 2 + ball.r;
+        if (Math.abs(ball.x) > side) {
+          if (pass === 0 && Math.abs(ball.vx) > 1) ball.hitX -= ball.vx * 0.5;
+          ball.x = Math.sign(ball.x) * side;
+        }
+        if (ball.y <= floor) {
+          if (pass === 0 && ball.vy < -1) ball.hitY -= ball.vy * 0.4;
+          ball.y = floor;
+          ball.touching = true;
+          ball.grounded = true;
+        } else if (pass === 0) ball.grounded = false;
+      }
+    }
+    for (const ball of balls) {
+      const limit = (speed) => Math.max(-16, Math.min(16, speed));
+      ball.vx = limit((ball.x - ball.fromX) / dt + ball.hitX) * (1 - (ball.touching ? 1.8 : 0.35) * dt);
+      ball.vy = limit((ball.y - ball.fromY) / dt + ball.hitY);
+      if (ball.grounded) ball.spin += (-ball.vx / ball.r - ball.spin) * Math.min(1, 12 * dt);
+      // Each ball is a little bottom-heavy, so its picture ends up the right way round.
+      ball.spin += (-Math.sin(ball.a) * 9 - ball.spin * 1.8) * dt;
+      ball.a += ball.spin * dt;
     }
   };
+  const isMoving = () => Boolean(held) || balls.some((b) => Math.hypot(b.vx, b.vy) > 0.2 || Math.abs(b.spin) > 0.12);
 
   const draw = () => {
     for (const { mesh, x, y, a } of balls) {
@@ -227,8 +227,7 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
     pointer.vx *= 0.85;
     pointer.vy *= 0.85;
     draw();
-    const moving = held || balls.some((b) => Math.hypot(b.vx, b.vy) > 0.12 || Math.abs(b.spin) > 0.04);
-    calm = moving ? 0 : calm + 1;
+    calm = isMoving() ? 0 : calm + 1;
     // Stops drawing once everything has settled, to save battery.
     if (visible && calm < 50) frame = requestAnimationFrame(tick);
     else last = 0;
@@ -304,10 +303,6 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
   canvas.addEventListener("pointercancel", release);
   canvas.addEventListener("pointerleave", onLeave);
   canvas.addEventListener("dblclick", onDouble);
-  relight();
-  const themes = new MutationObserver(relight);
-  themes.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  systemLight.addEventListener("change", relight);
   const sizes = new ResizeObserver(resize);
   sizes.observe(canvas.parentElement);
   const views = new IntersectionObserver(([entry]) => {
@@ -319,8 +314,6 @@ export async function createToyBox({ canvas, products, still, onHover, onOpen })
   return () => {
     cancelAnimationFrame(frame);
     visible = false;
-    themes.disconnect();
-    systemLight.removeEventListener("change", relight);
     sizes.disconnect();
     views.disconnect();
     canvas.removeEventListener("pointermove", onMove);
