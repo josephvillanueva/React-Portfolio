@@ -187,14 +187,15 @@ export const products = [
   {
     slug: "slotwise",
     name: "Slotwise",
-    kind: "Parking operations",
+    kind: "Parking",
     tier: 2,
     accent: "#f0c23c",
     ball: "#b5e0d6",
-    mascot: { src: mascot("slotwise.webp"), alt: "Slotwise's mascot, a yellow car waving hello" },
+    mascot: { src: mascot("slotwise.webp"), alt: "Slotwise's mascot, a smiling yellow car" },
     slides: [
+      ["Know there's a slot before you go", "Open slots in each place right now, and if a bigger car fits"],
+      ["Pay on your phone, Skip the kiosk", "Drivers see the fee so far, then an exit pass with a leave-by time"],
       ["Every car to its nearest open slot", "The nearest slot that fits is highlighted before the car goes in"],
-      ["Pay on your phone, Leave on time", "Drivers see the fee so far, then an exit pass with a leave-by time"],
       ["A fee anyone can check", "The cashier sees each part of the fee\nDemo payment, no money moves"],
     ],
     project: project(13),
