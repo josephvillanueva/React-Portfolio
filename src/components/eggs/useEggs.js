@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export const EGGS = ["bayad", "bantay", "sapi", "kain", "galaw", "tambayan"];
+export const EGGS = ["bayad", "bantay", "sapi", "kain", "galaw", "tambayan", "desensitizer", "spend", "fraud", "slotwise", "roomledger", "inkwell"];
 const KEY = "mascots-found";
 const listeners = new Set();
 let found = new Set();
