@@ -10,6 +10,12 @@ const LINES = {
   kain: "Kain na, everyone!",
   galaw: "Isa pa!",
   tambayan: "Tara, kuwentuhan!",
+  desensitizer: "Shh, no names",
+  spend: "Saan napunta ang pera?",
+  fraud: "Hmm, let me check that",
+  slotwise: "Beep beep, may slot pa!",
+  roomledger: "Ding! May bakante pa",
+  inkwell: "Dear diary...",
 };
 const RAIN = Array.from({ length: 22 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,

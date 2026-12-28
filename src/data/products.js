@@ -54,7 +54,8 @@ export const products = [
     kind: "AI governance",
     tier: 1,
     accent: "#5b84ff",
-    ball: "#2447c7",
+    ball: "#a9c0ff",
+    mascot: { src: mascot("desensitizer.webp"), alt: "Desensitizer's mascot, a sheet of paper wearing a censor bar like sunglasses" },
     slides: [
       ["Hide the names, Keep the meaning", "Findings are listed with a decision, confidence and replacement token"],
       ["The app suggests, You decide", "Replace, keep or review each finding before anything is exported"],
@@ -114,8 +115,8 @@ export const products = [
     badge: "In development",
     tier: 2,
     accent: "#f0b429",
-    ball: "#ffc93c",
-    mascot: { src: mascot("tambayan.svg"), alt: "Tambayan's mascots, three round friends huddled together" },
+    ball: "#ffd766",
+    mascot: { src: mascot("tambayan.webp"), alt: "Tambayan's mascots, three round friends laughing with their arms around each other" },
     slides: [
       ["One table, Friends and AIs", "Everyone sits outside a sari-sari store while the chat goes on beside it"],
       ["They answer you, And each other", "Claude and ChatGPT helping plan a long weekend\nThis is a sample chat"],
@@ -145,7 +146,8 @@ export const products = [
     kind: "Procurement analytics",
     tier: 2,
     accent: "#c768d0",
-    ball: "#5d2563",
+    ball: "#e6c8ee",
+    mascot: { src: mascot("spend-master.webp"), alt: "Spend Master's mascot, a gold coin holding up a bar chart" },
     slides: [
       ["From big numbers to a next question", "Total spend, business units, suppliers and contract coverage"],
       ["Ask first, Chart second", "A guided analysis starts by asking which period to look at"],
@@ -159,7 +161,8 @@ export const products = [
     kind: "Risk review",
     tier: 2,
     accent: "#ff8d80",
-    ball: "#2f3546",
+    ball: "#ffc9c0",
+    mascot: { src: mascot("fraud-master.webp"), alt: "Fraud Master's mascot, an owl detective with a magnifying glass" },
     slides: [
       ["Risky credits, first in line", "Credit memos ranked by score and routed to a review queue"],
       ["Every flag shows its reasons", "Each case lists the signals that fired and what to check"],
@@ -187,7 +190,8 @@ export const products = [
     kind: "Parking operations",
     tier: 2,
     accent: "#f0c23c",
-    ball: "#1d4544",
+    ball: "#b5e0d6",
+    mascot: { src: mascot("slotwise.webp"), alt: "Slotwise's mascot, a yellow car waving hello" },
     slides: [
       ["Every car to its nearest open slot", "The nearest slot that fits is highlighted before the car goes in"],
       ["Pay on your phone, Leave on time", "Drivers see the fee so far, then an exit pass with a leave-by time"],
@@ -201,7 +205,8 @@ export const products = [
     kind: "Hotel rooms",
     tier: 2,
     accent: "#e9a94b",
-    ball: "#1d5064",
+    ball: "#bfe0ee",
+    mascot: { src: mascot("roomledger.webp"), alt: "Roomledger's mascot, a hotel bell holding a room key" },
     slides: [
       ["Know what is free right now", "Availability first, then the full room list"],
       ["The front desk, in your pocket", "The same list on a phone"],
@@ -214,7 +219,8 @@ export const products = [
     kind: "Writing",
     tier: 2,
     accent: "#e2543f",
-    ball: "#fbf8f1",
+    ball: "#f6cfc2",
+    mascot: { src: mascot("inkwell.webp"), alt: "Inkwell's mascot, an ink bottle holding a feather pen" },
     slides: [
       ["Short posts, Nothing else", "The latest posts as a reading page"],
       ["Made for reading, not scrolling", "The same page on a phone"],
