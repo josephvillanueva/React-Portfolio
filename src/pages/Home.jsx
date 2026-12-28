@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { PiArrowRightBold, PiCaretLeftBold, PiCaretRightBold } from "react-icons/pi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import ToyBox from "../components/toybox/ToyBox";
 import Carousel from "../components/carousel/Carousel";
@@ -16,10 +17,17 @@ const OLD_LINKS = {
 // Sapi follows Bantay and both are green, so its section uses its purple.
 const TINTS = { sapi: "#8f7cf0" };
 
+const rest = products.filter((product) => !featured.includes(product));
+
 export default function Home() {
   usePage("", "Products by Joseph Villanueva, Systems Analyst and UI/UX Lead, and why he made each one.");
   const { hash } = useLocation();
   const navigate = useNavigate();
+  const row = useRef(null);
+  const slide = (way) => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.current.scrollBy({ left: way * row.current.clientWidth * 0.7, behavior: calm ? "auto" : "smooth" });
+  };
 
   useEffect(() => {
     const slug = hash.match(/^#(.+)-case-study$/)?.[1];
@@ -42,7 +50,7 @@ export default function Home() {
       </section>
 
       <section className="wrap showcase" aria-labelledby="showcase-title">
-        <header className="showcase_strip band"><h2 id="showcase-title">Start with these five</h2></header>
+        <header className="showcase_head band" style={{ "--accent": featured[0].accent }}><h2 id="showcase-title">Start with these five</h2></header>
         {featured.map((product, index) => (
           <article className="show band" key={product.slug} style={{ "--accent": product.accent, "--tint": TINTS[product.slug] }}>
             <Carousel slides={product.slides} name={product.name} eager={index === 0} />
@@ -56,7 +64,27 @@ export default function Home() {
             </div>
           </article>
         ))}
-        <div className="showcase_strip band"><Link to="/products" className="btn btn-primary">See all {products.length}</Link></div>
+      </section>
+
+      <section className="rest" aria-labelledby="rest-title">
+        <div className="wrap rest_head">
+          <h2 id="rest-title">There are {rest.length} more</h2>
+          <div className="rest_tools">
+            <button type="button" className="rest_arrow" onClick={() => slide(-1)} aria-label="Slide back"><PiCaretLeftBold aria-hidden="true" /></button>
+            <button type="button" className="rest_arrow" onClick={() => slide(1)} aria-label="Slide to more products"><PiCaretRightBold aria-hidden="true" /></button>
+            <Link to="/products" className="btn">See all {products.length}<PiArrowRightBold aria-hidden="true" /></Link>
+          </div>
+        </div>
+        <ul className="rest_row" ref={row}>
+          {rest.map((product) => (
+            <li key={product.slug}>
+              <Link to={`/products/${product.slug}`}>
+                <img src={product.slides[0].src} alt="" width="1600" height="1200" loading="lazy" draggable="false" />
+                <strong>{product.name}</strong>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap play" aria-labelledby="play-title">
