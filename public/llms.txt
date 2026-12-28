@@ -12,4 +12,4 @@
 ## Contact
 
 - Owner: Joseph Villanueva
-- Permission requests: use the contact options at https://joseph-villanueva-portfolio.vercel.app/#contact
+- Permission requests: use the contact options at https://joseph-villanueva-portfolio.vercel.app/contact

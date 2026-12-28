@@ -4,7 +4,6 @@ import { MdOutlineEmail } from "react-icons/md";
 import { RiMessengerLine } from "react-icons/ri";
 import { FaSms } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
-import SectionHeader from "../sectionHeader/SectionHeader";
 
 const OPTIONS = [
   { Icon: MdOutlineEmail, label: "Email me", value: "josephgvillanueva24@gmail.com", href: "mailto:josephgvillanueva24@gmail.com" },
@@ -45,11 +44,6 @@ function Contact() {
 
   return (
     <section id="contact">
-      <SectionHeader
-        eyebrow="Get in touch"
-        title="Contact"
-        lead="Open to Product Owner conversations."
-      />
       <div className="container contact_container">
         <ul className="contact_options">
           {OPTIONS.map(({ Icon, label, value, href, external }) => (

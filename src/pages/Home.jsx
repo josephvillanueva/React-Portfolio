@@ -1,0 +1,67 @@
+import { useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import ToyBox from "../components/toybox/ToyBox";
+import Carousel from "../components/carousel/Carousel";
+import DecisionGame from "../components/site/DecisionGame";
+import { usePage } from "../components/site/usePage";
+import { featured, products } from "../data/products";
+
+// Links to sections of the old one-page site still land somewhere useful.
+const OLD_LINKS = {
+  "#about": "/about", "#experience": "/about", "#skills": "/about", "#services": "/about",
+  "#testimonials": "/about", "#process": "/thinking", "#case-studies": "/products",
+  "#portfolio": "/products", "#contact": "/contact", "#engineering-case-study": "/products/slotwise",
+};
+
+export default function Home() {
+  usePage("", "Products by Joseph Villanueva, Systems Analyst and UI/UX Lead, and why he made each one.");
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const slug = hash.match(/^#(.+)-case-study$/)?.[1];
+    const target = OLD_LINKS[hash] ?? (products.some((product) => product.slug === slug) ? `/products/${slug}` : null);
+    if (target) navigate(target, { replace: true });
+  }, [hash, navigate]);
+
+  return (
+    <>
+      <section className="hero">
+        <ToyBox />
+        <div className="wrap hero_text">
+          <h1>I make apps to fix things that annoy me.</h1>
+          <p>Hi, I&apos;m Joseph. I&apos;m a Systems Analyst and UI/UX Lead at SMITS. When something could be easier, I usually end up building it.</p>
+          <div className="actions">
+            <Link to="/products" className="btn btn-primary">See what I made</Link>
+            <Link to="/thinking" className="btn">How I think</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap showcase" aria-labelledby="showcase-title">
+        <h2 id="showcase-title">Start with these five</h2>
+        {featured.map((product, index) => (
+          <article className="show" key={product.slug} style={{ "--accent": product.accent }}>
+            <Carousel slides={product.slides} name={product.name} eager={index === 0} />
+            <div className="show_text">
+              {product.mascot && <img className="show_mascot" src={product.mascot.src} alt={product.mascot.alt} loading="lazy" />}
+              <h3><Link to={`/products/${product.slug}`}>{product.name}</Link></h3>
+              <p className="show_line">{product.line}</p>
+              <p className="show_problem">{product.problem}</p>
+              <Link to={`/products/${product.slug}`} className="btn" >More about {product.name}</Link>
+            </div>
+          </article>
+        ))}
+        <Link to="/products" className="btn btn-primary showcase_all">See all {products.length}</Link>
+      </section>
+
+      <section className="wrap play" aria-labelledby="play-title">
+        <div>
+          <h2 id="play-title">What would you do?</h2>
+          <p>These are real things I had to decide on. Pick one, then see if we agree.</p>
+        </div>
+        <DecisionGame limit={3} />
+      </section>
+    </>
+  );
+}

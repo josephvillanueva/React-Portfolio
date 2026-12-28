@@ -1,34 +1,44 @@
-import React from "react";
-import Header from "./components/header/Header";
-import Nav from "./components/nav/Nav";
-import About from "./components/about/About";
-import Experience from "./components/experience/Experience";
-import Skills from "./components/skills/Skills";
-import Services from "./components/services/Services";
-import UXCaseStudies from "./components/caseStudies/UXCaseStudies";
-import Portfolio from "./components/portfolio/Portfolio";
-import Testimonials from "./components/testimonials/Testimonials";
-import Contact from "./components/contact/Contact";
-import Footer from "./components/footer/Footer";
-import ThemeToggle from "./components/theme/ThemeToggle";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import SiteHeader from "./components/site/SiteHeader";
+import SiteFooter from "./components/site/SiteFooter";
+import Glow from "./components/site/Glow";
+import Eggs from "./components/eggs/Eggs";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Product from "./pages/Product";
+import Thinking from "./pages/Thinking";
+import About from "./pages/About";
+import ContactPage from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
-const App = () => {
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
   return (
-    <>
-      <ThemeToggle />
-      <Header />
-      <Nav />
-      <About />
-      <Experience />
-      <UXCaseStudies />
-      <Portfolio />
-      <Skills />
-      <Services />
-      <Testimonials />
-      <Contact />
-      <Footer />
-    </>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Glow />
+      <SiteHeader />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/products/:slug" element={<Product />} />
+          <Route path="/thinking" element={<Thinking />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <SiteFooter />
+      <Eggs />
+    </BrowserRouter>
   );
-};
-
-export default App;
+}
