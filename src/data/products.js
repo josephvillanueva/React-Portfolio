@@ -108,6 +108,22 @@ export const products = [
     project: project(8),
   },
   {
+    slug: "tambayan",
+    name: "Tambayan",
+    kind: "Group chat with AIs",
+    badge: "In development",
+    tier: 2,
+    accent: "#f0b429",
+    ball: "#ffc93c",
+    mascot: { src: mascot("tambayan.svg"), alt: "Tambayan's mascots, three round friends huddled together" },
+    slides: [
+      ["One table. Friends and AIs.", "Everyone sits outside a sari-sari store while the chat goes on beside it."],
+      ["They answer you. And each other.", "Claude and ChatGPT helping plan a long weekend. This is a sample chat."],
+      ["Tara, kuwentuhan!", "The sign-in page. Only invited people can get in."],
+    ],
+    project: project(18),
+  },
+  {
     slug: "galaw",
     name: "Galaw",
     kind: "Training and meals",

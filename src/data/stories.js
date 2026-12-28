@@ -59,6 +59,18 @@ export const stories = {
       ["It doesn't notify everyone each time", "I thought about it, but it would message whole groups every time someone skips lunch. People would turn it off."],
     ],
   },
+  tambayan: {
+    line: "A group chat where your friends and your AIs sit at the same table.",
+    problem: "I use Claude, ChatGPT and Gemini, but none of them know what I told the others. So I end up copying and pasting between them, and my friends can't join in.",
+    bet: "So I'm putting everyone in one chat with one shared memory. You ask something, the AIs answer you and each other, then one of them sums it up.",
+    decisions: [
+      ["They stop and ask you", "AIs can go around in circles. One of them acts as the referee, and if the decision is really yours, the chat waits for you."],
+      ["AIs can't just change the memory", "They can suggest what to remember, but the owner has to approve it."],
+      ["No surprise charges", "When an AI reaches the limit of your plan, it rests. It never goes into paid extra usage."],
+    ],
+    path: ["Get invited", "Pick who should answer", "Ask something", "Let them talk", "Read the summary"],
+    next: "I still have to try it with real AIs online, and on a real phone.",
+  },
   galaw: {
     line: "Workouts and fasting for people whose week never goes as planned.",
     problem: "Most workout plans assume you have the same free hour every day. But there's overtime, there's badminton, and some days you're just tired.",

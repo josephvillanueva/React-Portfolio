@@ -4,6 +4,8 @@
 .egg_line { padding: 0.45rem 1rem; border-radius: 99px; background: #fff; color: #16162e; font-weight: 700; font-size: var(--text-sm); box-shadow: 0 8px 24px rgb(0 0 0 / 30%); white-space: nowrap; }
 .egg-bantay .egg_actor { right: 2rem; bottom: 0; animation: egg-peek 4s ease both; }
 .egg-bantay img { animation: egg-bark 0.32s ease 0.7s 4 alternate; }
+.egg-tambayan .egg_actor { left: 50%; bottom: 1rem; margin-left: -6rem; animation: egg-peek 4s ease both; }
+.egg-tambayan img { animation: egg-hop 0.28s ease infinite alternate; }
 .egg-kain .egg_actor { left: 0; bottom: 1rem; animation: egg-run 3.8s linear both; }
 .egg-kain img { animation: egg-hop 0.28s ease infinite alternate; }
 .egg-galaw .egg_actor { left: 50%; bottom: 1rem; margin-left: -4rem; animation: egg-peek 4s ease both; }

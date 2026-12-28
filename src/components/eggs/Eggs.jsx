@@ -9,6 +9,7 @@ const LINES = {
   sapi: "You moved the mouse, so I stopped.",
   kain: "Kain na, everyone!",
   galaw: "Isa pa!",
+  tambayan: "Tara, kuwentuhan!",
 };
 const RAIN = Array.from({ length: 22 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,

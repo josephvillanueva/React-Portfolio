@@ -293,4 +293,10 @@ export const projects = [
       "Spoonacular API",
     ],
   },
+  {
+    id: 18,
+    title: "Tambayan: Group Chat for Friends and AIs",
+    tech: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "MCP"],
+    status: "I'm still building this one. It's invite only, so there's no public link yet.",
+  },
 ];

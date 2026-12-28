@@ -18,6 +18,7 @@ function ProductPage({ product }) {
       <header className="product_head">
         <div>
           <h1>{product.name}</h1>
+          {product.badge && <span className="badge">{product.badge}</span>}
           <p className="page_lead">{product.line}</p>
           <div className="actions">
             {project.demo && <a href={project.demo} className="btn btn-primary" target="_blank" rel="noreferrer">Open {product.name}</a>}
