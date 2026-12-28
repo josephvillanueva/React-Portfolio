@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { TbMoon, TbSun } from "react-icons/tb";
+import { PiMoonBold, PiSunBold } from "react-icons/pi";
 import "./theme-toggle.css";
 
 const query = "(prefers-color-scheme: light)";
@@ -46,8 +46,8 @@ const ThemeToggle = () => {
       title={`Switch to ${next} theme`}
     >
       <span className={`icon_swap${theme === "dark" ? " is-on" : ""}`} aria-hidden="true">
-        <TbMoon />
-        <TbSun />
+        <PiMoonBold />
+        <PiSunBold />
       </span>
     </button>
   );

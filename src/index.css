@@ -193,7 +193,7 @@ h1 {
    get tighter letter spacing and line height. */
 h1,
 h2 {
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.15;
 }
 

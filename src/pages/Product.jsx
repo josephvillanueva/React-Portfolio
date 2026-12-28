@@ -1,31 +1,52 @@
+import { PiArrowLeftBold, PiArrowRightBold, PiArrowSquareOutBold, PiCaretDownBold, PiCodeBold, PiDownloadSimpleBold } from "react-icons/pi";
 import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
 import { playEgg } from "../components/eggs/useEggs";
+import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
 import { findProduct, products } from "../data/products";
 import NotFound from "./NotFound";
+
+function Dropdown({ title, children }) {
+  return (
+    <details className="more">
+      <summary>
+        <span>{title}</span>
+        <span className="more_hint" aria-hidden="true">
+          <span className="more_show">Show</span>
+          <span className="more_hide">Hide</span>
+          <PiCaretDownBold />
+        </span>
+      </summary>
+      {children}
+    </details>
+  );
+}
 
 function ProductPage({ product }) {
   const { problem, bet, decisions, path, next: toCheck, features, links, project } = product;
   usePage(product.name, product.line);
   const at = products.indexOf(product);
   const next = products[(at + 1) % products.length];
+  // The arrow stays on the same line as the last word of the name.
+  const firstWords = next.name.split(" ");
+  const lastWord = firstWords.pop();
   const { architecture } = project;
 
   return (
     <article className="wrap page product" style={{ "--accent": product.accent }}>
-      <Link to="/products" className="back">All products</Link>
+      <Link to="/products" className="back"><PiArrowLeftBold aria-hidden="true" />All products</Link>
       <header className="product_head">
         <div>
           <h1>{product.name}</h1>
           {product.badge && <span className="badge">{product.badge}</span>}
           <p className="page_lead">{product.line}</p>
           <div className="actions">
-            {project.demo && <a href={project.demo} className="btn btn-primary" target="_blank" rel="noreferrer">Open {product.name}</a>}
-            {project.download && <a href={project.download} className="btn btn-primary">Download for Windows</a>}
-            {project.github && <a href={project.github} className="btn" target="_blank" rel="noreferrer">View code</a>}
+            {project.demo && <a href={project.demo} className="btn btn-primary" target="_blank" rel="noreferrer">Open {product.name}<PiArrowSquareOutBold aria-hidden="true" /></a>}
+            {project.download && <a href={project.download} className="btn btn-primary"><PiDownloadSimpleBold aria-hidden="true" />Download for Windows</a>}
+            {project.github && <a href={project.github} className="btn" target="_blank" rel="noreferrer"><PiCodeBold aria-hidden="true" />View code</a>}
             {links?.map((link) => (
-              <a key={link.url} href={link.url} className="btn" target="_blank" rel="noreferrer">{link.label}</a>
+              <a key={link.url} href={link.url} className="btn" target="_blank" rel="noreferrer">{link.label}<PiArrowSquareOutBold aria-hidden="true" /></a>
             ))}
           </div>
         </div>
@@ -41,13 +62,13 @@ function ProductPage({ product }) {
       {project.status && <p className="note">{project.status}</p>}
 
       {problem ? (
-        <section className="story">
+        <section className="story band">
           <div>
-            <h2>Why I made it</h2>
+            <h2>The problem</h2>
             <p>{problem}</p>
           </div>
           <div>
-            <h2>What I did about it</h2>
+            <h2>What I went with</h2>
             <p>{bet}</p>
           </div>
         </section>
@@ -70,7 +91,7 @@ function ProductPage({ product }) {
       )}
 
       {path && (
-        <section>
+        <section className="band">
           <h2>How you use it</h2>
           <ol className="path">
             {path.map((stage) => <li key={stage}>{stage}</li>)}
@@ -79,39 +100,35 @@ function ProductPage({ product }) {
       )}
 
       {features && (
-        <details className="more">
-          <summary>All the features ({features.length})</summary>
+        <Dropdown title={`All the features (${features.length})`}>
           <ul className="features">
             {features.map((feature) => (
               <li key={feature.title}><strong>{feature.title}</strong> {feature.detail}</li>
             ))}
           </ul>
-        </details>
+        </Dropdown>
       )}
 
       {architecture && (
-        <details className="more">
-          <summary>How it&apos;s built</summary>
+        <Dropdown title="How it's built">
           {/* Scrollable, so it must be reachable with the keyboard. */}
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
           <div className="diagram" tabIndex={0} role="region" aria-label={`${product.name} architecture diagram`}>
             <img src={architecture.src} alt={architecture.alt} loading="lazy" />
           </div>
-        </details>
+        </Dropdown>
       )}
-      <ul className="tags" aria-label="Built with">
-        {project.tech.map((item) => <li key={item}>{item}</li>)}
-      </ul>
+      <TechList items={project.tech} />
 
       {toCheck && (
-        <section className="next_test">
+        <section className="next_test band">
           <h2>What I still need to check</h2>
           <p>{toCheck}</p>
         </section>
       )}
 
       <Link to={`/products/${next.slug}`} className="next" style={{ "--accent": next.accent }}>
-        <span>Next: <strong>{next.name}</strong><small>{next.line}</small></span>
+        <span>Next: <strong>{firstWords.map((word) => `${word} `)}<span className="next_end">{lastWord}<PiArrowRightBold aria-hidden="true" /></span></strong><small>{next.line}</small></span>
         <img src={next.slides[0].src} alt="" width="1600" height="1200" loading="lazy" />
       </Link>
     </article>

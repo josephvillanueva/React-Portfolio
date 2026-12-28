@@ -57,7 +57,7 @@ export default function ToyBox() {
           {label.name}
         </span>
       )}
-      {ready && <p className="toybox_hint">{still ? "Click one to open it." : "You can push these around. Click one to open it."}</p>}
+      {ready && <p className="toybox_hint">{still ? "Click one to open it" : "You can push these around, or click one to open it"}</p>}
     </div>
   );
 }

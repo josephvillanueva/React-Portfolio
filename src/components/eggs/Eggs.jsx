@@ -6,7 +6,7 @@ import "./eggs.css";
 const LINES = {
   bayad: "Bayad na!",
   bantay: "Arf! Arf!",
-  sapi: "You moved the mouse, so I stopped.",
+  sapi: "You moved the mouse, so I stopped",
   kain: "Kain na, everyone!",
   galaw: "Isa pa!",
   tambayan: "Tara, kuwentuhan!",
