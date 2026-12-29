@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { mascotSrc } from "../../data/mascots";
 import { findProduct } from "../../data/products";
 import { EGGS, playEgg, stopEgg, useEggs } from "./useEggs";
 import "./eggs.css";
@@ -17,6 +18,8 @@ const LINES = {
   roomledger: "Ding! May bakante pa",
   inkwell: "Dear diary...",
 };
+// The rest cheer.
+const MOODS = { sapi: "surprised", desensitizer: "thinking", fraud: "thinking", inkwell: "sleepy" };
 const RAIN = Array.from({ length: 22 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
   animationDelay: `${((i * 13) % 22) * 0.07}s`,
@@ -60,7 +63,7 @@ export default function Eggs() {
     return () => window.removeEventListener("pointermove", follow);
   }, [playing]);
 
-  const src = playing && findProduct(playing.name).mascot.src;
+  const src = playing && mascotSrc(playing.name, MOODS[playing.name] ?? "cheer");
   return (
     <div className="eggs">
       {playing && (

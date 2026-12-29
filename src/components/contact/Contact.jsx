@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import "./contact.css";
 import { PiChatCircleText, PiEnvelopeSimple, PiMessengerLogo } from "react-icons/pi";
+import Mascot from "../mascot/Mascot";
 import emailjs from "@emailjs/browser";
 
 const OPTIONS = [
@@ -8,6 +9,9 @@ const OPTIONS = [
   { Icon: PiMessengerLogo, label: "Message me on Messenger", value: "Joseph G. Villanueva", href: "https://m.me/bracezz/", external: true },
   { Icon: PiChatCircleText, label: "Text me", value: "+63 917 527 0524", href: "sms:+639175270524" },
 ];
+
+// The ink bottle reacts to how the message is going.
+const MOOD = { idle: "happy", sending: "thinking", sent: "cheer", error: "oops", blank: "surprised" };
 
 function Contact() {
   const form = useRef();
@@ -85,13 +89,16 @@ function Contact() {
             aria-label="Your message"
             required
           ></textarea>
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={status === "sending"}
-          >
-            {status === "sending" ? "Sending…" : "Send message"}
-          </button>
+          <div className="contact_send">
+            <Mascot of="inkwell" mood={MOOD[status]} size="5.5rem" />
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Sending…" : "Send message"}
+            </button>
+          </div>
           <p
             className={`contact_status contact_status-${status}`}
             role="status"

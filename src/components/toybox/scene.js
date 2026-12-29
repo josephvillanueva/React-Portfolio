@@ -3,6 +3,7 @@ import {
   OrthographicCamera, PMREMGenerator, Scene, SphereGeometry, SRGBColorSpace, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { mascotSrc } from "../../data/mascots";
 
 const UNIT = 100; // pixels per world unit
 const GRAVITY = -16;
@@ -30,7 +31,7 @@ async function makeTexture(product) {
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = product.ball;
   ctx.fillRect(0, 0, 1024, 512);
-  const image = product.mascot && (await loadImage(product.mascot.src));
+  const image = product.mascot && (await loadImage(mascotSrc(product.slug)));
   for (const x of [256, 768]) {
     if (image) {
       const box = product.slug === "bayad" ? 380 : product.slug === "bantay" ? 250 : 290;

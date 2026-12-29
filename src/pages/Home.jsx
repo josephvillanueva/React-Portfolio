@@ -3,6 +3,7 @@ import { PiArrowRightBold, PiCaretLeftBold, PiCaretRightBold } from "react-icons
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import ToyBox from "../components/toybox/ToyBox";
 import Carousel from "../components/carousel/Carousel";
+import Mascot from "../components/mascot/Mascot";
 import DecisionGame from "../components/site/DecisionGame";
 import { usePage } from "../components/site/usePage";
 import { featured, products } from "../data/products";
@@ -52,10 +53,10 @@ export default function Home() {
       <section className="wrap showcase" aria-labelledby="showcase-title">
         <header className="showcase_head band" style={{ "--accent": featured[0].accent }}><h2 id="showcase-title">Start with these five</h2></header>
         {featured.map((product, index) => (
-          <article className="show band" key={product.slug} style={{ "--accent": product.accent, "--tint": TINTS[product.slug] }}>
+          <article className="show band mascot_zone" key={product.slug} style={{ "--accent": product.accent, "--tint": TINTS[product.slug] }}>
             <Carousel slides={product.slides} name={product.name} eager={index === 0} />
             <div className="show_text">
-              {product.mascot && <img className="show_mascot" src={product.mascot.src} alt={product.mascot.alt} loading="lazy" />}
+              <Mascot of={product.slug} hover="cheer" size="5.5rem" label className="show_mascot" />
               <h3><Link to={`/products/${product.slug}`}>{product.name}</Link></h3>
               <p className="show_line">{product.line}</p>
               <p className="show_problem">{product.problem}</p>
