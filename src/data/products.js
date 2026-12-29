@@ -1,4 +1,5 @@
 import { extras } from "./features";
+import { hasMascot } from "./mascots";
 import { projects } from "./projects";
 import { stories } from "./stories";
 
@@ -6,18 +7,14 @@ const slideFiles = import.meta.glob("../assets/slides/*.webp", {
   eager: true,
   import: "default",
 });
-const mascotFiles = import.meta.glob("../assets/mascots/*", {
-  eager: true,
-  import: "default",
-});
 
 const project = (id) => projects.find((item) => item.id === id);
-const mascot = (file) => mascotFiles[`../assets/mascots/${file}`];
 
 // Each slide is a picture of its headline plus a screen, so `alt` repeats the
 // headline and `caption` says what the screen shows. All screens use sample data.
 const build = ({ slug, slides, ...rest }) => ({
   slug,
+  mascot: hasMascot(slug),
   ...rest,
   ...stories[slug],
   ...extras[slug],
@@ -38,7 +35,6 @@ export const products = [
     tier: 1,
     accent: "#12a877",
     ball: "#bff3dc",
-    mascot: { src: mascot("bayad.svg"), alt: "Bayad's mascot, an excited stack of banknotes with wings" },
     slides: [
       ["Split it, track it, Bayad na", "Home shows who owes whom\nEach group keeps its own spends and members"],
       ["Split by what they ordered", "Add items, service charge and discounts, so each share can be traced"],
@@ -55,7 +51,6 @@ export const products = [
     tier: 1,
     accent: "#5b84ff",
     ball: "#a9c0ff",
-    mascot: { src: mascot("desensitizer.webp"), alt: "Desensitizer's mascot, a sheet of paper wearing a censor bar like sunglasses" },
     slides: [
       ["Hide the names, Keep the meaning", "Findings are listed with a decision, confidence and replacement token"],
       ["The app suggests, You decide", "Replace, keep or review each finding before anything is exported"],
@@ -69,7 +64,6 @@ export const products = [
     tier: 1,
     accent: "#3fc88b",
     ball: "#f3f7f4",
-    mascot: { src: mascot("bantay.svg"), alt: "Bantay's mascot, a black and white dog face" },
     slides: [
       ["Watch one number, not the whole page", "One script can follow several parts of a page and message you on Telegram"],
       ["Three triggers, One alert", "Price is met, stock is being watched, and the voucher can't be read"],
@@ -84,7 +78,6 @@ export const products = [
     tier: 1,
     accent: "#4fd6b8",
     ball: "#3b3b78",
-    mascot: { src: mascot("sapi.webp"), alt: "Sapi's mascot, a smiling ghost shaped like a computer mouse" },
     slides: [
       ["Clicks for you, Stops for you", "Build a run from named steps and choose how it behaves"],
       ["See it run, Stop it anytime", "A small card shows the running profile, its time and a Stop button"],
@@ -100,7 +93,6 @@ export const products = [
     tier: 1,
     accent: "#f0742e",
     ball: "#ffd9b8",
-    mascot: { src: mascot("kain-everyone.svg"), alt: "Kain @everyone's mascot, a smiling hen" },
     slides: [
       ["Not eating? Feed a friend", "Shared lunch QRs appear as chickens on a ranch\nGroups plan lunch together"],
       ["One lunch QR, One lucky friend", "Group members can request a QR, and each one can be claimed once"],
@@ -116,7 +108,6 @@ export const products = [
     tier: 2,
     accent: "#f0b429",
     ball: "#ffd766",
-    mascot: { src: mascot("tambayan.webp"), alt: "Tambayan's mascots, three round friends laughing with their arms around each other" },
     slides: [
       ["One table, Friends and AIs", "Everyone sits outside a sari-sari store while the chat goes on beside it"],
       ["They answer you, And each other", "Claude and ChatGPT helping plan a long weekend\nThis is a sample chat"],
@@ -131,7 +122,6 @@ export const products = [
     tier: 2,
     accent: "#6fd64a",
     ball: "#c9f7b2",
-    mascot: { src: mascot("galaw.webp"), alt: "Galaw's workout buddy jumping for joy" },
     slides: [
       ["A little movement, A little momentum", "Today and the week's plan, with sports and workouts together"],
       ["Workouts that fit the time you have", "Pick your time, space and energy, and the session is built around them"],
@@ -147,7 +137,6 @@ export const products = [
     tier: 2,
     accent: "#c768d0",
     ball: "#e6c8ee",
-    mascot: { src: mascot("spend-master.webp"), alt: "Spend Master's mascot, a gold coin holding up a bar chart" },
     slides: [
       ["From big numbers to a next question", "Total spend, business units, suppliers and contract coverage"],
       ["Ask first, Chart second", "A guided analysis starts by asking which period to look at"],
@@ -162,7 +151,6 @@ export const products = [
     tier: 2,
     accent: "#ff8d80",
     ball: "#ffc9c0",
-    mascot: { src: mascot("fraud-master.webp"), alt: "Fraud Master's mascot, an owl detective with a magnifying glass" },
     slides: [
       ["Risky credits, first in line", "Credit memos ranked by score and routed to a review queue"],
       ["Every flag shows its reasons", "Each case lists the signals that fired and what to check"],
@@ -191,7 +179,6 @@ export const products = [
     tier: 2,
     accent: "#f0c23c",
     ball: "#b5e0d6",
-    mascot: { src: mascot("slotwise.webp"), alt: "Slotwise's mascot, a smiling yellow car" },
     slides: [
       ["Know there's a slot before you go", "Open slots in each place right now, and if a bigger car fits"],
       ["Pay on your phone, Skip the kiosk", "Drivers see the fee so far, then an exit pass with a leave-by time"],
@@ -207,7 +194,6 @@ export const products = [
     tier: 2,
     accent: "#e9a94b",
     ball: "#bfe0ee",
-    mascot: { src: mascot("roomledger.webp"), alt: "Roomledger's mascot, a hotel bell holding a room key" },
     slides: [
       ["Know what is free right now", "Availability first, then the full room list"],
       ["The front desk, in your pocket", "The same list on a phone"],
@@ -221,7 +207,6 @@ export const products = [
     tier: 2,
     accent: "#e2543f",
     ball: "#f6cfc2",
-    mascot: { src: mascot("inkwell.webp"), alt: "Inkwell's mascot, an ink bottle holding a feather pen" },
     slides: [
       ["Short posts, Nothing else", "The latest posts as a reading page"],
       ["Made for reading, not scrolling", "The same page on a phone"],

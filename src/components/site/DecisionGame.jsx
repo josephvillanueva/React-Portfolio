@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { decisions } from "../../data/decisions";
 import { findProduct } from "../../data/products";
+import Mascot from "../mascot/Mascot";
 
 const verdict = (built, answer) => {
   if (built === answer) return built ? "I said yes too" : "I said no too";
@@ -19,6 +20,11 @@ export default function DecisionGame({ limit = decisions.length }) {
   if (!card) {
     return (
       <div className="game game_end" role="status">
+        <div className="game_crowd">
+          {[...new Set(cards.map((item) => item.product))].slice(0, 5).map((slug) => (
+            <Mascot key={slug} of={slug} mood={agreed === cards.length ? "cheer" : "happy"} hover="surprised" size="4rem" />
+          ))}
+        </div>
         <p className="game_score">We agreed on {agreed} of {cards.length}</p>
         <p>{agreed === cards.length ? "All of them? We'd get along" : "We can talk about the rest"}</p>
         <div className="actions">
@@ -32,6 +38,7 @@ export default function DecisionGame({ limit = decisions.length }) {
   }
 
   const product = findProduct(card.product);
+  const mood = answer === null ? "thinking" : answer === card.built ? "cheer" : "surprised";
   const choose = (built) => {
     setAnswer(built);
     if (built === card.built) setAgreed((count) => count + 1);
@@ -40,7 +47,7 @@ export default function DecisionGame({ limit = decisions.length }) {
   return (
     <div className="game" style={{ "--accent": product.accent }}>
       <p className="game_meta">
-        {product.mascot && <img src={product.mascot.src} alt="" />}
+        <Mascot of={product.slug} mood={mood} />
         {product.name} · {index + 1} of {cards.length}
       </p>
       <p className="game_idea">{card.idea}</p>

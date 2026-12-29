@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Mascot from "../components/mascot/Mascot";
 import DecisionGame from "../components/site/DecisionGame";
 import { usePage } from "../components/site/usePage";
 import { principles } from "../data/decisions";
@@ -14,11 +15,11 @@ export default function Thinking() {
         {principles.map(({ title, detail, product: slug }, index) => {
           const product = findProduct(slug);
           return (
-            <li key={title} className={index % 2 ? undefined : "band"} style={{ "--accent": product.accent }}>
+            <li key={title} className={index % 2 ? "mascot_zone" : "band mascot_zone"} style={{ "--accent": product.accent }}>
               <div>
                 <h2>{title}</h2>
                 <p>{detail}</p>
-                <Link to={`/products/${slug}`}>See {product.name}</Link>
+                <Link to={`/products/${slug}`} className="principles_link"><Mascot of={slug} mood="thinking" hover="cheer" size="3.25rem" />See {product.name}</Link>
               </div>
               <img src={product.slides[product.slides.length > 2 ? 1 : 0].src} alt="" width="1600" height="1200" loading="lazy" />
             </li>

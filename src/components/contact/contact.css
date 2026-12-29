@@ -131,3 +131,16 @@
     text-align: center;
   }
 }
+
+.contact_send {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  grid-column: 1 / -1;
+}
+
+@media screen and (max-width: 480px) {
+  .contact_send .btn {
+    flex: 1;
+  }
+}

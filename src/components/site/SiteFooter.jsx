@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { PiFacebookLogoFill, PiGithubLogoFill, PiLinkedinLogoFill } from "react-icons/pi";
 import { useEggs } from "../eggs/useEggs";
+import Mascot from "../mascot/Mascot";
 
 export default function SiteFooter() {
   const { found, total } = useEggs();
   return (
     <footer className="site_footer">
       <div className="wrap site_footer-row">
+        <Mascot of="tambayan" mood={found === total ? "cheer" : "thinking"} hover="cheer" size="7rem" className="site_footer-mascot" />
         <div>
           <p className="site_footer-lead">Have a problem but not sure what to build? Let&apos;s figure it out</p>
           <Link to="/contact" className="btn btn-primary">Message me</Link>

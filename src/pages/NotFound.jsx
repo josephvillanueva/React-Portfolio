@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 import { usePage } from "../components/site/usePage";
-import { findProduct } from "../data/products";
+import Mascot from "../components/mascot/Mascot";
 
 export default function NotFound() {
   usePage("Page not found");
-  const { mascot } = findProduct("bantay");
   return (
     <div className="wrap page lost">
-      <img src={mascot.src} alt={mascot.alt} />
+      <Mascot of="bantay" mood="oops" size="9rem" label />
       <h1>Bantay looked but there&apos;s nothing here</h1>
       <Link to="/products" className="btn btn-primary">See the products</Link>
     </div>

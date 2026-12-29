@@ -1,6 +1,7 @@
 import { PiArrowLeftBold, PiArrowRightBold, PiArrowSquareOutBold, PiCaretDownBold, PiCodeBold, PiDownloadSimpleBold } from "react-icons/pi";
 import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
+import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
 import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
@@ -51,8 +52,8 @@ function ProductPage({ product }) {
           </div>
         </div>
         {product.mascot && (
-          <button type="button" className="product_mascot" onClick={() => playEgg(product.slug)} aria-label={`Play with ${product.mascot.alt}`}>
-            <img src={product.mascot.src} alt="" />
+          <button type="button" className="product_mascot mascot_zone" onClick={() => playEgg(product.slug)} aria-label={`Play with ${product.name}'s mascot`}>
+            <Mascot of={product.slug} hover="cheer" />
           </button>
         )}
       </header>
@@ -64,10 +65,12 @@ function ProductPage({ product }) {
       {problem ? (
         <section className="story band">
           <div>
+            <Mascot of={product.slug} mood="oops" />
             <h2>The problem</h2>
             <p>{problem}</p>
           </div>
           <div>
+            <Mascot of={product.slug} mood="cheer" />
             <h2>What I went with</h2>
             <p>{bet}</p>
           </div>
@@ -122,8 +125,11 @@ function ProductPage({ product }) {
 
       {toCheck && (
         <section className="next_test band">
-          <h2>What I still need to check</h2>
-          <p>{toCheck}</p>
+          <Mascot of={product.slug} mood="thinking" size="6rem" />
+          <div>
+            <h2>What I still need to check</h2>
+            <p>{toCheck}</p>
+          </div>
         </section>
       )}
 
