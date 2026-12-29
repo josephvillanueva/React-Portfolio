@@ -53,7 +53,7 @@ export const extras = {
     ],
     "links": [
       {
-        "url": "https://github.com/josephvillanueva/React-Portfolio/releases/tag/sapi-1.0.9",
+        "url": "https://github.com/josephvillanueva/React-Portfolio/releases/tag/sapi-1.0.10",
         "label": "Release notes"
       }
     ]
