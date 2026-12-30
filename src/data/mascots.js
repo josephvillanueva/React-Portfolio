@@ -16,6 +16,7 @@ const WHO = {
   slotwise: "a yellow car",
   roomledger: "a hotel bell with a room key",
   inkwell: "an ink bottle with a feather pen",
+  twg: "a guide book wearing a wrestling mask",
 };
 const FEELING = { happy: "smiling", thinking: "thinking", oops: "worried", cheer: "cheering", surprised: "surprised", sleepy: "sleepy" };
 

@@ -111,7 +111,7 @@ export const stories = {
     path: ["Score the credit memo", "Put it in the right queue", "Read why it was flagged", "Look into it", "Decide"],
     next: "If reviewers really get why something was flagged and if they're okay with saying the system is wrong",
   },
-  nwg: {
+  twg: {
     line: "All the guides and calculators for The Wrestling Game in one place",
     problem: "The guides were in long documents and if you wanted to plan an upgrade, you had to do the math yourself",
     bet: "So I put the guides in one site you can search and made calculators for the math",
