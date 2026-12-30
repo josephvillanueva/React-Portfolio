@@ -17,6 +17,7 @@ const LINES = {
   slotwise: "Beep beep, may slot pa!",
   roomledger: "Ding! May bakante pa",
   inkwell: "Dear diary...",
+  twg: "Read before you wrestle",
 };
 // The rest cheer.
 const MOODS = { sapi: "surprised", desensitizer: "thinking", fraud: "thinking", inkwell: "sleepy" };

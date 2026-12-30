@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteHeader from "./components/site/SiteHeader";
 import SiteFooter from "./components/site/SiteFooter";
 import Glow from "./components/site/Glow";
@@ -30,6 +30,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/nwg" element={<Navigate to="/products/twg" replace />} />
           <Route path="/products/:slug" element={<Product />} />
           <Route path="/thinking" element={<Thinking />} />
           <Route path="/about" element={<About />} />

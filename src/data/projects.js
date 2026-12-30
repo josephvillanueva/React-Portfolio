@@ -149,8 +149,8 @@ export const projects = [
   },
   {
     id: 11,
-    title: "NWG Guide by Cartoonz: Community Guides & Tools",
-    demo: "https://nwg-guide-by-cartoonz.vercel.app/",
+    title: "TWG Guide by Cartoonz: Community Guides & Tools",
+    demo: "https://twg-guide-by-cartoonz.vercel.app/",
     description:
       "An independent community resource for The Wrestling Game, combining event walkthroughs, strategy guides, interactive calculators, a class-aware moveset planner, and community feedback",
     tech: [

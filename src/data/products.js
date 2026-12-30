@@ -159,8 +159,8 @@ export const products = [
     project: project(7),
   },
   {
-    slug: "nwg",
-    name: "NWG Guide",
+    slug: "twg",
+    name: "TWG Guide",
     kind: "Game community",
     tier: 2,
     accent: "#e8b866",
