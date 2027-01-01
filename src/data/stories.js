@@ -42,10 +42,10 @@ export const stories = {
     next: "If a new user can set one up without help and if it still finds the number after the site changes its design",
   },
   tanaw: {
-    line: "Lets Claude read a tab in your own Firefox, but only on sites you allowed",
+    line: "A custom MCP for Firefox for Claude",
     saidNo: "Letting it click and type in the first version",
-    problem: "Claude can work in Chrome but I use Firefox\nThere are add-ons for it already, but most of the ones I checked ask for every site you open",
-    bet: "So I made my own that starts with no access at all\nYou allow one site at a time and Firefox blocks the rest",
+    problem: "Claude can work in Chrome but I use Firefox",
+    bet: "So I made a custom MCP for it\nIt only reads the sites you allow",
     decisions: [
       ["Reading comes first", "If it reads the wrong thing you can ignore it, but a wrong click is hard to take back\nSo this version can't click or type at all"],
       ["Claude can't let itself in", "There's no command for allowing a site\nYou have to click it yourself"],

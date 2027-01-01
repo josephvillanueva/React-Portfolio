@@ -59,9 +59,9 @@ export const projects = [
   },
   {
     id: 19,
-    title: "Tanaw: Read-Only Firefox Access for Claude Code",
+    title: "Tanaw: Custom MCP for Firefox for Claude",
     description:
-      "A Firefox extension and a local companion that let Claude Code read open tabs, only on sites allowed one by one. It returns visible text, tables, timers and numbers, skips form fields and hidden text, and keeps an activity log without page content.",
+      "A custom MCP for Firefox for Claude. It reads open tabs, only on sites allowed one by one. It returns visible text, tables, timers and numbers, skips form fields and hidden text, and keeps an activity log without page content.",
     status: "Still early, tested in a separate Firefox with sample pages and not in daily use yet",
     architecture: {
       src: TANAW_ARCH,

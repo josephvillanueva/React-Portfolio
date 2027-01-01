@@ -118,7 +118,7 @@ export const products = [
   {
     slug: "tanaw",
     name: "Tanaw",
-    kind: "Firefox for Claude Code",
+    kind: "Custom MCP for Firefox",
     badge: "In development",
     tier: 2,
     accent: "#5fd38a",
