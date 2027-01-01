@@ -52,7 +52,7 @@ export const stories = {
       ["It skips what I typed", "Passwords and unsent messages can sit in a form, so it never reads the fields"],
     ],
     path: ["Open the page", "Allow the site", "Ask Claude about it", "Check what it read", "Pause it anytime"],
-    next: "Using it on real sites every day, since I've only tried it on sample pages\nIf that goes well, then I'll think about letting it click",
+    next: "Using it on real sites every day, since I only just installed it\nIf that goes well, then I'll think about letting it click",
   },
   sapi: {
     line: "Does the repetitive clicking for you and stops when you touch the mouse",
