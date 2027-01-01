@@ -58,6 +58,46 @@ export const extras = {
       }
     ]
   },
+  "tanaw": {
+    "features": [
+      {
+        "title": "One site at a time",
+        "detail": "Starts with no access. Firefox and Tanaw both have to allow a site"
+      },
+      {
+        "title": "Page text",
+        "detail": "Reads what is visible, and leaves out hidden text and form fields"
+      },
+      {
+        "title": "Tables, timers and numbers",
+        "detail": "Returns them as data, with the words around each number"
+      },
+      {
+        "title": "Other tabs stay private",
+        "detail": "Tabs on other sites are only counted, without their titles or addresses"
+      },
+      {
+        "title": "Works in the background",
+        "detail": "Reads a tab without switching to it or changing the page"
+      },
+      {
+        "title": "Pause",
+        "detail": "One click stops all reading, and Claude can't resume it"
+      },
+      {
+        "title": "Activity log",
+        "detail": "Keeps the time, tool, site and result, never the page text"
+      },
+      {
+        "title": "Reconnects by itself",
+        "detail": "Picks up again after the companion stops, and says so when Firefox is closed"
+      },
+      {
+        "title": "Nothing online",
+        "detail": "No cloud service and no network port. Page text goes only to the Claude account you use"
+      }
+    ]
+  },
   "bantay": {
     "features": [
       {
