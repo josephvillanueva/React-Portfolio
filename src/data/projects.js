@@ -9,6 +9,7 @@ import BAYAD_ARCH from "../assets/architecture/bayad.svg";
 import GALAW_ARCH from "../assets/architecture/galaw.svg";
 import SAPI_ARCH from "../assets/architecture/sapi.svg";
 import BANTAY_ARCH from "../assets/architecture/bantay.svg";
+import TANAW_ARCH from "../assets/architecture/tanaw.svg";
 import SLOTWISE_ARCH from "../assets/architecture/slotwise.svg";
 import ROOMLEDGER_ARCH from "../assets/architecture/roomledger.svg";
 import INKWELL_ARCH from "../assets/architecture/inkwell.svg";
@@ -55,6 +56,18 @@ export const projects = [
       alt: "A Firefox extension opens due pages in the background and sends the tracked parts to a Python service that answers only on the same computer. Its rules decide when an alert is new, and a queue saved to disk sends it to the chosen channel with retries. An alert can also start a Claude routine the user turned on. Trackers, state and tokens stay in local files.",
     },
     tech: ["Firefox Extension", "JavaScript", "Python", "Local HTTP API", "Telegram Bot API", "Claude Code"],
+  },
+  {
+    id: 19,
+    title: "Tanaw: Read-Only Firefox Access for Claude Code",
+    description:
+      "A Firefox extension and a local companion that let Claude Code read open tabs, only on sites allowed one by one. It returns visible text, tables, timers and numbers, skips form fields and hidden text, and keeps an activity log without page content.",
+    status: "Still early, tested in a separate Firefox with sample pages and not in daily use yet",
+    architecture: {
+      src: TANAW_ARCH,
+      alt: "Claude Code starts a local server with five read-only tools. The server talks to a small companion that Firefox starts, with no network port, and writes an activity log without page text. Inside the extension, a site check needs both Firefox and Tanaw to allow a site before the page reader returns visible text, and checks again after each read. Sites are allowed, removed or paused only by a person in the popup.",
+    },
+    tech: ["Firefox Extension", "TypeScript", "Node.js", "Model Context Protocol (MCP)", "Native Messaging", "Claude Code"],
   },
   {
     id: 9,

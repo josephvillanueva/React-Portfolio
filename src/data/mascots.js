@@ -7,6 +7,7 @@ const WHO = {
   bayad: "a stack of banknotes with wings",
   desensitizer: "a sheet of paper wearing a censor bar like sunglasses",
   bantay: "a black and white dog",
+  tanaw: "a pair of green binoculars",
   sapi: "a ghost shaped like a computer mouse",
   kain: "a hen",
   tambayan: "three round friends huddled together",

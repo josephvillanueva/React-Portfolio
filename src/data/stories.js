@@ -41,6 +41,19 @@ export const stories = {
     path: ["Right-click what you want to watch", "Say when to alert you", "Check the message", "Leave it running", "Get the message"],
     next: "If a new user can set one up without help and if it still finds the number after the site changes its design",
   },
+  tanaw: {
+    line: "Lets Claude read a tab in your own Firefox, but only on sites you allowed",
+    saidNo: "Letting it click and type in the first version",
+    problem: "Claude can work in Chrome but I use Firefox\nThere are add-ons for it already, but most of the ones I checked ask for every site you open",
+    bet: "So I made my own that starts with no access at all\nYou allow one site at a time and Firefox blocks the rest",
+    decisions: [
+      ["Reading comes first", "If it reads the wrong thing you can ignore it, but a wrong click is hard to take back\nSo this version can't click or type at all"],
+      ["Claude can't let itself in", "There's no command for allowing a site\nYou have to click it yourself"],
+      ["It skips anything you typed", "Passwords and drafts can sit in a form, so it never looks at the fields"],
+    ],
+    path: ["Open the page", "Allow the site", "Ask Claude about it", "Check what it read", "Pause it anytime"],
+    next: "If it works well on real sites every day, since I've only tested it on sample pages so far",
+  },
   sapi: {
     line: "Does the repetitive clicking for you and stops when you touch the mouse",
     saidNo: "Taking the mouse back on its own by default",

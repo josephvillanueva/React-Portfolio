@@ -116,6 +116,21 @@ export const products = [
     project: project(18),
   },
   {
+    slug: "tanaw",
+    name: "Tanaw",
+    kind: "Firefox for Claude Code",
+    badge: "In development",
+    tier: 2,
+    accent: "#5fd38a",
+    ball: "#d3f5df",
+    slides: [
+      ["Claude can look, Only where you say", "A sample ferry page, and the list of sites Claude can read"],
+      ["It reads the page, Not what you typed", "What Claude gets from the sample page\nThe email and password are left out"],
+      ["One click, And it stops looking", "Reading is paused, and only you can turn it back on"],
+    ],
+    project: project(19),
+  },
+  {
     slug: "galaw",
     name: "Galaw",
     kind: "Training and meals",

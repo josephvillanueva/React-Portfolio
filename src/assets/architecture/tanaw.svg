@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" role="img" aria-labelledby="t"><title id="t">Tanaw architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.bg{fill:var(--bg)}
+.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1;stroke-dasharray:5 4}
+.zlabel{fill:var(--zoneLabel);font-size:12px;font-weight:700;letter-spacing:.08em}
+.zsub{fill:var(--text);font-size:12px}
+.node{fill:var(--node);stroke:var(--nodeStroke);stroke-width:1.2}
+.node.key{stroke:var(--accent);stroke-width:2}
+.ntitle{fill:var(--title);font-size:14px;font-weight:600}
+.ntext{fill:var(--text);font-size:12px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.head{fill:var(--edge)}
+.pill{fill:var(--pill);stroke:var(--zoneStroke);stroke-width:1}
+.elabel{fill:var(--edgeText);font-size:11.5px}
+.legend{fill:var(--text);font-size:12px}
+</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1240" height="640" rx="14"/>
+<rect class="zone" x="16" y="16" width="1208" height="160" rx="12"/><text class="zlabel" x="36" y="46">CLAUDE CODE</text><text class="zsub" x="36" y="66">Starts one server per session over standard input and output.</text>
+<rect class="zone" x="16" y="224" width="1208" height="160" rx="12"/><text class="zlabel" x="36" y="254">COMPANION ON THIS COMPUTER</text><text class="zsub" x="36" y="274">No network port. Nothing for a web page to call.</text>
+<rect class="zone" x="16" y="432" width="1208" height="176" rx="12"/><text class="zlabel" x="36" y="462">FIREFOX EXTENSION</text><text class="zsub" x="36" y="482">Starts with no site access. Each site is allowed by a person.</text>
+<path class="edge" d="M364,164 L364,298" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path class="edge" d="M396,335 L454,335" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path class="edge" d="M604,372 L604,512" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect class="node" x="48" y="90" width="348" height="74" rx="10"/><text class="ntitle" x="64" y="117">You ask about a tab</text><text class="ntext" x="64" y="138">"How many seats are left at 9?"</text><text class="ntext" x="64" y="155">Page text arrives marked as untrusted</text>
+<rect class="node" x="48" y="298" width="348" height="74" rx="10"/><text class="ntitle" x="64" y="325">MCP server</text><text class="ntext" x="64" y="346">Five tools, all read only</text><text class="ntext" x="64" y="363">Writes the activity log</text>
+<rect class="node key" x="454" y="298" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="325">Native host</text><text class="ntext" x="470" y="346">Started by Firefox, one at a time</text><text class="ntext" x="470" y="363">Passes only requests it knows</text>
+<rect class="node" x="860" y="298" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="325">Activity log</text><text class="ntext" x="876" y="346">Time, tool, site and result</text><text class="ntext" x="876" y="363">No page text</text>
+<path class="edge" d="M222,372 L222,394 Q222,404 232,404 L1022,404 Q1032,404 1032,394 L1032,372" marker-end="url(#arrow)"/>
+<rect class="node" x="48" y="512" width="348" height="74" rx="10"/><text class="ntitle" x="64" y="539">Popup</text><text class="ntext" x="64" y="560">Allow or remove a site, or pause</text><text class="ntext" x="64" y="577">Claude has no tool for any of it</text>
+<rect class="node key" x="454" y="512" width="300" height="74" rx="10"/><text class="ntitle" x="470" y="539">Site check</text><text class="ntext" x="470" y="560">Firefox and Tanaw must both agree</text><text class="ntext" x="470" y="577">Checked again after every read</text>
+<rect class="node" x="860" y="512" width="344" height="74" rx="10"/><text class="ntitle" x="876" y="539">Page reader</text><text class="ntext" x="876" y="560">Visible text, tables, timers, numbers</text><text class="ntext" x="876" y="577">Skips form fields and hidden text</text>
+<path class="edge" d="M396,549 L454,549" marker-end="url(#arrow)"/>
+<path class="edge" d="M754,549 L860,549" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect class="pill" x="334.0" y="191" width="60" height="20" rx="5"/><text class="elabel" x="364" y="205" text-anchor="middle">MCP</text>
+<rect class="pill" x="539.0" y="410" width="130" height="20" rx="5"/><text class="elabel" x="604" y="424" text-anchor="middle">native messaging</text>
+</svg>
