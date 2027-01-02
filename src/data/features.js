@@ -70,7 +70,7 @@ export const extras = {
       },
       {
         "title": "One yes per task",
-        "detail": "You see the goal and the site, then Claude works until it's done or you press Stop"
+        "detail": "You see the goal and the site, then Claude works until it's done or you press Stop, and you can set it to ask more or less often"
       },
       {
         "title": "A pointer you can see",
@@ -78,7 +78,7 @@ export const extras = {
       },
       {
         "title": "Some things stay off",
-        "detail": "It refuses passwords, payments, messages, sign-ins and deleting, even in a task"
+        "detail": "It refuses passwords, payments and sign-ins, even in a task, and only sends or deletes what was listed when the task started"
       },
       {
         "title": "Page text, tables and timers",
@@ -98,7 +98,7 @@ export const extras = {
       },
       {
         "title": "Pictures",
-        "detail": "Claude sees a picture of the tab when you take one, with private parts covered"
+        "detail": "Claude sees a picture of the tab when you take one or during a task, with private parts covered"
       },
       {
         "title": "One account per site",

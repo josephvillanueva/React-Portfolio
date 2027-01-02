@@ -4,7 +4,6 @@ import Carousel from "../components/carousel/Carousel";
 import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
 import RealDemo from "../components/demo/RealDemo";
-import TanawDemo from "../components/tanaw/TanawDemo";
 import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
 import { demos } from "../data/demos";
@@ -27,7 +26,6 @@ function Dropdown({ title, children }) {
   );
 }
 
-const DEMOS = { tanaw: TanawDemo };
 // Tanaw's pictures show the same screen as its demo.
 const ONLY_DEMO = ["tanaw"];
 
@@ -41,12 +39,12 @@ function ProductPage({ product }) {
   const lastWord = firstWords.pop();
   const { architecture } = project;
   // A product with its own demo opens with it, and the pictures come after.
-  const Demo = DEMOS[product.slug] ?? (demos[product.slug] && RealDemo);
+  const hasDemo = Boolean(demos[product.slug]);
 
   return (
     <article className="wrap page product" style={{ "--accent": product.accent }}>
       <Link to="/products" className="back"><PiArrowLeftBold aria-hidden="true" />All products</Link>
-      <header className={`product_head${Demo ? " has-demo" : ""}`}>
+      <header className={`product_head${hasDemo ? " has-demo" : ""}`}>
         <div>
           <h1>{product.name}</h1>
           {product.badge && <span className="badge">{product.badge}</span>}
@@ -60,15 +58,15 @@ function ProductPage({ product }) {
             ))}
           </div>
         </div>
-        {product.mascot && !Demo && (
+        {product.mascot && !hasDemo && (
           <button type="button" className="product_mascot mascot_zone" onClick={() => playEgg(product.slug)} aria-label={`Play with ${product.name}'s mascot`}>
             <Mascot of={product.slug} hover="cheer" />
           </button>
         )}
       </header>
 
-      {Demo && <Demo slug={product.slug} name={product.name} {...demos[product.slug]} onPlay={() => playEgg(product.slug)} />}
-      {!ONLY_DEMO.includes(product.slug) && <Carousel slides={product.slides} name={product.name} eager={!Demo} />}
+      {hasDemo && <RealDemo slug={product.slug} name={product.name} {...demos[product.slug]} onPlay={() => playEgg(product.slug)} />}
+      {!ONLY_DEMO.includes(product.slug) && <Carousel slides={product.slides} name={product.name} eager={!hasDemo} />}
 
       {project.status && <p className="note">{project.status}</p>}
 

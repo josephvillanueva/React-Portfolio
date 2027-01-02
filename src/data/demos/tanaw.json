@@ -1,0 +1,126 @@
+{
+ "devices": {
+  "page": {
+   "label": "The page",
+   "w": 560,
+   "h": 700,
+   "kind": "tablet"
+  },
+  "popup": {
+   "label": "Tanaw",
+   "w": 420,
+   "h": 620,
+   "kind": "tablet"
+  }
+ },
+ "steps": [
+  {
+   "text": "Your AI can't read this page yet\nAllow it if you want to",
+   "at": 1.85,
+   "on": "popup",
+   "x": 0.2786,
+   "y": 0.2369,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "happy",
+   "tap": "Allow",
+   "box": [
+    0.0643,
+    0.2097,
+    0.4286,
+    0.0543
+   ]
+  },
+  {
+   "text": "Now you can ask about it, like how many seats are left at 9\nIt can read that there are 27",
+   "at": 3.95,
+   "on": "page",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "happy",
+   "action": "Ask it to book two"
+  },
+  {
+   "text": "It can't just start\nYou see what it wants to do and where",
+   "at": 8.183,
+   "on": "popup",
+   "x": 0.7202,
+   "y": 0.7385,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "thinking",
+   "tap": "Approve",
+   "box": [
+    0.5071,
+    0.7113,
+    0.4262,
+    0.0543
+   ]
+  },
+  {
+   "text": "It picks the trip, types the name and seats, then continues\nThe arrow is Tanaw's, your own mouse stays free",
+   "at": 19.417,
+   "on": "page",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "happy",
+   "action": "Let it try to pay"
+  },
+  {
+   "text": "Nope, paying is refused even if you approved the task\nThat one's yours",
+   "at": 23.417,
+   "on": "page",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "happy",
+   "action": "What if I change my mind?"
+  },
+  {
+   "text": "There's a Stop button on the page while it works",
+   "at": 26.65,
+   "on": "page",
+   "x": 0.7679,
+   "y": 0.9143,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "surprised",
+   "tap": "Stop",
+   "box": [
+    0.575,
+    0.8586,
+    0.3857,
+    0.1114
+   ]
+  },
+  {
+   "text": "It stops right there",
+   "at": 28.683,
+   "on": "page",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "page",
+    "popup"
+   ],
+   "mood": "cheer"
+  }
+ ]
+}

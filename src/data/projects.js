@@ -61,8 +61,8 @@ export const projects = [
     id: 19,
     title: "Tanaw: Custom MCP for Firefox for Claude",
     description:
-      "A custom MCP for Firefox for Claude, built so its owner knows exactly what it can see. It reads open tabs on the sites you allow, or on every https site except a blocked list. It can also click and type after you approve the task once. Passwords, payments, messages and deleting stay off, and the activity log has no page content.",
-    status: "Still early, version 0.4.0 is installed in my Firefox but not in daily use yet",
+      "A custom MCP for Firefox for Claude, built so its owner knows exactly what it can see. It reads open tabs on the sites you allow, or on every https site except a blocked list. It can also click and type after you approve the task once. Passwords, payments and sign-ins stay off, it only sends or deletes what was listed when the task started, and the activity log has no page content.",
+    status: "Still early, version 0.6.0 is installed in my Firefox but not in daily use yet",
     architecture: {
       src: TANAW_ARCH,
       alt: "Claude Code starts a local server with tools for reading pages and for doing approved tasks. The server talks to a small companion that Firefox starts, with no network port, and writes an activity log without page text. Inside the extension, a site check needs both Firefox and Tanaw to allow a site, in one of two modes, before the page reader returns visible text, and checks again after each read. Clicks and typing need a task or step approved by a person, and a guard refuses passwords, payments, messages and deleting. Sites, modes and approvals are set only by a person in the popup.",

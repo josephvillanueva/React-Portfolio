@@ -43,7 +43,7 @@ export const stories = {
   },
   tanaw: {
     line: "A custom MCP so Claude can work in my Firefox",
-    saidNo: "Letting it touch passwords, payments or messages, even in a task I approved",
+    saidNo: "Letting it touch passwords, payments or sign-ins, even in a task I approved",
     problem: "Claude can work in Chrome but I use Firefox\nThere are add-ons for it, but I don't want to give someone else's code access to my browser",
     bet: "So I made my own, and I know exactly what it can see and do\nI pick the sites it can read, or switch to open mode and it reads everything except what I block",
     decisions: [
@@ -52,8 +52,8 @@ export const stories = {
       ["It skips what I typed", "Passwords and unsent messages can sit in a form, so it never reads the fields"],
     ],
     limits: {
-      can: ["Read the sites I allow, or all but the ones I block", "Click and type after I approve the task", "Wait for a text to show up", "See a picture of the tab when I take one"],
-      off: ["Passwords and sign-ins", "Payments", "Sending messages", "Deleting things"],
+      can: ["Read the sites I allow, or all but the ones I block", "Click and type after I approve the task", "Wait for a text to show up", "See a picture of the tab", "Send or delete only what was listed when the task started"],
+      off: ["Passwords and sign-ins", "Payments", "Sending or deleting anything that wasn't on that list"],
     },
     path: ["Open the page", "Allow the site", "Ask Claude about it", "Approve the task", "Stop it anytime"],
     next: "Using tasks on real sites, since I mostly tested them on sample pages\nThen typing straight into spreadsheets, and letting other AIs like Codex use it too",
