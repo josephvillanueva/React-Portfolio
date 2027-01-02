@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PiCursorFill, PiPauseFill, PiPlayFill } from "react-icons/pi";
-import Mascot from "../mascot/Mascot";
+import DemoShell from "../demo/DemoShell";
 import "./tanaw.css";
 
 // A pretend Tanaw on a made-up ferry page. Nothing here talks to an extension
@@ -78,12 +78,7 @@ export default function TanawDemo({ onPlay }) {
               : "Want to see it do something?";
 
   return (
-    <section className="tanaw" aria-label="Try Tanaw on a sample page">
-      <button type="button" className="tanaw_cat" onClick={onPlay} aria-label="Play with Tanaw's mascot"><Mascot of="tanaw" mood={mood} /></button>
-      <div className="tanaw_top">
-        <h2>Flip a switch, <span>see what Claude gets</span></h2>
-        <p>A pretend version with a made-up ferry page</p>
-      </div>
+    <DemoShell slug="tanaw" name="Tanaw" mood={mood} onPlay={onPlay} title="Flip a switch," highlight="see what Claude gets" note="A pretend version with a made-up ferry page">
 
       <div className="tanaw_desk">
         <div className={`tanaw_page${sees ? "" : " is-dark"}`} ref={page}>
@@ -155,6 +150,6 @@ export default function TanawDemo({ onPlay }) {
           ))}
         </dl>
       </div>
-    </section>
+    </DemoShell>
   );
 }

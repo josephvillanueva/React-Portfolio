@@ -1,0 +1,43 @@
+.demo-bayad { --demo-bg: radial-gradient(120% 90% at 15% 0%, #067a56, #03402e 75%); --demo-hi: #86efc0; }
+.bayad_desk { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.bayad_bill { padding: clamp(1rem, 2.2vw, 1.5rem); border-radius: var(--radius-md); background: #fff; color: #17211d; font-size: var(--text-sm); }
+.bayad_bill h3 { margin-bottom: 0.5rem; font-size: 1.25rem; letter-spacing: 0; }
+.bayad_item { padding-block: 0.7rem; border-bottom: 1px solid #e7ece9; }
+.bayad_item p, .bayad_total, .bayad_people li { display: flex; justify-content: space-between; gap: 1rem; }
+.bayad_item > div { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.bayad_item button { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.5rem; padding: 0 0.85rem; border: 1px solid #c3cec9; border-radius: 99px; background: #fff; font-weight: 600; transition: background-color 180ms ease; }
+.bayad_item button[aria-pressed="true"] { border-color: #047857; background: #d9f7e8; color: #065f46; }
+.demo .bayad_bill button:disabled { opacity: 0.7; }
+.bayad_service { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3rem; background: none; }
+.bayad_service i { width: 2.5rem; height: 1.45rem; padding: 0.2rem; border-radius: 99px; background: #8a958f; transition: background-color 200ms ease; }
+.bayad_service i::before { content: ""; display: block; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: #fff; transition: transform 200ms ease; }
+.bayad_service[aria-checked="true"] i { background: #059669; }
+.bayad_service[aria-checked="true"] i::before { transform: translateX(1.05rem); }
+.bayad_shares { display: grid; gap: 0.5rem; padding: 0.9rem; border-radius: 0.75rem; background: #eef8f3; }
+.bayad_shares li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; }
+.bayad_shares i { height: 0.6rem; border-radius: 99px; background: linear-gradient(#10a874 0 0) left / calc(var(--part) * 100%) 100% no-repeat #cfe5da; transition: background-size 350ms ease; }
+.bayad_shares strong, .bayad_people strong { font-variant-numeric: tabular-nums; }
+.bayad_total { margin-top: 0.7rem; font-weight: 600; }
+.bayad_total span:last-child { display: inline-flex; align-items: center; gap: 0.35rem; color: #047857; }
+.bayad_card { padding: 0.9rem 1rem; border-radius: 1rem; background: #9a3412; color: #fff; }
+.bayad_card.is-owed { background: #047857; }
+.bayad_card small, .bayad_card strong { display: block; }
+.bayad_card small { font-size: var(--text-sm); }
+.bayad_card strong { font-size: 1.6rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.bayad_state p { padding: 0.8rem; border-radius: 0.75rem; background: #f1f4f2; }
+.bayad_state .is-bad { background: #fde8e6; color: #8f1d14; }
+.bayad_state .is-good { background: #d9f7e8; color: #065f46; }
+.bayad_btn { width: 100%; min-height: 2.75rem; margin-top: auto; padding: 0 0.75rem; border-radius: 0.75rem; background: #047857; font-weight: 600; }
+.demo .bayad_btn { color: #fff; }
+.demo .bayad_btn.is-quiet { background: #e8eeea; color: #17211d; }
+.demo .bayad_btn:disabled { opacity: 0.5; }
+.bayad_people { display: grid; gap: 0.5rem; }
+.bayad_check { display: grid; gap: 0.6rem; margin-top: auto; animation: bayad-in 350ms ease; }
+.bayad_check > div:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.bayad_proof { display: grid; justify-items: center; overflow: hidden; padding-bottom: 0.6rem; border: 1px solid #d5ddd9; border-radius: 0.75rem; }
+.bayad_proof b { width: 100%; margin-bottom: 0.5rem; padding: 0.3rem; background: #1d4ed8; color: #fff; text-align: center; }
+.bayad_proof strong { font-size: var(--text-lg); }
+.bayad_empty { margin-block: auto; color: #55625c; text-align: center; }
+@keyframes bayad-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 1000px) { .bayad_desk { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bayad_bill { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .bayad_desk { grid-template-columns: minmax(0, 1fr); } }

@@ -1,14 +1,4 @@
-/* The pretend Tanaw keeps its own dark green look in both themes, like the
-   product pictures. */
-.page .tanaw { --mint: #86efac; position: relative; margin-top: 0; padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius-xl); background: radial-gradient(120% 90% at 15% 0%, #1d4a35, #0c1f16 75%); color: #fff; }
-.tanaw button { font: inherit; color: inherit; cursor: pointer; }
-.tanaw button:focus-visible { outline-color: var(--mint); }
-/* The cat sits on the top edge. */
-.tanaw_cat { --mascot: clamp(6rem, 15vw, 11rem); position: absolute; right: clamp(1rem, 5vw, 3.5rem); bottom: calc(100% - 0.6rem); background: none; }
-.product_head.has-demo { padding-right: clamp(7rem, 20vw, 15rem); min-height: 9rem; }
-.tanaw_top h2 { font-size: clamp(1.6rem, 4.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
-.tanaw_top h2 span { color: var(--mint); }
-.tanaw_top p { margin-top: var(--space-3); color: rgb(255 255 255 / 72%); }
+.demo-tanaw { --demo-bg: radial-gradient(120% 90% at 15% 0%, #1d4a35, #0c1f16 75%); --demo-hi: #86efac; }
 
 .tanaw_desk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr); gap: 1.25rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .tanaw_page { position: relative; overflow: hidden; border-radius: var(--radius-md); background: #f6fafb; color: #12303b; }
@@ -54,7 +44,7 @@
 .tanaw_btn:hover { background: #43464d; }
 .tanaw_btn.is-yes { background: #17753b; }
 .tanaw_btn.is-yes:hover { background: #1b8746; }
-.tanaw .tanaw_btn:disabled { background: #2b2d31; color: #a3a5ab; cursor: not-allowed; }
+.demo .tanaw_btn:disabled { background: #2b2d31; color: #a3a5ab; cursor: not-allowed; }
 .tanaw_task { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.6rem; min-height: 9.5rem; margin-top: auto; padding: 0.9rem; border: 1px solid #3b3d43; border-radius: 0.75rem; }
 .tanaw_task.is-asking { border-color: #f2762e; }
 .tanaw_task p { margin-bottom: auto; line-height: 1.45; }
@@ -65,7 +55,7 @@
 .tanaw_gets small { margin-left: 0.6rem; color: rgb(255 255 255 / 65%); font-family: "Inter", sans-serif; font-size: var(--text-sm); font-weight: 400; }
 .tanaw_gets dl { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 4vw, 3rem); margin-top: 0.8rem; font-family: ui-monospace, Consolas, monospace; font-size: var(--text-sm); line-height: 1.7; }
 .tanaw_gets dl > div { animation: tanaw-in 350ms ease; }
-.tanaw_gets dt { color: var(--mint); }
+.tanaw_gets dt { color: var(--demo-hi); }
 .tanaw_gets dd { white-space: pre-wrap; }
 @keyframes tanaw-in { from { opacity: 0; transform: translateY(6px); } }
 
@@ -81,10 +71,8 @@
 @media (max-width: 860px) { .tanaw_desk { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
   .limits { grid-template-columns: minmax(0, 1fr); }
-  .tanaw_cat { --mascot: 6rem; }
   .tanaw_gets small { display: block; margin: 0.2rem 0 0; }
   .tanaw_part th, .tanaw_part td { padding-inline: 0.45rem; }
   .tanaw_form { gap: 0.4rem; }
   .tanaw_form b { min-width: 4.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .tanaw *, .tanaw *::before { transition: none; animation: none; } }

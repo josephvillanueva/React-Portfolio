@@ -1,0 +1,20 @@
+/* A demo keeps its product's own dark look in both themes, like the pictures. */
+.page .demo { position: relative; margin-top: 0; padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius-xl); background: var(--demo-bg); color: #fff; }
+:where(.demo) :is(button, input) { font: inherit; }
+:where(.demo) button { color: inherit; cursor: pointer; }
+.demo button:disabled { cursor: not-allowed; }
+.demo :focus-visible { outline-color: var(--demo-hi); }
+.demo_mascot { --mascot: clamp(6rem, 15vw, 11rem); position: absolute; right: clamp(1rem, 5vw, 3.5rem); bottom: calc(100% - 0.6rem); background: none; }
+.product_head.has-demo { padding-right: clamp(7rem, 20vw, 15rem); min-height: 9rem; }
+.demo_top h2 { font-size: clamp(1.6rem, 4.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
+.demo_top h2 span { color: var(--demo-hi); }
+.demo_top p { margin-top: var(--space-3); color: rgb(255 255 255 / 75%); }
+.demo + .note + .carousel, .demo + .carousel { margin-top: clamp(3rem, 7vw, 5rem); }
+
+/* Each phone says whose it is. */
+.phone_wrap { display: flex; flex-direction: column; min-width: 0; }
+.phone_label { margin-bottom: 0.6rem; font-weight: 700; text-align: center; }
+.phone { display: flex; flex: 1; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 21rem; margin-inline: auto; padding: 1.25rem 1rem; border: 0.5rem solid #0b0d10; border-radius: 2.2rem; background: #fff; color: #17211d; font-size: var(--text-sm); line-height: 1.5; }
+
+@media (max-width: 720px) { .demo_mascot { --mascot: 6rem; } }
+@media (prefers-reduced-motion: reduce) { .demo *, .demo *::before { transition: none !important; animation: none !important; } }

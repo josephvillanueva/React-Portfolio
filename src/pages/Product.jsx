@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
 import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
+import BayadDemo from "../components/bayad/BayadDemo";
+import SlotwiseDemo from "../components/slotwise/SlotwiseDemo";
 import TanawDemo from "../components/tanaw/TanawDemo";
 import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
@@ -25,7 +27,9 @@ function Dropdown({ title, children }) {
   );
 }
 
-const DEMOS = { tanaw: TanawDemo };
+const DEMOS = { bayad: BayadDemo, slotwise: SlotwiseDemo, tanaw: TanawDemo };
+// Tanaw's pictures show the same screen as its demo.
+const ONLY_DEMO = ["tanaw"];
 
 function ProductPage({ product }) {
   const { problem, bet, decisions, limits, path, next: toCheck, features, links, project } = product;
@@ -36,7 +40,7 @@ function ProductPage({ product }) {
   const firstWords = next.name.split(" ");
   const lastWord = firstWords.pop();
   const { architecture } = project;
-  // A product with its own demo shows that instead of the pictures.
+  // A product with its own demo opens with it, and the pictures come after.
   const Demo = DEMOS[product.slug];
 
   return (
@@ -63,7 +67,8 @@ function ProductPage({ product }) {
         )}
       </header>
 
-      {Demo ? <Demo onPlay={() => playEgg(product.slug)} /> : <Carousel slides={product.slides} name={product.name} eager />}
+      {Demo && <Demo onPlay={() => playEgg(product.slug)} />}
+      {!ONLY_DEMO.includes(product.slug) && <Carousel slides={product.slides} name={product.name} eager={!Demo} />}
 
       {project.status && <p className="note">{project.status}</p>}
 
