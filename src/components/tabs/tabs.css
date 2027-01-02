@@ -1,0 +1,13 @@
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; width: fit-content; max-width: 100%; padding: 0.3rem; border-radius: 1.6rem; background: color-mix(in srgb, currentcolor 9%, transparent); }
+.tabs button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; background: none; color: inherit; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease; }
+.tabs button:hover { background: color-mix(in srgb, currentcolor 10%, transparent); }
+.tabs button[aria-selected="true"] { background: var(--tab, var(--accent)); color: #101018; }
+.tab_view[hidden] { display: none; }
+/* On a phone the buttons share the row evenly, and four of them make two rows. */
+@media (max-width: 560px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .tabs.has-3 { grid-template-columns: repeat(3, auto); }
+  .tabs button { justify-content: center; padding: 0 0.5rem; }
+  .tabs.has-3 svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }

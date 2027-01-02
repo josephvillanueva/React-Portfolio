@@ -9,7 +9,12 @@
 .demo_top h2 { font-size: clamp(1.6rem, 4.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
 .demo_top h2 span { color: var(--demo-hi); }
 .demo_top p { margin-top: var(--space-3); color: rgb(255 255 255 / 75%); }
-.demo + .carousel { margin-top: clamp(3rem, 7vw, 5rem); }
+.demo .tabs { --tab: var(--demo-hi); margin-top: clamp(1.25rem, 3vw, 1.75rem); }
+.demo .tab_view { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.demo .carousel { max-width: 48rem; margin-inline: auto; }
+.demo .carousel_foot p { color: rgb(255 255 255 / 75%); }
+.demo .carousel_dots button::before { background: rgb(255 255 255 / 75%); }
+.demo .carousel_dots button.is-on::before { background: var(--demo-hi); }
 
 /* Each product's colors, close to its own pictures. */
 .demo-bayad { --demo-bg: radial-gradient(120% 90% at 15% 0%, #067a56, #03402e 75%); --demo-hi: #86efc0; }
@@ -21,7 +26,7 @@
 .demo-desensitizer { --demo-bg: radial-gradient(120% 90% at 15% 0%, #24439f, #0d1a47 75%); --demo-hi: #a9c4ff; }
 
 /* The real app: words on one side, the device or devices on the other. */
-.real { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.real { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3rem); }
 .real_count { color: rgb(255 255 255 / 75%); font-size: var(--text-sm); font-weight: 600; }
 .real_say { min-height: 8.5rem; margin-top: 0.5rem; font-size: 1.3rem; font-weight: 600; line-height: 1.45; white-space: pre-line; text-wrap: pretty; }
 .real_buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; min-height: 3rem; margin-top: 1rem; }

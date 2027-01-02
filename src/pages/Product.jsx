@@ -1,28 +1,79 @@
-import { PiArrowLeftBold, PiArrowRightBold, PiArrowSquareOutBold, PiCaretDownBold, PiCheckBold, PiCodeBold, PiDownloadSimpleBold, PiXBold } from "react-icons/pi";
+import { PiArrowLeftBold, PiArrowRightBold, PiArrowSquareOutBold, PiCheckBold, PiCodeBold, PiDownloadSimpleBold, PiXBold } from "react-icons/pi";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
 import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
-import RealDemo from "../components/demo/RealDemo";
+import Stage from "../components/demo/Stage";
 import TechList from "../components/site/TechList";
+import Tabs from "../components/tabs/Tabs";
 import { usePage } from "../components/site/usePage";
 import { demos } from "../data/demos";
+import { films } from "../data/films";
 import { findProduct, products } from "../data/products";
 import NotFound from "./NotFound";
 
-function Dropdown({ title, children }) {
+// What someone may want to look up after the story, one view at a time.
+function Details({ product }) {
+  const { limits, path, features, project } = product;
+  const { architecture } = project;
+  const tabs = [
+    limits && {
+      id: "limits",
+      name: "What it can do",
+      view: (
+        <div className="limits">
+          <div>
+            <h3>What it can do</h3>
+            <ul>{limits.can.map((item) => <li key={item}><PiCheckBold aria-hidden="true" />{item}</li>)}</ul>
+          </div>
+          <div className="is-off">
+            <h3>What stays off</h3>
+            <ul>{limits.off.map((item) => <li key={item}><PiXBold aria-hidden="true" />{item}</li>)}</ul>
+          </div>
+        </div>
+      ),
+    },
+    path && {
+      id: "use",
+      name: "How you use it",
+      view: <ol className="path">{path.map((stage) => <li key={stage}>{stage}</li>)}</ol>,
+    },
+    features && {
+      id: "features",
+      name: `Features (${features.length})`,
+      view: (
+        <ul className="features">
+          {features.map((feature) => (
+            <li key={feature.title}><strong>{feature.title}</strong> {feature.detail}</li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      id: "built",
+      name: "How it's built",
+      view: (
+        <>
+          {architecture && (
+            /* Scrollable, so it must be reachable with the keyboard. */
+            /* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */
+            <div className="diagram" tabIndex={0} role="region" aria-label={`${product.name} architecture diagram`}>
+              <img src={architecture.src} alt={architecture.alt} loading="lazy" />
+            </div>
+          )}
+          <TechList items={project.tech} />
+        </>
+      ),
+    },
+  ].filter(Boolean);
+  const [open, setOpen] = useState(tabs[0].id);
+
   return (
-    <details className="more">
-      <summary>
-        <span>{title}</span>
-        <span className="more_hint" aria-hidden="true">
-          <span className="more_show">Show</span>
-          <span className="more_hide">Hide</span>
-          <PiCaretDownBold />
-        </span>
-      </summary>
-      {children}
-    </details>
+    <section className="details">
+      <h2>{tabs.length > 1 ? "The details" : tabs[0].name}</h2>
+      <Tabs label={`${product.name} details`} tabs={tabs} open={open} onOpen={setOpen} />
+    </section>
   );
 }
 
@@ -30,15 +81,14 @@ function Dropdown({ title, children }) {
 const ONLY_DEMO = ["tanaw"];
 
 function ProductPage({ product }) {
-  const { problem, bet, decisions, limits, path, next: toCheck, features, links, project } = product;
+  const { problem, bet, decisions, next: toCheck, links, project } = product;
   usePage(product.name, product.line);
   const at = products.indexOf(product);
   const next = products[(at + 1) % products.length];
   // The arrow stays on the same line as the last word of the name.
   const firstWords = next.name.split(" ");
   const lastWord = firstWords.pop();
-  const { architecture } = project;
-  // A product with its own demo opens with it, and the pictures come after.
+  // With a demo, the pictures and the video share its box.
   const hasDemo = Boolean(demos[product.slug]);
 
   return (
@@ -65,8 +115,18 @@ function ProductPage({ product }) {
         )}
       </header>
 
-      {hasDemo && <RealDemo slug={product.slug} name={product.name} {...demos[product.slug]} onPlay={() => playEgg(product.slug)} />}
-      {!ONLY_DEMO.includes(product.slug) && <Carousel slides={product.slides} name={product.name} eager={!hasDemo} />}
+      {hasDemo ? (
+        <Stage
+          slug={product.slug}
+          name={product.name}
+          {...demos[product.slug]}
+          film={films[product.slug]}
+          slides={ONLY_DEMO.includes(product.slug) ? null : product.slides}
+          onPlay={() => playEgg(product.slug)}
+        />
+      ) : (
+        <Carousel slides={product.slides} name={product.name} eager />
+      )}
 
       {project.status && <p className="note">{project.status}</p>}
 
@@ -87,19 +147,6 @@ function ProductPage({ product }) {
         project.description && <p className="product_about">{project.description}</p>
       )}
 
-      {limits && (
-        <section className="limits">
-          <div>
-            <h2>What it can do</h2>
-            <ul>{limits.can.map((item) => <li key={item}><PiCheckBold aria-hidden="true" />{item}</li>)}</ul>
-          </div>
-          <div className="is-off">
-            <h2>What stays off</h2>
-            <ul>{limits.off.map((item) => <li key={item}><PiXBold aria-hidden="true" />{item}</li>)}</ul>
-          </div>
-        </section>
-      )}
-
       {decisions && (
         <section>
           <h2>What I decided, and why</h2>
@@ -110,49 +157,17 @@ function ProductPage({ product }) {
                 <p>{why}</p>
               </div>
             ))}
+            {toCheck && (
+              <div className="is-open">
+                <h3>What I still need to check</h3>
+                <p>{toCheck}</p>
+              </div>
+            )}
           </div>
         </section>
       )}
 
-      {path && (
-        <section className="band">
-          <h2>How you use it</h2>
-          <ol className="path">
-            {path.map((stage) => <li key={stage}>{stage}</li>)}
-          </ol>
-        </section>
-      )}
-
-      {features && (
-        <Dropdown title={`All the features (${features.length})`}>
-          <ul className="features">
-            {features.map((feature) => (
-              <li key={feature.title}><strong>{feature.title}</strong> {feature.detail}</li>
-            ))}
-          </ul>
-        </Dropdown>
-      )}
-
-      {architecture && (
-        <Dropdown title="How it's built">
-          {/* Scrollable, so it must be reachable with the keyboard. */}
-          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-          <div className="diagram" tabIndex={0} role="region" aria-label={`${product.name} architecture diagram`}>
-            <img src={architecture.src} alt={architecture.alt} loading="lazy" />
-          </div>
-        </Dropdown>
-      )}
-      <TechList items={project.tech} />
-
-      {toCheck && (
-        <section className="next_test band">
-          <Mascot of={product.slug} mood="thinking" size="6rem" />
-          <div>
-            <h2>What I still need to check</h2>
-            <p>{toCheck}</p>
-          </div>
-        </section>
-      )}
+      <Details product={product} />
 
       <Link to={`/products/${next.slug}`} className="next" style={{ "--accent": next.accent }}>
         <span>Next: <strong>{firstWords.map((word) => `${word} `)}<span className="next_end">{lastWord}<PiArrowRightBold aria-hidden="true" /></span></strong><small>{next.line}</small></span>

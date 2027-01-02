@@ -5,7 +5,7 @@
 .glow > div { position: absolute; left: -26rem; top: -26rem; width: 52rem; height: 52rem; border-radius: 50%; background: radial-gradient(circle, var(--accent, var(--color-primary)), transparent 65%); opacity: 0.13; transform: translate(75vw, 15vh); transition: transform 900ms cubic-bezier(0.2, 0.7, 0.3, 1); }
 
 /* The copy puts one thought on each line. */
-.hero_text > p, .show_problem, .game_answer p, .story p, .decisions p, .next_test p, .principles p, .about p, .note, .carousel_foot p { white-space: pre-line; }
+.hero_text > p, .show_problem, .game_answer p, .story p, .decisions p, .principles p, .about p, .note, .carousel_foot p { white-space: pre-line; }
 
 /* A section with its own full-width background. The shadow paints past the
    content column to both edges of the window without making the page wider. */
@@ -135,31 +135,25 @@
 .decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: clamp(1.5rem, 4vw, 3rem); margin-top: var(--space-6); }
 .decisions h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: 0; }
 .decisions p { margin-top: var(--space-2); color: var(--color-light); }
-.path { counter-reset: path; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-top: var(--space-6); }
+.decisions .is-open { padding-left: 1.1rem; border-left: 4px solid var(--accent); }
+.path { counter-reset: path; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); }
 .path li { counter-increment: path; display: flex; align-items: center; gap: var(--space-3); }
 .path li::before { content: counter(path); display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #101018; font-weight: 700; font-size: var(--text-sm); }
-/* flow-root keeps the last child's bottom margin inside the box. */
-.more { display: flow-root; margin-top: var(--space-4); border-radius: var(--radius-md); background: var(--color-bg-variant); }
-section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
-/* Not "inherit": a summary sits in a hidden slot that has no radius. */
-.more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0.9rem 0.9rem 0.9rem 1.4rem; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; list-style: none; }
-.more summary::-webkit-details-marker { display: none; }
-.more summary:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.more[open] summary { margin-bottom: var(--space-3); }
-.more_hint { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.5rem; color: var(--color-light); font-size: var(--text-sm); }
-.more_hint svg { width: 2.25rem; height: 2.25rem; padding: 0.6rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--color-white); transition: transform 200ms ease; }
-.more[open] .more_hint svg { transform: rotate(180deg); }
-.more[open] .more_show, .more:not([open]) .more_hide { display: none; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-8); padding: 0 1.4rem 1.5rem; color: var(--color-light); font-size: var(--text-sm); line-height: 1.6; }
+.details .tabs { margin-top: var(--space-6); }
+.details .tab_view { margin-top: var(--space-4); padding: clamp(1.25rem, 3.5vw, 2.25rem); border-radius: var(--radius-lg); background: var(--color-bg-variant); }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6) var(--space-8); }
+.limits h3 { font-size: 1.15rem; letter-spacing: 0; }
+.limits li { display: flex; gap: 0.7rem; margin-top: var(--space-3); line-height: 1.5; }
+.limits svg { flex-shrink: 0; width: 1.1rem; height: 1.5em; color: #2c9a63; }
+.limits .is-off svg { color: #d9534a; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-8); color: var(--color-light); font-size: var(--text-sm); line-height: 1.6; }
 .features strong { display: block; color: var(--color-white); }
-.diagram { overflow-x: auto; margin: 0 1.4rem 1.4rem; border-radius: var(--radius-sm); background: #fff; }
+.diagram { overflow-x: auto; border-radius: var(--radius-sm); background: #fff; }
 .diagram img { min-width: 56rem; height: auto; }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); color: var(--color-light); font-size: var(--text-sm); }
 .tags li { display: flex; align-items: center; gap: 0.5rem; }
 .tags svg { flex-shrink: 0; width: 1.4rem; height: 1.4rem; color: var(--color-white); }
 .story .mascot { margin-bottom: var(--space-3); }
-.next_test { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 2.5rem); }
-.next_test p { max-width: 48rem; margin-top: var(--space-3); font-size: var(--text-lg); text-wrap: pretty; }
 .next { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; align-items: center; gap: var(--space-6); margin-top: clamp(3.5rem, 8vw, 6rem); padding: 1.25rem 1.25rem 1.25rem clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius-lg); background: var(--color-bg-variant); color: var(--color-white); font-size: var(--text-title); line-height: 1.3; }
 .next:hover { background: color-mix(in srgb, var(--accent) 22%, var(--color-bg-variant)); }
 .next_end { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
