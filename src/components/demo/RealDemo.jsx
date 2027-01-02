@@ -15,6 +15,7 @@ export default function RealDemo({ slug, name, demo, onMood }) {
   const [playing, setPlaying] = useState(false);
   const [missed, setMissed] = useState(0);
   const [auto, setAuto] = useState(false);
+  const [warm, setWarm] = useState(false);
   const players = useRef({});
   const mainDevice = useRef(null);
   const tap = useRef(null);
@@ -24,6 +25,8 @@ export default function RealDemo({ slug, name, demo, onMood }) {
   const step = steps[at];
   const last = at === steps.length - 1;
   const all = () => Object.values(players.current).filter(Boolean);
+  // The videos download in full only once someone is about to use the demo.
+  const warmUp = () => setWarm(true);
 
   const jump = (next) => {
     all().forEach((video) => { video.pause(); video.currentTime = steps[next].at; });
@@ -96,7 +99,7 @@ export default function RealDemo({ slug, name, demo, onMood }) {
   }, [at, playing, steps]);
 
   return (
-    <div className="real" ref={root}>
+    <div className="real" ref={root} onPointerEnter={warmUp} onFocus={warmUp}>
       <div className="real_text">
         <p className="real_count">{at + 1} of {steps.length}</p>
         <p className="real_say" aria-live="polite">{step.text}</p>
@@ -129,8 +132,8 @@ export default function RealDemo({ slug, name, demo, onMood }) {
                     height={h}
                     muted
                     playsInline
-                    preload="auto"
-                    onLoadedData={ready}
+                    preload={warm ? "auto" : "metadata"}
+                    onLoadedMetadata={ready}
                     aria-label={`${label}, ${name} screen`}
                   />
                   {main && step.tap && !playing && (
