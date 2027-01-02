@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { PiArrowCounterClockwiseBold, PiArrowLeftBold, PiArrowRightBold } from "react-icons/pi";
+import { PiArrowCounterClockwiseBold, PiArrowLeftBold, PiArrowRightBold, PiPauseFill, PiPlayFill } from "react-icons/pi";
 import DemoShell from "./DemoShell";
 
 const videos = import.meta.glob("../../assets/demos/*.mp4", { eager: true, query: "?url", import: "default" });
 const percent = (share) => `${share * 100}%`;
+// Long enough to read the words and find the glowing button.
+const readingTime = (text) => 1500 + text.length * 45;
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Recordings of the real app, one video per device on a shared clock. Each step
@@ -13,9 +15,12 @@ export default function RealDemo({ slug, name, demo, title, highlight, note, onP
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [missed, setMissed] = useState(0);
+  const [auto, setAuto] = useState(false);
   const players = useRef({});
   const mainDevice = useRef(null);
   const tap = useRef(null);
+  const root = useRef(null);
+  const inView = useRef(false);
   const { devices, steps } = demo;
   const step = steps[at];
   const last = at === steps.length - 1;
@@ -32,6 +37,12 @@ export default function RealDemo({ slug, name, demo, title, highlight, note, onP
     setMissed(0);
     setAt(at + 1);
     setPlaying(true);
+  };
+
+  const toggleAuto = () => {
+    if (!auto && last) jump(0);
+    if (auto && playing) jump(at);
+    setAuto(!auto);
   };
 
   // Show the first stop as soon as each video can be drawn.
@@ -54,9 +65,26 @@ export default function RealDemo({ slug, name, demo, title, highlight, note, onP
     return () => { clearInterval(timer); clearTimeout(limit); };
   }, [playing, at, steps]);
 
+  // Auto play presses the next button once there was time to read.
+  useEffect(() => {
+    if (!auto || playing) return undefined;
+    const timer = setTimeout(last ? () => setAuto(false) : go, last ? 0 : readingTime(step.text));
+    return () => clearTimeout(timer);
+  });
+
+  // Scrolling away stops it, so it never pulls the page back.
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting;
+      if (!entry.isIntersecting) setAuto(false);
+    });
+    watch.observe(root.current);
+    return () => watch.disconnect();
+  }, []);
+
   // Follow the story when it moves to the other device, or to a button that is off screen.
   useEffect(() => {
-    if (at === 0) return;
+    if (at === 0 || !inView.current) return;
     const phone = window.matchMedia("(max-width: 600px)").matches;
     const moved = phone && playing && steps[at].on !== steps[at - 1].on;
     const target = playing ? moved && mainDevice.current : tap.current;
@@ -68,15 +96,18 @@ export default function RealDemo({ slug, name, demo, title, highlight, note, onP
 
   return (
     <DemoShell slug={slug} name={name} mood={step.mood} onPlay={onPlay} title={title} highlight={highlight} note={note}>
-      <div className="real">
+      <div className="real" ref={root}>
         <div className="real_text">
           <p className="real_count">{at + 1} of {steps.length}</p>
           <p className="real_say" aria-live="polite">{step.text}</p>
           <div className="real_buttons">
             {step.action && <button type="button" className="real_go" disabled={playing} onClick={go}>{step.action}<PiArrowRightBold aria-hidden="true" /></button>}
-            {step.tap && <p className="real_hint"><i aria-hidden="true" />Tap what&apos;s glowing</p>}
+            {step.tap && <p className="real_hint"><i aria-hidden="true" />{auto ? "Playing by itself" : <>Tap what&apos;s glowing</>}</p>}
             {last && <button type="button" className="real_go" disabled={playing} onClick={() => jump(0)}><PiArrowCounterClockwiseBold aria-hidden="true" />Start over</button>}
-            {at > 0 && <button type="button" className="real_back" onClick={() => jump(at - 1)}><PiArrowLeftBold aria-hidden="true" /><span>Back</span></button>}
+            <div className="real_controls">
+              <button type="button" className="real_back" onClick={toggleAuto}>{auto ? <PiPauseFill aria-hidden="true" /> : <PiPlayFill aria-hidden="true" />}<span>{auto ? "Pause" : "Auto play"}</span></button>
+              {at > 0 && <button type="button" className="real_back" onClick={() => { setAuto(false); jump(at - 1); }}><PiArrowLeftBold aria-hidden="true" /><span>Back</span></button>}
+            </div>
           </div>
           <div className="real_bar" aria-hidden="true"><i style={{ width: `${((at + 1) / steps.length) * 100}%` }} /></div>
         </div>
