@@ -70,11 +70,11 @@ export const extras = {
       },
       {
         "title": "One yes per task",
-        "detail": "You see the goal and the site, then Claude works until it's done or you press Stop, and you can set it to ask more or less often"
+        "detail": "You see the goal and the site, then your AI works until it's done or you press Stop. You can set it to ask for every step, or not at all"
       },
       {
         "title": "A pointer you can see",
-        "detail": "Claude's clicks are drawn on the page, and your own mouse stays free"
+        "detail": "Its clicks are drawn on the page, and your own mouse stays free"
       },
       {
         "title": "Some things stay off",
@@ -82,15 +82,15 @@ export const extras = {
       },
       {
         "title": "Page text, tables and timers",
-        "detail": "Short text and data, without hidden text or what's typed in a form"
+        "detail": "Short text and data, without hidden text. What's typed in a form stays out unless you turn on Full access"
       },
       {
         "title": "Personal details are covered",
-        "detail": "Emails, phone and card numbers are hidden unless you turn that off for a site"
+        "detail": "Emails and phone numbers are hidden unless you turn that off for a site or use Full access. Passwords, cards and keys stay hidden where Tanaw recognizes them"
       },
       {
         "title": "Hide a part",
-        "detail": "Point at any part of a page and Claude won't get it"
+        "detail": "Point at any part of a page and your AI won't get it"
       },
       {
         "title": "Search and changes",
@@ -98,11 +98,15 @@ export const extras = {
       },
       {
         "title": "Pictures",
-        "detail": "Claude sees a picture of the tab when you take one or during a task, with private parts covered"
+        "detail": "Your AI sees a picture of the tab when you take one or during a task, with private parts covered"
       },
       {
         "title": "One account per site",
-        "detail": "Keep a site for one Claude account, like work or personal"
+        "detail": "Keep a site for one Claude or Codex account, like work or personal"
+      },
+      {
+        "title": "Saved routines",
+        "detail": "Jobs you do often, started by name and done by Tanaw alone. It stops if the page has changed"
       },
       {
         "title": "Pause and activity log",
@@ -141,8 +145,8 @@ export const extras = {
         "detail": "Tells you when a part goes missing, a page needs a sign-in, Firefox stops checking or a routine can't be reached"
       },
       {
-        "title": "Claude routines",
-        "detail": "An alert can start a chosen AI routine, limited to the access you allow"
+        "title": "Routines",
+        "detail": "An alert can start a Claude routine, limited to the access you tick, or one saved in Tanaw"
       },
       {
         "title": "Alerts from other apps",

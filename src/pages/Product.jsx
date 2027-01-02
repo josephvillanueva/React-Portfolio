@@ -6,6 +6,7 @@ import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
 import Stage from "../components/demo/Stage";
 import TechList from "../components/site/TechList";
+import Exports from "../components/site/Exports";
 import Tabs from "../components/tabs/Tabs";
 import { usePage } from "../components/site/usePage";
 import { demos, note } from "../data/demos";
@@ -81,7 +82,7 @@ function Details({ product }) {
 const ONLY_DEMO = ["tanaw"];
 
 function ProductPage({ product }) {
-  const { problem, bet, decisions, next: toCheck, links, project } = product;
+  const { problem, bet, decisions, next: toCheck, links, project, exports } = product;
   usePage(product.name, product.line);
   const at = products.indexOf(product);
   const next = products[(at + 1) % products.length];
@@ -146,6 +147,8 @@ function ProductPage({ product }) {
       ) : (
         project.description && <p className="product_about">{project.description}</p>
       )}
+
+      {exports && <Exports {...exports} />}
 
       {decisions && (
         <section>

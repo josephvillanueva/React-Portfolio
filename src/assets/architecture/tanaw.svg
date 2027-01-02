@@ -16,10 +16,10 @@ text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helveti
 </style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bg" width="1240" height="551" rx="14"/>
 <rect class="zone" x="20" y="20" width="1200" height="127" rx="14"/>
-<text class="zlabel" x="42" y="57">CLAUDE CODE</text>
-<text class="zsub" x="42" y="80">Starts one server per session</text>
-<text class="zsub" x="42" y="98">over standard input and</text>
-<text class="zsub" x="42" y="116">output.</text>
+<text class="zlabel" x="42" y="57">YOUR AI APP</text>
+<text class="zsub" x="42" y="80">Claude Code, Codex or</text>
+<text class="zsub" x="42" y="98">another MCP app. Starts one</text>
+<text class="zsub" x="42" y="116">server per session.</text>
 <rect class="zone" x="20" y="193" width="1200" height="127" rx="14"/>
 <text class="zlabel" x="42" y="230.5">COMPANION ON THIS</text>
 <text class="zlabel" x="42" y="247.5">COMPUTER</text>
@@ -28,8 +28,8 @@ text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helveti
 <rect class="zone" x="20" y="366" width="1200" height="127" rx="14"/>
 <text class="zlabel" x="42" y="403">FIREFOX EXTENSION</text>
 <text class="zsub" x="42" y="426">Starts with no site access. Only</text>
-<text class="zsub" x="42" y="444">a person allows sites, switches</text>
-<text class="zsub" x="42" y="462">modes and approves.</text>
+<text class="zsub" x="42" y="444">a person allows sites and sets</text>
+<text class="zsub" x="42" y="462">how often it asks.</text>
 <path class="edge" d="M42,523 L76,523" marker-end="url(#arrow)"/>
 <text class="legend" x="86" y="527.5">Call or data flow</text>
 <rect class="node key" x="211" y="515" width="24" height="16" rx="5"/>
@@ -41,11 +41,11 @@ text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helveti
 <path class="edge" d="M527.333,429.5 L571.333,429.5" marker-end="url(#arrow)"/>
 <path class="edge" d="M862.667,429.5 L906.667,429.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 <rect class="node" x="236" y="40" width="291.333" height="87" rx="11"/><text class="ntitle" x="251" y="68.5">You ask about a tab, or give a task</text><text class="ntext" x="251" y="89.5">“How many seats are left at 9?”</text><text class="ntext" x="251" y="108.5">Page text arrives marked as untrusted</text>
-<rect class="node" x="236" y="213" width="291.333" height="87" rx="11"/><text class="ntitle" x="251" y="241.5">MCP server</text><text class="ntext" x="251" y="262.5">Tools to read, and to do approved tasks</text><text class="ntext" x="251" y="281.5">Writes the activity log</text>
+<rect class="node" x="236" y="213" width="291.333" height="87" rx="11"/><text class="ntitle" x="251" y="241.5">MCP server</text><text class="ntext" x="251" y="262.5">Tools to read, do tasks and run</text><text class="ntext" x="251" y="281.5">saved routines</text>
 <rect class="node key" x="571.333" y="213" width="291.333" height="87" rx="11"/><text class="ntitle" x="586.333" y="241.5">Native host</text><text class="ntext" x="586.333" y="262.5">Started by Firefox, one at a time</text><text class="ntext" x="586.333" y="281.5">Passes only requests it knows</text>
 <rect class="node" x="906.667" y="213" width="291.333" height="87" rx="11"/><text class="ntitle" x="921.667" y="241.5">Activity log</text><text class="ntext" x="921.667" y="262.5">Time, tool, site and result</text><text class="ntext" x="921.667" y="281.5">No page text</text>
-<rect class="node" x="236" y="386" width="291.333" height="87" rx="11"/><text class="ntitle" x="251" y="414.5">Popup</text><text class="ntext" x="251" y="435.5">Allow or block sites, approve tasks, stop</text><text class="ntext" x="251" y="454.5">Claude has no tool for any of it</text>
+<rect class="node" x="236" y="386" width="291.333" height="87" rx="11"/><text class="ntitle" x="251" y="414.5">Popup and dashboard</text><text class="ntext" x="251" y="435.5">Sites, when it asks, Full access, stop</text><text class="ntext" x="251" y="454.5">The AI has no tool for any of it</text>
 <rect class="node key" x="571.333" y="386" width="291.333" height="87" rx="11"/><text class="ntitle" x="586.333" y="414.5">Site check</text><text class="ntext" x="586.333" y="435.5">Allowed sites, or open minus blocked</text><text class="ntext" x="586.333" y="454.5">Checked again after every read</text>
-<rect class="node" x="906.667" y="386" width="291.333" height="87" rx="11"/><text class="ntitle" x="921.667" y="414.5">Page reader and actions</text><text class="ntext" x="921.667" y="435.5">Visible text and data, no form contents</text><text class="ntext" x="921.667" y="454.5">No passwords, payments or messages</text>
+<rect class="node" x="906.667" y="386" width="291.333" height="87" rx="11"/><text class="ntitle" x="921.667" y="414.5">Page reader and actions</text><text class="ntext" x="921.667" y="435.5">Visible text, form contents off by default</text><text class="ntext" x="921.667" y="454.5">No passwords, payments or sign-ins</text>
 <rect class="pill" x="358.667" y="158" width="46.0" height="24" rx="7"/><text class="elabel" x="381.667" y="174.5" text-anchor="middle">MCP</text>
 <rect class="pill" x="659.188" y="331" width="115.6" height="24" rx="7"/><text class="elabel" x="717" y="347.5" text-anchor="middle">native messaging</text></svg>

@@ -1,18 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" role="img" aria-labelledby="t"><title id="t">Slotwise architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 551" width="1240" height="551" role="img" aria-labelledby="t"><title id="t">Slotwise architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
 text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .bg{fill:var(--bg)}
-.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1;stroke-dasharray:5 4}
-.zlabel{fill:var(--zoneLabel);font-size:12px;font-weight:700;letter-spacing:.08em}
-.zsub{fill:var(--text);font-size:12px}
+.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1}
+.zlabel{fill:var(--zoneLabel);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.zsub{fill:var(--text);font-size:13px}
 .node{fill:var(--node);stroke:var(--nodeStroke);stroke-width:1.2}
 .node.key{stroke:var(--accent);stroke-width:2}
-.bar{fill:var(--accent)}
-.ntitle{fill:var(--title);font-size:14px;font-weight:600}
-.ntext{fill:var(--text);font-size:12px}
-.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
-.edge.alt{stroke-dasharray:6 4}
+.ntitle{fill:var(--title);font-size:15.5px;font-weight:600}
+.ntext{fill:var(--text);font-size:13.5px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.6}
 .head{fill:var(--edge)}
 .pill{fill:var(--pill);stroke:var(--zoneStroke);stroke-width:1}
-.elabel{fill:var(--edgeText);font-size:11.5px}
-.legend{fill:var(--text);font-size:12px}
-</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="bg" width="1160" height="520" rx="14"/><rect class="zone" x="16" y="16" width="300" height="436" rx="12"/><text class="zlabel" x="36" y="46">BROWSER</text><text class="zsub" x="36" y="66">Operator console</text><rect class="zone" x="332" y="16" width="576" height="436" rx="12"/><text class="zlabel" x="352" y="46">NEXT.JS SERVER</text><text class="zsub" x="352" y="66">Vercel or the Docker image</text><rect class="zone" x="924" y="16" width="220" height="436" rx="12"/><text class="zlabel" x="944" y="46">DATA</text><text class="zsub" x="944" y="66">PostgreSQL 14+</text><path class="edge" d="M166,198 L166,290" marker-end="url(#arrow)"/><path class="edge" d="M296,336 Q324,336 324,200 Q324,144 352,144" marker-end="url(#arrow)"/><path class="edge" d="M477,198 L477,290" marker-end="url(#arrow)"/><path class="edge" d="M602,320 Q620,320 620,200 Q620,144 638,144" marker-end="url(#arrow)"/><path class="edge" d="M602,344 L638,344" marker-end="url(#arrow)"/><path class="edge" d="M888,344 Q916,344 916,300 Q916,270 944,270" marker-end="url(#arrow)"/><rect class="pill" x="267.5" y="229" width="65" height="20" rx="10"/><text class="elabel" x="300" y="243" text-anchor="middle">GraphQL</text><rect class="pill" x="594.5" y="221" width="51" height="20" rx="10"/><text class="elabel" x="620" y="235" text-anchor="middle">rules</text><rect class="pill" x="897.5" y="305" width="37" height="20" rx="10"/><text class="elabel" x="916" y="319" text-anchor="middle">SQL</text><rect class="node" x="36" y="90" width="260" height="108" rx="10"/><text class="ntitle" x="52" y="117">Next.js pages</text><text class="ntext" x="52" y="138">Lots, lot detail, login</text><text class="ntext" x="52" y="155">Chakra UI, Formik forms</text><text class="ntext" x="52" y="172">Fee preview before checkout</text><rect class="node" x="36" y="290" width="260" height="92" rx="10"/><text class="ntitle" x="52" y="317">Apollo Client</text><text class="ntext" x="52" y="338">GraphQL queries and</text><text class="ntext" x="52" y="355">mutations over JSON POST</text><rect class="node key" x="352" y="90" width="250" height="108" rx="10"/><text class="ntitle" x="368" y="117">Apollo Server 5</text><text class="ntext" x="368" y="138">Session cookie, CSRF guard</text><text class="ntext" x="368" y="155">Validated config (zod)</text><text class="ntext" x="368" y="172">Thin TypeGraphQL resolvers</text><rect class="node" x="352" y="290" width="250" height="108" rx="10"/><text class="ntitle" x="368" y="317">ParkingService</text><text class="ntext" x="368" y="338">Park, unpark, create lot</text><text class="ntext" x="368" y="355">One transaction per command</text><text class="ntext" x="368" y="372">Slot rows locked FOR UPDATE</text><rect class="node key" x="638" y="90" width="250" height="108" rx="10"/><text class="ntitle" x="654" y="117">Pure domain layer</text><text class="ntext" x="654" y="138">Nearest-fit allocation</text><text class="ntext" x="654" y="155">Fees and continuous stays</text><text class="ntext" x="654" y="172">No framework imports</text><rect class="node" x="638" y="290" width="250" height="108" rx="10"/><text class="ntitle" x="654" y="317">TypeORM adapters</text><text class="ntext" x="654" y="338">Implement the service ports</text><text class="ntext" x="654" y="355">Batched inserts</text><text class="ntext" x="654" y="372">Versioned migrations</text><rect class="node" x="944" y="190" width="180" height="108" rx="10"/><text class="ntitle" x="960" y="217">PostgreSQL</text><text class="ntext" x="960" y="238">Lots, entrances, slots,</text><text class="ntext" x="960" y="255">distances, vehicles,</text><text class="ntext" x="960" y="272">operators</text><path class="edge" d="M36,496 L76,496" marker-end="url(#arrow)"/><text class="legend" x="86" y="500">Request or data flow</text></svg>
+.elabel{fill:var(--edgeText);font-size:12.5px}
+.legend{fill:var(--text);font-size:13px}
+</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1240" height="551" rx="14"/>
+<rect class="zone" x="20" y="20" width="1200" height="127" rx="14"/>
+<text class="zlabel" x="42" y="66">IN THE BROWSER</text>
+<text class="zsub" x="42" y="89">React pages with Chakra UI</text>
+<text class="zsub" x="42" y="107">and Apollo Client.</text>
+<rect class="zone" x="20" y="193" width="1200" height="127" rx="14"/>
+<text class="zlabel" x="42" y="230">NEXT.JS 16 SERVER</text>
+<text class="zsub" x="42" y="253">A demo edition with low</text>
+<text class="zsub" x="42" y="271">limits, or the full one. The</text>
+<text class="zsub" x="42" y="289">server enforces it.</text>
+<rect class="zone" x="20" y="366" width="1200" height="127" rx="14"/>
+<text class="zlabel" x="42" y="403">RULES AND DATA</text>
+<text class="zsub" x="42" y="426">The rules import no</text>
+<text class="zsub" x="42" y="444">framework, so they are tested</text>
+<text class="zsub" x="42" y="462">on their own.</text>
+<path class="edge" d="M42,523 L76,523" marker-end="url(#arrow)"/>
+<text class="legend" x="86" y="527.5">Call or data flow</text>
+<rect class="node key" x="211" y="515" width="24" height="16" rx="5"/>
+<text class="legend" x="245" y="527.5">Core logic</text>
+<path class="edge" d="M368.333,127 L368.333,160 Q368.333,170 378.333,170 L627.6,170 Q637.6,170 637.6,180 L637.6,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M717,127 L717,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M986.267,127 L986.267,160 Q986.267,170 976.267,170 L806.4,170 Q796.4,170 796.4,180 L796.4,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M1092.13,127 L1092.13,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M584.667,256.5 L500.667,256.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M315.4,300 L315.4,386" marker-end="url(#arrow)"/>
+<path class="edge" d="M421.267,300 L421.267,333 Q421.267,343 431.267,343 L627.6,343 Q637.6,343 637.6,353 L637.6,386" marker-end="url(#arrow)"/>
+<path class="edge" d="M1065.67,300 L1065.67,333 Q1065.67,343 1055.67,343 L806.4,343 Q796.4,343 796.4,353 L796.4,386" marker-end="url(#arrow)"/>
+<rect class="node" x="236" y="40" width="264.667" height="87" rx="11"/><text class="ntitle" x="251" y="68.5">Driver&#x27;s phone</text><text class="ntext" x="251" y="89.5">Find parking, ticket and fee</text><text class="ntext" x="251" y="108.5">No sign-in, a private ticket link</text>
+<rect class="node" x="584.667" y="40" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="68.5">Staff and cashier</text><text class="ntext" x="599.667" y="89.5">Park a car, scan, take payment</text><text class="ntext" x="599.667" y="108.5">Payments by phone are simulated</text>
+<rect class="node" x="933.333" y="40" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="68.5">Owner</text><text class="ntext" x="948.333" y="89.5">Lots, live slots, approvals, staff</text><text class="ntext" x="948.333" y="108.5">Activity log and exports</text>
+<rect class="node key" x="236" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="251" y="241.5">Parking and ticket services</text><text class="ntext" x="251" y="262.5">One transaction per command</text><text class="ntext" x="251" y="281.5">Rows locked before a slot is given</text>
+<rect class="node key" x="584.667" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="241.5">GraphQL API</text><text class="ntext" x="599.667" y="262.5">Apollo Server 6 and Pothos</text><text class="ntext" x="599.667" y="281.5">Checks the session and the role</text>
+<rect class="node" x="933.333" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="241.5">Export endpoint</text><text class="ntext" x="948.333" y="262.5">Excel, CSV and JSON files</text><text class="ntext" x="948.333" y="281.5">Checks rights, logs every export</text>
+<rect class="node key" x="236" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="251" y="414.5">Pure rules</text><text class="ntext" x="251" y="435.5">Nearest slot that fits</text><text class="ntext" x="251" y="454.5">Fees, stays and exit time</text>
+<rect class="node" x="584.667" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="414.5">PostgreSQL</text><text class="ntext" x="599.667" y="435.5">TypeORM, versioned migrations</text><text class="ntext" x="599.667" y="454.5">Lots, tickets, payments, activity</text>
+<rect class="pill" x="682.438" y="158" width="69.1" height="24" rx="7"/><text class="elabel" x="717" y="174.5" text-anchor="middle">GraphQL</text>
+<rect class="pill" x="1054.63" y="158" width="75.0" height="24" rx="7"/><text class="elabel" x="1092.13" y="174.5" text-anchor="middle">download</text>
+<rect class="pill" x="520.979" y="244.5" width="43.4" height="24" rx="7"/><text class="elabel" x="542.667" y="261" text-anchor="middle">calls</text>
+<rect class="pill" x="293.837" y="331" width="43.1" height="24" rx="7"/><text class="elabel" x="315.4" y="347.5" text-anchor="middle">asks</text>
+<rect class="pill" x="474.498" y="331" width="109.9" height="24" rx="7"/><text class="elabel" x="529.433" y="347.5" text-anchor="middle">reads and writes</text>
+<rect class="pill" x="906.097" y="331" width="49.9" height="24" rx="7"/><text class="elabel" x="931.033" y="347.5" text-anchor="middle">reads</text></svg>

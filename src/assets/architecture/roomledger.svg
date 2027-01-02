@@ -1,18 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 312" width="1160" height="312" role="img" aria-labelledby="t"><title id="t">Roomledger architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 551" width="1240" height="551" role="img" aria-labelledby="t"><title id="t">Roomledger architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
 text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .bg{fill:var(--bg)}
-.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1;stroke-dasharray:5 4}
-.zlabel{fill:var(--zoneLabel);font-size:12px;font-weight:700;letter-spacing:.08em}
-.zsub{fill:var(--text);font-size:12px}
+.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1}
+.zlabel{fill:var(--zoneLabel);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.zsub{fill:var(--text);font-size:13px}
 .node{fill:var(--node);stroke:var(--nodeStroke);stroke-width:1.2}
 .node.key{stroke:var(--accent);stroke-width:2}
-.bar{fill:var(--accent)}
-.ntitle{fill:var(--title);font-size:14px;font-weight:600}
-.ntext{fill:var(--text);font-size:12px}
-.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
-.edge.alt{stroke-dasharray:6 4}
+.ntitle{fill:var(--title);font-size:15.5px;font-weight:600}
+.ntext{fill:var(--text);font-size:13.5px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.6}
 .head{fill:var(--edge)}
 .pill{fill:var(--pill);stroke:var(--zoneStroke);stroke-width:1}
-.elabel{fill:var(--edgeText);font-size:11.5px}
-.legend{fill:var(--text);font-size:12px}
-</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="bg" width="1160" height="312" rx="14"/><rect class="zone" x="16" y="16" width="1128" height="240" rx="12"/><text class="zlabel" x="36" y="46">BROWSER</text><text class="zsub" x="36" y="66">Static Angular build. There is no server; the browser keeps the data.</text><path class="edge" d="M290,150 L318,150" marker-end="url(#arrow)"/><path class="edge" d="M568,150 L596,150" marker-end="url(#arrow)"/><path class="edge" d="M568,190 Q582,190 582,236 L999,236 L999,224" marker-end="url(#arrow)"/><rect class="node key" x="40" y="100" width="250" height="124" rx="10"/><text class="ntitle" x="56" y="127">UI components</text><text class="ntext" x="56" y="148">One container, OnPush</text><text class="ntext" x="56" y="165">presentational components</text><text class="ntext" x="56" y="182">Focus and live announcements</text><rect class="node key" x="318" y="100" width="250" height="124" rx="10"/><text class="ntitle" x="334" y="127">RoomStore (signals)</text><text class="ntext" x="334" y="148">Readonly signals, selectors</text><text class="ntext" x="334" y="165">Intent methods with results</text><text class="ntext" x="334" y="182">Unique room numbers</text><rect class="node" x="596" y="100" width="250" height="124" rx="10"/><text class="ntitle" x="612" y="127">Pure domain</text><text class="ntext" x="612" y="148">Unions, ROOM_RULES</text><text class="ntext" x="612" y="165">Filters and summary counts</text><text class="ntext" x="612" y="182">Stored-data decoder</text><rect class="node" x="874" y="100" width="250" height="124" rx="10"/><text class="ntitle" x="890" y="127">Storage port</text><text class="ntext" x="890" y="148">Versioned key and migration</text><text class="ntext" x="890" y="165">localStorage, memory fallback</text><text class="ntext" x="890" y="182">Corrupt data backed up</text><path class="edge" d="M36,288 L76,288" marker-end="url(#arrow)"/><text class="legend" x="86" y="292">Calls and data flow</text></svg>
+.elabel{fill:var(--edgeText);font-size:12.5px}
+.legend{fill:var(--text);font-size:13px}
+</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1240" height="551" rx="14"/>
+<rect class="zone" x="20" y="20" width="1200" height="127" rx="14"/>
+<text class="zlabel" x="42" y="57">SCREEN</text>
+<text class="zsub" x="42" y="80">Angular components that only</text>
+<text class="zsub" x="42" y="98">show and ask. They never</text>
+<text class="zsub" x="42" y="116">touch storage.</text>
+<rect class="zone" x="20" y="193" width="1200" height="127" rx="14"/>
+<text class="zlabel" x="42" y="239">LOGIC</text>
+<text class="zsub" x="42" y="262">Runs in the browser. There is</text>
+<text class="zsub" x="42" y="280">no server.</text>
+<rect class="zone" x="20" y="366" width="1200" height="127" rx="14"/>
+<text class="zlabel" x="42" y="421">OUT OF THE APP</text>
+<text class="zsub" x="42" y="444">Nothing is uploaded.</text>
+<path class="edge" d="M42,523 L76,523" marker-end="url(#arrow)"/>
+<text class="legend" x="86" y="527.5">Call or data flow</text>
+<rect class="node key" x="211" y="515" width="24" height="16" rx="5"/>
+<text class="legend" x="245" y="527.5">Core logic</text>
+<path class="edge" d="M368.333,127 L368.333,160 Q368.333,170 378.333,170 L654.067,170 Q664.067,170 664.067,180 L664.067,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M1065.67,127 L1065.67,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M584.667,256.5 L500.667,256.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M849.333,256.5 L933.333,256.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M717,300 L717,386" marker-end="url(#arrow)"/>
+<path class="edge" d="M1065.67,300 L1065.67,386" marker-end="url(#arrow)"/>
+<rect class="node" x="236" y="40" width="264.667" height="87" rx="11"/><text class="ntitle" x="251" y="68.5">Room list and form</text><text class="ntext" x="251" y="89.5">Filters, counts, add and edit</text><text class="ntext" x="251" y="108.5">Focus and live announcements</text>
+<rect class="node" x="933.333" y="40" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="68.5">Export and import</text><text class="ntext" x="948.333" y="89.5">All rooms, or only the filtered ones</text><text class="ntext" x="948.333" y="108.5">Asks before it replaces the list</text>
+<rect class="node" x="236" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="251" y="241.5">Pure rules</text><text class="ntext" x="251" y="262.5">Validation, sorting and filters</text><text class="ntext" x="251" y="281.5">Totals by type and status</text>
+<rect class="node key" x="584.667" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="241.5">RoomStore</text><text class="ntext" x="599.667" y="262.5">Read-only signals for the screen</text><text class="ntext" x="599.667" y="281.5">One way in for every change</text>
+<rect class="node" x="933.333" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="241.5">File writers</text><text class="ntext" x="948.333" y="262.5">Excel, CSV and JSON</text><text class="ntext" x="948.333" y="281.5">Loaded only when someone exports</text>
+<rect class="node" x="584.667" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="414.5">Browser storage</text><text class="ntext" x="599.667" y="435.5">Versioned, moves old data over</text><text class="ntext" x="599.667" y="454.5">Keeps a copy if data is damaged</text>
+<rect class="node" x="933.333" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="414.5">Spreadsheets and reports</text><text class="ntext" x="948.333" y="435.5">Excel, or tools that import</text><text class="ntext" x="948.333" y="454.5">Excel and CSV files</text>
+<rect class="pill" x="483.45" y="158" width="65.5" height="24" rx="7"/><text class="elabel" x="516.2" y="174.5" text-anchor="middle">changes</text>
+<rect class="pill" x="1037.85" y="158" width="55.6" height="24" rx="7"/><text class="elabel" x="1065.67" y="174.5" text-anchor="middle">export</text>
+<rect class="pill" x="521.104" y="244.5" width="43.1" height="24" rx="7"/><text class="elabel" x="542.667" y="261" text-anchor="middle">asks</text>
+<rect class="pill" x="863.772" y="244.5" width="55.1" height="24" rx="7"/><text class="elabel" x="891.333" y="261" text-anchor="middle">rooms</text>
+<rect class="pill" x="692.313" y="331" width="49.4" height="24" rx="7"/><text class="elabel" x="717" y="347.5" text-anchor="middle">saves</text>
+<rect class="pill" x="1028.17" y="331" width="75.0" height="24" rx="7"/><text class="elabel" x="1065.67" y="347.5" text-anchor="middle">download</text></svg>

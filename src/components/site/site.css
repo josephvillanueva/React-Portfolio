@@ -141,6 +141,14 @@
 .path li::before { content: counter(path); display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #101018; font-weight: 700; font-size: var(--text-sm); }
 .details .tabs { margin-top: var(--space-6); }
 .details .tab_view { margin-top: var(--space-4); padding: clamp(1.25rem, 3.5vw, 2.25rem); border-radius: var(--radius-lg); background: var(--color-bg-variant); }
+.exports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6) var(--space-8); align-items: center; padding: clamp(1.25rem, 3.5vw, 2.25rem); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--accent) 14%, var(--color-bg)); }
+.exports p { margin-top: var(--space-4); white-space: pre-line; }
+.exports h3 { margin-top: var(--space-4); font-size: var(--text-sm); letter-spacing: 0; }
+.exports > div:last-child > div:first-child h3 { margin-top: 0; }
+.exports ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.exports li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.85rem; border-radius: 99px; background: var(--color-bg); font-size: var(--text-sm); font-weight: 600; }
+.exports li svg { width: 1.15rem; height: 1.15rem; }
+.exports .exports_note { color: var(--color-light); font-size: var(--text-sm); }
 .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6) var(--space-8); }
 .limits h3 { font-size: 1.15rem; letter-spacing: 0; }
 .limits li { display: flex; gap: 0.7rem; margin-top: var(--space-3); line-height: 1.5; }
