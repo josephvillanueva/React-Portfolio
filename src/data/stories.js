@@ -51,6 +51,10 @@ export const stories = {
       ["Claude can't let itself in", "It has no way to allow a site, switch to open mode or approve its own task\nI have to click that myself in Firefox"],
       ["It skips what I typed", "Passwords and unsent messages can sit in a form, so it never reads the fields"],
     ],
+    limits: {
+      can: ["Read the sites I allow, or all but the ones I block", "Click and type after I approve the task", "Wait for a text to show up", "See a picture of the tab when I take one"],
+      off: ["Passwords and sign-ins", "Payments", "Sending messages", "Deleting things"],
+    },
     path: ["Open the page", "Allow the site", "Ask Claude about it", "Approve the task", "Stop it anytime"],
     next: "Using tasks on real sites, since I mostly tested them on sample pages\nThen typing straight into spreadsheets, and letting other AIs like Codex use it too",
   },

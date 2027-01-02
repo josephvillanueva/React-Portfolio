@@ -1,8 +1,9 @@
-import { PiArrowLeftBold, PiArrowRightBold, PiArrowSquareOutBold, PiCaretDownBold, PiCodeBold, PiDownloadSimpleBold } from "react-icons/pi";
+import { PiArrowLeftBold, PiArrowRightBold, PiArrowSquareOutBold, PiCaretDownBold, PiCheckBold, PiCodeBold, PiDownloadSimpleBold, PiXBold } from "react-icons/pi";
 import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
 import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
+import TanawDemo from "../components/tanaw/TanawDemo";
 import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
 import { findProduct, products } from "../data/products";
@@ -24,8 +25,10 @@ function Dropdown({ title, children }) {
   );
 }
 
+const DEMOS = { tanaw: TanawDemo };
+
 function ProductPage({ product }) {
-  const { problem, bet, decisions, path, next: toCheck, features, links, project } = product;
+  const { problem, bet, decisions, limits, path, next: toCheck, features, links, project } = product;
   usePage(product.name, product.line);
   const at = products.indexOf(product);
   const next = products[(at + 1) % products.length];
@@ -33,11 +36,13 @@ function ProductPage({ product }) {
   const firstWords = next.name.split(" ");
   const lastWord = firstWords.pop();
   const { architecture } = project;
+  // A product with its own demo shows that instead of the pictures.
+  const Demo = DEMOS[product.slug];
 
   return (
     <article className="wrap page product" style={{ "--accent": product.accent }}>
       <Link to="/products" className="back"><PiArrowLeftBold aria-hidden="true" />All products</Link>
-      <header className="product_head">
+      <header className={`product_head${Demo ? " has-demo" : ""}`}>
         <div>
           <h1>{product.name}</h1>
           {product.badge && <span className="badge">{product.badge}</span>}
@@ -51,14 +56,14 @@ function ProductPage({ product }) {
             ))}
           </div>
         </div>
-        {product.mascot && (
+        {product.mascot && !Demo && (
           <button type="button" className="product_mascot mascot_zone" onClick={() => playEgg(product.slug)} aria-label={`Play with ${product.name}'s mascot`}>
             <Mascot of={product.slug} hover="cheer" />
           </button>
         )}
       </header>
 
-      <Carousel slides={product.slides} name={product.name} eager />
+      {Demo ? <Demo onPlay={() => playEgg(product.slug)} /> : <Carousel slides={product.slides} name={product.name} eager />}
 
       {project.status && <p className="note">{project.status}</p>}
 
@@ -77,6 +82,19 @@ function ProductPage({ product }) {
         </section>
       ) : (
         project.description && <p className="product_about">{project.description}</p>
+      )}
+
+      {limits && (
+        <section className="limits">
+          <div>
+            <h2>What it can do</h2>
+            <ul>{limits.can.map((item) => <li key={item}><PiCheckBold aria-hidden="true" />{item}</li>)}</ul>
+          </div>
+          <div className="is-off">
+            <h2>What stays off</h2>
+            <ul>{limits.off.map((item) => <li key={item}><PiXBold aria-hidden="true" />{item}</li>)}</ul>
+          </div>
+        </section>
       )}
 
       {decisions && (
