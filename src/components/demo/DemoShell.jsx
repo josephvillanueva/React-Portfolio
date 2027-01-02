@@ -5,7 +5,7 @@ import "./demo.css";
 // reacts through `mood`. Nothing in a demo calls a real app.
 export default function DemoShell({ slug, name, mood, title, highlight, note, onPlay, children }) {
   return (
-    <section className={`demo demo-${slug}`} aria-label={`Try ${name} with made-up data`}>
+    <section className={`demo demo-${slug}`} aria-label={`See ${name} with made-up data`}>
       <button type="button" className="demo_mascot" onClick={onPlay} aria-label={`Play with ${name}'s mascot`}><Mascot of={slug} mood={mood} /></button>
       <div className="demo_top">
         <h2>{title} <span>{highlight}</span></h2>

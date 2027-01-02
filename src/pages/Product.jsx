@@ -8,8 +8,8 @@ import Stage from "../components/demo/Stage";
 import TechList from "../components/site/TechList";
 import Tabs from "../components/tabs/Tabs";
 import { usePage } from "../components/site/usePage";
-import { demos } from "../data/demos";
-import { films } from "../data/films";
+import { demos, note } from "../data/demos";
+import { filmOnly, films } from "../data/films";
 import { findProduct, products } from "../data/products";
 import NotFound from "./NotFound";
 
@@ -88,13 +88,13 @@ function ProductPage({ product }) {
   // The arrow stays on the same line as the last word of the name.
   const firstWords = next.name.split(" ");
   const lastWord = firstWords.pop();
-  // With a demo, the pictures and the video share its box.
-  const hasDemo = Boolean(demos[product.slug]);
+  // The demo, the video and the pictures share one box.
+  const stage = demos[product.slug] ?? (filmOnly[product.slug] && { ...filmOnly[product.slug], note });
 
   return (
     <article className="wrap page product" style={{ "--accent": product.accent }}>
       <Link to="/products" className="back"><PiArrowLeftBold aria-hidden="true" />All products</Link>
-      <header className={`product_head${hasDemo ? " has-demo" : ""}`}>
+      <header className={`product_head${stage ? " has-demo" : ""}`}>
         <div>
           <h1>{product.name}</h1>
           {product.badge && <span className="badge">{product.badge}</span>}
@@ -108,18 +108,18 @@ function ProductPage({ product }) {
             ))}
           </div>
         </div>
-        {product.mascot && !hasDemo && (
+        {product.mascot && !stage && (
           <button type="button" className="product_mascot mascot_zone" onClick={() => playEgg(product.slug)} aria-label={`Play with ${product.name}'s mascot`}>
             <Mascot of={product.slug} hover="cheer" />
           </button>
         )}
       </header>
 
-      {hasDemo ? (
+      {stage ? (
         <Stage
           slug={product.slug}
           name={product.name}
-          {...demos[product.slug]}
+          {...stage}
           film={films[product.slug]}
           slides={ONLY_DEMO.includes(product.slug) ? null : product.slides}
           onPlay={() => playEgg(product.slug)}
