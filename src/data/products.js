@@ -126,7 +126,7 @@ export const products = [
     slides: [
       ["Your AI can look, Only where you say", "A sample ferry page, and the choices for that site in Tanaw"],
       ["One yes, For the whole task", "Claude asks to do a task on the sample page\nYou see the goal and the site before you approve"],
-      ["It reads the page, Not what you typed", "What the AI gets from the sample page\nThe email and password are left out"],
+      ["It reads the page, Not what you typed", "What the AI gets from the sample page\nThe email and password are left out, unless you let it see plain fields\nPasswords stay hidden either way"],
       ["One click, And it stops looking", "Everything is paused, and only you can turn it back on"],
     ],
     project: project(19),

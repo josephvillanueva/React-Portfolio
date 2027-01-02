@@ -16,10 +16,10 @@ export const films = Object.fromEntries([
   film("kain", "One free lunch, two people", "Someone's working from home so their lunch gets shared\nAn officemate claims it", "30 seconds, with music"),
   film("bayad", "One dinner, all settled", "Whoever paid adds the bill\nA friend pays their share and it gets confirmed", "33 seconds, with music"),
   film("desensitizer", "One file, cleaned up", "It finds the names and numbers\nA person checks them before the copy gets saved", "36 seconds, with music\nIt can miss things, so the check matters"),
-  film("slotwise", "The whole trip in 35 seconds", "A driver parks, pays and finds the car\nThe owner sees it on the other side", "It has music\nPayments are simulated"),
+  film("slotwise", "The whole trip in 41 seconds", "A driver finds the car and pays on the phone\nThe owner sees it on the other side, then exports it to Excel", "It has music\nPayments are simulated"),
   film("galaw", "45 minutes, but you only have 20", "You change the time and it fits the workout again\nIt shows what it cut, and your rest stays the same", "34 seconds, with music"),
   film("inkwell", "One short post", "Someone writes it\nA reader opens the page and it's at the top", "26 seconds, with music"),
-  film("roomledger", "Got a room?", "The front desk checks what's free\nThen marks one as taken", "26 seconds, with music"),
+  film("roomledger", "Got a room?", "The front desk checks what's free\nThen marks one as taken and exports the list to Excel", "31 seconds, with music"),
 ]);
 
 // The heading of the box for products that have a video but no demo to tap.
