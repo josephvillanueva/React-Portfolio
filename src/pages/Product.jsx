@@ -3,9 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
 import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
-import TanawDemo from "../components/tanaw/TanawDemo";
+import RealDemo from "../components/demo/RealDemo";
 import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
+import { demos } from "../data/demos";
 import { findProduct, products } from "../data/products";
 import NotFound from "./NotFound";
 
@@ -25,7 +26,8 @@ function Dropdown({ title, children }) {
   );
 }
 
-const DEMOS = { tanaw: TanawDemo };
+// Tanaw's pictures show the same screen as its demo.
+const ONLY_DEMO = ["tanaw"];
 
 function ProductPage({ product }) {
   const { problem, bet, decisions, limits, path, next: toCheck, features, links, project } = product;
@@ -36,13 +38,13 @@ function ProductPage({ product }) {
   const firstWords = next.name.split(" ");
   const lastWord = firstWords.pop();
   const { architecture } = project;
-  // A product with its own demo shows that instead of the pictures.
-  const Demo = DEMOS[product.slug];
+  // A product with its own demo opens with it, and the pictures come after.
+  const hasDemo = Boolean(demos[product.slug]);
 
   return (
     <article className="wrap page product" style={{ "--accent": product.accent }}>
       <Link to="/products" className="back"><PiArrowLeftBold aria-hidden="true" />All products</Link>
-      <header className={`product_head${Demo ? " has-demo" : ""}`}>
+      <header className={`product_head${hasDemo ? " has-demo" : ""}`}>
         <div>
           <h1>{product.name}</h1>
           {product.badge && <span className="badge">{product.badge}</span>}
@@ -56,14 +58,15 @@ function ProductPage({ product }) {
             ))}
           </div>
         </div>
-        {product.mascot && !Demo && (
+        {product.mascot && !hasDemo && (
           <button type="button" className="product_mascot mascot_zone" onClick={() => playEgg(product.slug)} aria-label={`Play with ${product.name}'s mascot`}>
             <Mascot of={product.slug} hover="cheer" />
           </button>
         )}
       </header>
 
-      {Demo ? <Demo onPlay={() => playEgg(product.slug)} /> : <Carousel slides={product.slides} name={product.name} eager />}
+      {hasDemo && <RealDemo slug={product.slug} name={product.name} {...demos[product.slug]} onPlay={() => playEgg(product.slug)} />}
+      {!ONLY_DEMO.includes(product.slug) && <Carousel slides={product.slides} name={product.name} eager={!hasDemo} />}
 
       {project.status && <p className="note">{project.status}</p>}
 

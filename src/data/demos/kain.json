@@ -1,0 +1,134 @@
+{
+ "devices": {
+  "giver": {
+   "label": "Pia, working from home",
+   "w": 390,
+   "h": 780,
+   "kind": "phone"
+  },
+  "friend": {
+   "label": "Marco, in the office",
+   "w": 390,
+   "h": 780,
+   "kind": "phone"
+  }
+ },
+ "steps": [
+  {
+   "text": "Pia works from home on Wednesdays and Fridays\nTap Wed",
+   "at": 1.05,
+   "on": "giver",
+   "x": 0.5,
+   "y": 0.2705,
+   "show": [
+    "giver"
+   ],
+   "mood": "happy",
+   "tap": "Wed",
+   "box": [
+    0.4282,
+    0.2436,
+    0.1436,
+    0.0538
+   ]
+  },
+  {
+   "text": "Then Fri",
+   "at": 1.95,
+   "on": "giver",
+   "x": 0.8405,
+   "y": 0.2705,
+   "show": [
+    "giver"
+   ],
+   "mood": "happy",
+   "tap": "Fri",
+   "box": [
+    0.7687,
+    0.2436,
+    0.1436,
+    0.0538
+   ]
+  },
+  {
+   "text": "Save it once and that's it",
+   "at": 3.05,
+   "on": "giver",
+   "x": 0.5,
+   "y": 0.5167,
+   "show": [
+    "giver"
+   ],
+   "mood": "happy",
+   "tap": "Save",
+   "box": [
+    0.0897,
+    0.491,
+    0.8205,
+    0.0513
+   ]
+  },
+  {
+   "text": "Pia doesn't have to remember anymore",
+   "at": 5.05,
+   "on": "giver",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "giver"
+   ],
+   "mood": "happy",
+   "action": "Go to Friday, 9:00 AM"
+  },
+  {
+   "text": "It's 9:00 and Pia's lunch QR walks in as a chicken\nTap it on Marco's phone",
+   "at": 11.65,
+   "on": "friend",
+   "x": 0.4769,
+   "y": 0.6167,
+   "show": [
+    "giver",
+    "friend"
+   ],
+   "mood": "happy",
+   "tap": "Pia's chicken",
+   "box": [
+    0.3692,
+    0.5577,
+    0.2154,
+    0.1179
+   ]
+  },
+  {
+   "text": "Marco can have it",
+   "at": 13.95,
+   "on": "friend",
+   "x": 0.5,
+   "y": 0.8795,
+   "show": [
+    "giver",
+    "friend"
+   ],
+   "mood": "happy",
+   "tap": "Claim Pia's QR",
+   "box": [
+    0.0538,
+    0.8526,
+    0.8923,
+    0.0538
+   ]
+  },
+  {
+   "text": "Marco gets lunch and Pia knows who got it",
+   "at": 19.35,
+   "on": "giver",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "giver",
+    "friend"
+   ],
+   "mood": "cheer"
+  }
+ ]
+}

@@ -138,9 +138,11 @@
 .path { counter-reset: path; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-top: var(--space-6); }
 .path li { counter-increment: path; display: flex; align-items: center; gap: var(--space-3); }
 .path li::before { content: counter(path); display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #101018; font-weight: 700; font-size: var(--text-sm); }
-.more { margin-top: var(--space-4); border-radius: var(--radius-md); background: var(--color-bg-variant); }
+/* flow-root keeps the last child's bottom margin inside the box. */
+.more { display: flow-root; margin-top: var(--space-4); border-radius: var(--radius-md); background: var(--color-bg-variant); }
 section + .more { margin-top: clamp(3rem, 7vw, 5rem); }
-.more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0.9rem 0.9rem 0.9rem 1.4rem; border-radius: inherit; font-weight: 600; cursor: pointer; list-style: none; }
+/* Not "inherit": a summary sits in a hidden slot that has no radius. */
+.more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0.9rem 0.9rem 0.9rem 1.4rem; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; list-style: none; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .more[open] summary { margin-bottom: var(--space-3); }

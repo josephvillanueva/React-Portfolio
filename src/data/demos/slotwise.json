@@ -1,0 +1,187 @@
+{
+ "devices": {
+  "driver": {
+   "label": "Driver",
+   "w": 390,
+   "h": 750,
+   "kind": "phone"
+  },
+  "owner": {
+   "label": "Parking owner",
+   "w": 480,
+   "h": 620,
+   "kind": "tablet"
+  }
+ },
+ "steps": [
+  {
+   "text": "You're parked and this is what you owe right now",
+   "at": 1.05,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "driver"
+   ],
+   "mood": "happy",
+   "action": "Scroll down"
+  },
+  {
+   "text": "The fee goes up soon, so ask for a reminder",
+   "at": 5.883,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.656,
+   "show": [
+    "driver"
+   ],
+   "mood": "happy",
+   "tap": "Remind me",
+   "box": [
+    0.0436,
+    0.6227,
+    0.9128,
+    0.0667
+   ]
+  },
+  {
+   "text": "Reminders are on",
+   "at": 8.717,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "driver"
+   ],
+   "mood": "happy",
+   "action": "Wait for it"
+  },
+  {
+   "text": "There it is\nNow where did you park?",
+   "at": 14.483,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.656,
+   "show": [
+    "driver"
+   ],
+   "mood": "surprised",
+   "tap": "Find my car",
+   "box": [
+    0.0436,
+    0.6227,
+    0.9128,
+    0.0667
+   ]
+  },
+  {
+   "text": "Slot 13, and it shows the way from your entrance",
+   "at": 19.117,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "driver"
+   ],
+   "mood": "happy",
+   "action": "Found it, now pay"
+  },
+  {
+   "text": "Pay here and skip the kiosk\nIt's a demo payment so no money moves",
+   "at": 21.283,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.5507,
+   "show": [
+    "driver",
+    "owner"
+   ],
+   "mood": "happy",
+   "tap": "Pay ₱40.00",
+   "box": [
+    0.041,
+    0.5147,
+    0.9154,
+    0.072
+   ]
+  },
+  {
+   "text": "You get an exit pass, and slot 13 turns to Paid on the owner's screen",
+   "at": 27.317,
+   "on": "driver",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "driver",
+    "owner"
+   ],
+   "mood": "cheer",
+   "action": "See the owner's side"
+  },
+  {
+   "text": "The owner sees what needs attention first\nThis car is past its exit time",
+   "at": 29.883,
+   "on": "owner",
+   "x": 0.5,
+   "y": 0.5976,
+   "show": [
+    "owner"
+   ],
+   "mood": "happy",
+   "tap": "SW 1020 is past its exit time",
+   "box": [
+    0.0354,
+    0.5347,
+    0.9292,
+    0.1258
+   ]
+  },
+  {
+   "text": "The gate was stuck, so it's not the driver's fault\nLower the fee",
+   "at": 31.517,
+   "on": "owner",
+   "x": 0.5,
+   "y": 0.4726,
+   "show": [
+    "owner"
+   ],
+   "mood": "thinking",
+   "tap": "Still to pay",
+   "box": [
+    0.1146,
+    0.4387,
+    0.7708,
+    0.0677
+   ]
+  },
+  {
+   "text": "They have to write a reason",
+   "at": 34.25,
+   "on": "owner",
+   "x": 0.5,
+   "y": 0.7048,
+   "show": [
+    "owner"
+   ],
+   "mood": "thinking",
+   "tap": "Change fee",
+   "box": [
+    0.1146,
+    0.671,
+    0.7708,
+    0.0677
+   ]
+  },
+  {
+   "text": "It's in the activity log with the name and the reason\nNobody can edit or delete it",
+   "at": 36.817,
+   "on": "owner",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "owner"
+   ],
+   "mood": "cheer"
+  }
+ ]
+}
