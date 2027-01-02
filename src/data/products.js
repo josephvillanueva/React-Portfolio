@@ -124,9 +124,10 @@ export const products = [
     accent: "#5fd38a",
     ball: "#d3f5df",
     slides: [
-      ["Claude can look, Only where you say", "A sample ferry page, and the list of sites Claude can read"],
+      ["Claude can look, Only where you say", "A sample ferry page, and the choices for that site in Tanaw"],
+      ["One yes, For the whole task", "Claude asks to do a task on the sample page\nYou see the goal and the site before you approve"],
       ["It reads the page, Not what you typed", "What Claude gets from the sample page\nThe email and password are left out"],
-      ["One click, And it stops looking", "Reading is paused, and only you can turn it back on"],
+      ["One click, And it stops looking", "Everything is paused, and only you can turn it back on"],
     ],
     project: project(19),
   },

@@ -61,40 +61,52 @@ export const extras = {
   "tanaw": {
     "features": [
       {
-        "title": "One site at a time",
-        "detail": "Starts with no access. Firefox and Tanaw both have to allow a site"
+        "title": "Two modes",
+        "detail": "Only the sites you allow, or every https site except your blocked list"
       },
       {
-        "title": "Page text",
-        "detail": "Reads what is visible, and leaves out hidden text and form fields"
+        "title": "Blocked always wins",
+        "detail": "Starts with some banks, sign-in pages and password managers, and you can add your own"
       },
       {
-        "title": "Tables, timers and numbers",
-        "detail": "Returns them as data, with the words around each number"
+        "title": "One yes per task",
+        "detail": "You see the goal and the site, then Claude works until it's done or you press Stop"
       },
       {
-        "title": "Other tabs stay private",
-        "detail": "Tabs on other sites are only counted, without their titles or addresses"
+        "title": "A pointer you can see",
+        "detail": "Claude's clicks are drawn on the page, and your own mouse stays free"
       },
       {
-        "title": "Works in the background",
-        "detail": "Reads a tab without switching to it or changing the page"
+        "title": "Some things stay off",
+        "detail": "It refuses passwords, payments, messages, sign-ins and deleting, even in a task"
       },
       {
-        "title": "Pause",
-        "detail": "One click stops all reading, and Claude can't resume it"
+        "title": "Page text, tables and timers",
+        "detail": "Short text and data, without hidden text or what's typed in a form"
       },
       {
-        "title": "Activity log",
-        "detail": "Keeps the time, tool, site and result, never the page text"
+        "title": "Personal details are covered",
+        "detail": "Emails, phone and card numbers are hidden unless you turn that off for a site"
       },
       {
-        "title": "Reconnects by itself",
-        "detail": "Picks up again after the companion stops, and says so when Firefox is closed"
+        "title": "Hide a part",
+        "detail": "Point at any part of a page and Claude won't get it"
       },
       {
-        "title": "Nothing online",
-        "detail": "No cloud service and no network port. Page text goes only to the Claude account you use"
+        "title": "Search and changes",
+        "detail": "Finds a text, waits for one, or returns only what changed since the last read"
+      },
+      {
+        "title": "Pictures",
+        "detail": "Claude sees a picture of the tab when you take one, with private parts covered"
+      },
+      {
+        "title": "One account per site",
+        "detail": "Keep a site for one Claude account, like work or personal"
+      },
+      {
+        "title": "Pause and activity log",
+        "detail": "One click stops everything. The log keeps the time, tool, site and result, never the page text"
       }
     ]
   },
