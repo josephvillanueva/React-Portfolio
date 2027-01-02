@@ -16,26 +16,26 @@
  "steps": [
   {
    "text": "Your AI can't read this page yet\nAllow it if you want to",
-   "at": 1.85,
+   "at": 2.05,
    "on": "popup",
-   "x": 0.2786,
-   "y": 0.2369,
+   "x": 0.5,
+   "y": 0.2311,
    "show": [
     "page",
     "popup"
    ],
    "mood": "happy",
-   "tap": "Allow",
+   "tap": "Allow this site",
    "box": [
     0.0643,
-    0.2097,
-    0.4286,
-    0.0543
+    0.2043,
+    0.8714,
+    0.0538
    ]
   },
   {
    "text": "Now you can ask about it, like how many seats are left at 9\nIt can read that there are 27",
-   "at": 3.95,
+   "at": 4.05,
    "on": "page",
    "x": 0.5,
    "y": 0.5,
@@ -48,10 +48,10 @@
   },
   {
    "text": "It can't just start\nYou see what it wants to do and where",
-   "at": 8.183,
+   "at": 8.283,
    "on": "popup",
    "x": 0.7202,
-   "y": 0.7385,
+   "y": 0.4535,
    "show": [
     "page",
     "popup"
@@ -60,14 +60,14 @@
    "tap": "Approve",
    "box": [
     0.5071,
-    0.7113,
+    0.4263,
     0.4262,
     0.0543
    ]
   },
   {
    "text": "It picks the trip, types the name and seats, then continues\nThe arrow is Tanaw's, your own mouse stays free",
-   "at": 19.417,
+   "at": 19.95,
    "on": "page",
    "x": 0.5,
    "y": 0.5,
@@ -80,7 +80,7 @@
   },
   {
    "text": "Nope, paying is refused even if you approved the task\nThat one's yours",
-   "at": 23.417,
+   "at": 24.05,
    "on": "page",
    "x": 0.5,
    "y": 0.5,
@@ -93,7 +93,7 @@
   },
   {
    "text": "There's a Stop button on the page while it works",
-   "at": 26.65,
+   "at": 27.083,
    "on": "page",
    "x": 0.7679,
    "y": 0.9143,
@@ -112,7 +112,7 @@
   },
   {
    "text": "It stops right there",
-   "at": 28.683,
+   "at": 29.117,
    "on": "page",
    "x": 0.5,
    "y": 0.5,
