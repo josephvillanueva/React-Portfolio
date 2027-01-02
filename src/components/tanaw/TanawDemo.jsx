@@ -106,7 +106,7 @@ export default function TanawDemo({ onPlay }) {
             </div>
             <div className="tanaw_form">
               <span data-spot="seats"><small>Seats</small>{reached(1) ? "2" : "0"}</span>
-              <span className="is-hidden"><small>Password, never read</small>••••••••</span>
+              <span className="is-hidden"><small>Password</small>••••••••</span>
               <b data-spot="pay" className={done ? "is-yours" : ""}>{done ? "You pay" : "Pay"}</b>
             </div>
             <p className="tanaw_help">Questions? <span className={masked ? "is-hidden" : ""}>help@ferries.example</span></p>
