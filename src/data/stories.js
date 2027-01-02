@@ -55,7 +55,7 @@ export const stories = {
     bet: "So I made my own, and I know exactly what it can see and do\nI pick the sites it can read, or switch to open mode and it reads everything except what I block",
     decisions: [
       ["It looked first, then touched", "If Claude reads the wrong thing I can just ignore it, but a wrong click is hard to take back\nSo the first version could only read, and now it can click and type, and I choose how often it asks me first"],
-      ["The AI can't let itself in", "It has no way to allow a site, switch to open mode or approve its own task\nI have to click that myself in Firefox"],
+      ["The AI can't let itself in", "It has no way to allow a site, switch to open mode or approve its own task\nI have to click that myself in Firefox\nThere's a Bypass setting that stops asking but only I can turn it on"],
       ["It skips what I typed", "Passwords and unsent messages can sit in a form, so it leaves the fields out\nThere's a switch to show the plain ones, it's off by default, and passwords stay hidden"],
     ],
     limits: {
