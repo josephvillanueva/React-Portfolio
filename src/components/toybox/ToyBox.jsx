@@ -17,33 +17,53 @@ export default function ToyBox() {
   useEffect(() => {
     let cancelled = false;
     let cleanup;
+    const stage = holder.current;
     // A fresh canvas each time, because a disposed WebGL canvas can't be reused.
     const canvas = document.createElement("canvas");
-    holder.current.append(canvas);
-    import("./scene")
-      .then(({ createToyBox }) =>
-        cancelled
-          ? undefined
-          : createToyBox({
-              canvas,
-              products: balls,
-              still,
-              onHover: setLabel,
-              onOpen: (product) => navigate(`/products/${product.slug}`),
-            }),
-      )
-      .then((dispose) => {
-        if (cancelled) dispose?.();
-        else {
-          cleanup = dispose;
-          setReady(true);
-        }
-      })
-      .catch(() => {
-        // No WebGL: the page works without the toy box.
-      });
+    stage.append(canvas);
+    let started = false;
+    const load = () => {
+      if (started) return;
+      started = true;
+      import("./scene")
+        .then(({ createToyBox }) =>
+          cancelled
+            ? undefined
+            : createToyBox({
+                canvas,
+                products: balls,
+                still,
+                onHover: setLabel,
+                onOpen: (product) => navigate(`/products/${product.slug}`),
+              }),
+        )
+        .then((dispose) => {
+          if (cancelled) dispose?.();
+          else {
+            cleanup = dispose;
+            setReady(true);
+          }
+        })
+        .catch(() => {
+          // No WebGL: the page works without the toy box.
+        });
+    };
+    // With data saver on, the 3D scene waits until someone reaches for it.
+    // Otherwise it starts once the browser is idle (Safari has no idle callback).
+    const saving = navigator.connection?.saveData;
+    let idle;
+    let timer;
+    if (saving) {
+      stage.addEventListener("pointerenter", load);
+      stage.addEventListener("pointerdown", load);
+    } else if (window.requestIdleCallback) idle = window.requestIdleCallback(load, { timeout: 2000 });
+    else timer = setTimeout(load, 200);
     return () => {
       cancelled = true;
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
+      stage.removeEventListener("pointerenter", load);
+      stage.removeEventListener("pointerdown", load);
       cleanup?.();
       canvas.remove();
     };
