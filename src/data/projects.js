@@ -42,7 +42,7 @@ export const projects = [
     status: "Built on Move Mouse, an open-source app by sw3103",
     architecture: {
       src: SAPI_ARCH,
-      alt: "The main card, tray and command line start or stop a run loop on Windows. Named profiles and schedules supply its steps. Before each click or key press, safety checks confirm the target window and that the user has not taken over, and screen checks can wait for a color or image. The run state goes to a log and an optional read-only phone page.",
+      alt: "The main card, tray and command line start or stop a run loop on Windows. Named profiles and schedules supply its steps. Before each click or key press, safety checks confirm that the user has not taken over and, when turned on, that the target window is in front, and screen checks can wait for a color or image. The run state goes to a log and an optional read-only phone page.",
     },
     tech: ["C#", "WPF", ".NET Framework", "Windows API", "PowerShell Tests", "Tailscale"],
   },
@@ -53,21 +53,21 @@ export const projects = [
       "Right-click any text or number in Firefox to follow it, then get an alert when it changes, appears or passes a limit. Alerts go to Telegram, Discord, Slack, ntfy or any web address, and are saved and retried after an outage. Includes reminders, quiet hours, alerts from other apps, a test mode, AI routine starts and built-in help.",
     architecture: {
       src: BANTAY_ARCH,
-      alt: "A Firefox extension opens due pages in the background and sends the tracked parts to a Python service that answers only on the same computer. Its rules decide when an alert is new, and a queue saved to disk sends it to the chosen channel with retries. An alert can also start a Claude routine the user turned on. Trackers, state and tokens stay in local files.",
+      alt: "A Firefox extension opens due pages in the background and sends the tracked parts to a Python service that answers only on the same computer. Its rules decide when an alert is new, and a queue saved to disk sends it to the chosen channel with retries. An alert can also start a routine the user turned on: a Claude routine, limited to the access they ticked, or one saved in Tanaw. Trackers, state and tokens stay in local files.",
     },
     tech: ["Firefox Extension", "JavaScript", "Python", "Local HTTP API", "Telegram Bot API", "Claude Code"],
   },
   {
     id: 19,
-    title: "Tanaw: Custom MCP for Firefox for Claude",
+    title: "Tanaw: Custom MCP for Firefox",
     description:
-      "A custom MCP for Firefox for Claude, built so its owner knows exactly what it can see. It reads open tabs on the sites you allow, or on every https site except a blocked list. It can also click and type after you approve the task once. Passwords, payments and sign-ins stay off, it only sends or deletes what was listed when the task started, and the activity log has no page content.",
-    status: "Still early, version 0.6.0 is installed in my Firefox but not in daily use yet",
+      "A custom MCP that lets AI apps such as Claude Code and Codex work in Firefox, built so its owner knows exactly what it can see. It reads open tabs on the sites you allow, or on every https site except a blocked list. It can also click and type, and you choose how often it asks first. Passwords, payments and sign-ins stay off, it only sends or deletes what was listed when the task started, and the activity log has no page content.",
+    status: "Still early, version 0.8.2 is installed in my Firefox",
     architecture: {
       src: TANAW_ARCH,
-      alt: "Claude Code starts a local server with tools for reading pages and for doing approved tasks. The server talks to a small companion that Firefox starts, with no network port, and writes an activity log without page text. Inside the extension, a site check needs both Firefox and Tanaw to allow a site, in one of two modes, before the page reader returns visible text, and checks again after each read. Clicks and typing need a task or step approved by a person, and a guard refuses passwords, payments, messages and deleting. Sites, modes and approvals are set only by a person in the popup.",
+      alt: "An AI app such as Claude Code or Codex starts a local server with tools for reading pages, doing tasks and running saved routines. The server talks to a small companion that Firefox starts, with no network port, and writes an activity log without page text. Inside the extension, a site check needs both Firefox and Tanaw to allow a site, in one of two modes, before the page reader returns visible text, and checks again after each read. How often a person is asked depends on the setting they chose, from every step to never. A guard refuses passwords, payments and sign-ins in all of them, and sends or deletes only what was listed when the task started. Sites, modes and approvals are set only by a person in the popup or dashboard.",
     },
-    tech: ["Firefox Extension", "TypeScript", "Node.js", "Model Context Protocol (MCP)", "Native Messaging", "Claude Code"],
+    tech: ["Firefox Extension", "TypeScript", "Node.js", "Model Context Protocol (MCP)", "Native Messaging", "Claude Code", "Codex"],
   },
   {
     id: 9,
@@ -75,7 +75,7 @@ export const projects = [
     demo: "https://bayad-na.vercel.app/",
     architecture: {
       src: BAYAD_ARCH,
-      alt: "The phone app calls Next.js server actions on Vercel, which call Postgres functions in Supabase with row-level security to add spends with items, service charge and discount, split them, record payments with approvals, and track accounts, cards and recurring interest. Payment proofs, QR codes and receipts go to Supabase Storage, and Realtime refreshes open screens. pg_cron calls a cron endpoint that sends Bayad mo na! web push reminders, awards recurring interest and syncs a Bayad calendar to Google Calendar, which can also subscribe to a private calendar feed.",
+      alt: "The phone app calls Next.js server actions on Vercel, which call Postgres functions in Supabase with row-level security to add spends with items, service charge and discount, split them, record payments with approvals, and track accounts, cards and recurring interest. Payment proofs, QR codes and receipts go to Supabase Storage, and Realtime refreshes open screens. pg_cron calls a cron endpoint that sends Bayad mo na! web push reminders and syncs a Bayad calendar to Google Calendar, which can also subscribe to a private calendar feed. It also adds recurring interest directly in the database. Spending reports download as Excel, CSV or PDF.",
     },
     tech: [
       "Next.js 16",
@@ -149,7 +149,7 @@ export const projects = [
     demo: "https://kain-everyone.vercel.app/",
     architecture: {
       src: KAIN_EVERYONE_ARCH,
-      alt: "The phone app calls Next.js server actions on Vercel, which call Postgres functions in Supabase with row-level security, including an atomic claim so only one person gets each QR, lunch polls and plans, a private QR activity history and a notification inbox. Realtime pushes share and poll changes back to open screens. Chicken Run and Flappy Chicken are canvas games that work offline through the service worker, with weekly leaderboards whose scores are checked in the database. pg_cron runs the 9:00 WFH auto-share, pays game rewards, deletes history after 12 months and calls a reminder endpoint that sends web push notifications.",
+      alt: "The phone app calls Next.js server actions on Vercel, which call Postgres functions in Supabase with row-level security, including an atomic claim so only one person gets each QR, lunch polls and plans, a private QR activity history and a notification inbox. Realtime pushes share and poll changes back to open screens. Chicken Run and Flappy Chicken are canvas games that work offline through the service worker, with weekly leaderboards whose ranked runs are replayed on the server before the score counts. pg_cron runs the 9:00 WFH auto-share, pays game rewards, deletes history after 12 months and calls a reminder endpoint that sends web push notifications.",
     },
     tech: [
       "Next.js 16",
@@ -180,16 +180,16 @@ export const projects = [
     id: 13,
     title: "Slotwise: Parking Lot Allocation & Fees",
     description:
-      "An operator console for parking lots with several entrances. It parks each vehicle in the closest open slot that fits its size and charges by time parked, with a flat first three hours, hourly rates by slot size, a daily rate and continuous stays.",
+      "Parking for drivers and the people who run the lots. Drivers find open slots and follow the fee on their phone, and owners see every lot, its money and its activity. It parks each vehicle in the closest open slot that fits its size and charges by time parked, with a flat first three hours, hourly rates by slot size, a daily rate and continuous stays.",
     architecture: {
       src: SLOTWISE_ARCH,
-      alt: "Next.js pages call the GraphQL endpoint through Apollo Client. Apollo Server 5 checks the session cookie and validated config, and thin resolvers call a ParkingService that runs each command in one transaction with slot rows locked. Allocation and fee rules live in a pure domain layer, and TypeORM adapters with versioned migrations store the data in PostgreSQL.",
+      alt: "Drivers find parking and open their ticket without signing in, while staff and owners sign in. All of them use a GraphQL endpoint built with Apollo Server 6 and Pothos, which checks the session and role. Parking and ticket services run each command in one transaction with the rows locked. Allocation and fee rules live in a pure domain layer, and TypeORM adapters with versioned migrations store the data in PostgreSQL. A separate export endpoint checks the owner's rights, makes Excel, CSV or JSON files, and records each export in the activity log. A demo edition has lower limits than the full one.",
     },
     tech: [
-      "Next.js 15",
+      "Next.js 16",
       "TypeScript",
-      "GraphQL (Apollo Server 5)",
-      "TypeGraphQL",
+      "GraphQL (Apollo Server 6)",
+      "Pothos",
       "TypeORM",
       "PostgreSQL",
       "Chakra UI",
@@ -200,10 +200,10 @@ export const projects = [
     id: 14,
     title: "Roomledger: Hotel Room Inventory",
     description:
-      "A room inventory for small hotels. Add, edit and remove rooms with validated rates and capacity, filter by type and availability, search by room number, and see totals at a glance. Data stays in the browser.",
+      "A room inventory for small hotels. Add, edit and remove rooms with validated rates and capacity, filter by type and availability, search by room number, and see totals at a glance. Export the list to Excel or CSV. Data stays in the browser.",
     architecture: {
       src: ROOMLEDGER_ARCH,
-      alt: "OnPush Angular components talk to a signal-based RoomStore, which uses pure domain functions for rules, filters and counts, and saves through a storage port with a versioned key, a localStorage adapter with an in-memory fallback, and a backup of corrupt data.",
+      alt: "OnPush Angular components talk to a signal-based RoomStore, which uses pure domain functions for rules, filters and counts, and saves through a storage port with a versioned key, a localStorage adapter with an in-memory fallback, and a backup of corrupt data. Excel, CSV and JSON files are made in the browser, and only the JSON backup can be loaded back in.",
     },
     tech: [
       "Angular 22",

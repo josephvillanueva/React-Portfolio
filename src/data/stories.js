@@ -14,6 +14,13 @@ export const stories = {
     ],
     path: ["Add the spend", "Put in who had what", "Everyone sees their share", "Pay and upload the proof", "They confirm it"],
     next: "If someone new can check a complicated bill and settle it without asking the person who added it",
+    exports: {
+      title: "Take your spending with you",
+      text: "Pick the dates and download what you spent\nThen sort it, chart it or send it to whoever does the books",
+      formats: ["Excel", "CSV", "PDF"],
+      tools: ["Excel", "Google Sheets", "Power BI", "Tableau"],
+      note: "They read the Excel or CSV file",
+    },
   },
   desensitizer: {
     line: "Takes the names out of a document before you give it to an AI",
@@ -42,21 +49,21 @@ export const stories = {
     next: "If a new user can set one up without help and if it still finds the number after the site changes its design",
   },
   tanaw: {
-    line: "A custom MCP so Claude can work in my Firefox",
+    line: "A custom MCP so my AIs can work in my Firefox",
     saidNo: "Letting it touch passwords, payments or sign-ins, even in a task I approved",
     problem: "Claude can work in Chrome but I use Firefox\nThere are add-ons for it, but I don't want to give someone else's code access to my browser",
     bet: "So I made my own, and I know exactly what it can see and do\nI pick the sites it can read, or switch to open mode and it reads everything except what I block",
     decisions: [
-      ["It looked first, then touched", "If Claude reads the wrong thing I can just ignore it, but a wrong click is hard to take back\nSo the first version could only read, and now it can click and type after I approve the task"],
-      ["Claude can't let itself in", "It has no way to allow a site, switch to open mode or approve its own task\nI have to click that myself in Firefox"],
-      ["It skips what I typed", "Passwords and unsent messages can sit in a form, so it never reads the fields"],
+      ["It looked first, then touched", "If Claude reads the wrong thing I can just ignore it, but a wrong click is hard to take back\nSo the first version could only read, and now it can click and type, and I choose how often it asks me first"],
+      ["The AI can't let itself in", "It has no way to allow a site, switch to open mode or approve its own task\nI have to click that myself in Firefox"],
+      ["It skips what I typed", "Passwords and unsent messages can sit in a form, so it leaves the fields out\nThere's a switch to show the plain ones, it's off by default, and passwords stay hidden"],
     ],
     limits: {
-      can: ["Read the sites I allow, or all but the ones I block", "Click and type after I approve the task", "Wait for a text to show up", "See a picture of the tab", "Send or delete only what was listed when the task started"],
+      can: ["Read the sites I allow, or all but the ones I block", "Click and type, asking as often as I set it to", "Wait for a text to show up", "See a picture of the tab", "Send or delete only what was listed when the task started", "Run a routine I saved, by name"],
       off: ["Passwords and sign-ins", "Payments", "Sending or deleting anything that wasn't on that list"],
     },
-    path: ["Open the page", "Allow the site", "Ask Claude about it", "Approve the task", "Stop it anytime"],
-    next: "Using tasks on real sites, since I mostly tested them on sample pages\nThen typing straight into spreadsheets, and letting other AIs like Codex use it too",
+    path: ["Open the page", "Allow the site", "Ask your AI about it", "Approve the task", "Stop it anytime"],
+    next: "How it holds up on more real sites, since most of my tests are on sample pages",
   },
   sapi: {
     line: "Does the repetitive clicking for you and stops when you touch the mouse",
@@ -65,7 +72,7 @@ export const stories = {
     bet: "So Sapi can check if it's on the right window first\nIt stops when you move the mouse and it tells you why it stopped",
     decisions: [
       ["You always win", "If you move the mouse or type, it stops\nIt won't take the mouse back unless you turned that on"],
-      ["It checks before every click", "Not just at the start because windows move and pages load slow"],
+      ["It can check before every click", "Turn on the window check and it looks each time, not just at the start\nWindows move and pages load slow"],
       ["I didn't start from zero", "It's built on Move Mouse, which is open source and already works\nI kept the credit and the license"],
     ],
     path: ["Add your steps", "Try it without real clicks", "Pick the window", "Start it and let go", "Move the mouse to stop"],
@@ -136,15 +143,23 @@ export const stories = {
   slotwise: {
     line: "See where there's parking before you get there, then pay on your phone",
     problem: "You only find out the parking is full when you're already there\nThen when you're leaving, there's a long line at the payment kiosk",
-    bet: "So you can check which places still have open slots before you go\nWhen you're leaving, you just pay on your phone and skip the kiosk",
+    bet: "So you can check which places still have open slots before you go\nWhen you're leaving, you just pay on your phone and skip the kiosk\nAnd the owner sees every car, every payment and who changed what",
     decisions: [
       ["No sign-in to look for parking", "You're probably about to leave or already on the way, so it should just show what's open"],
       ["It doesn't promise you a slot", "Someone can still get there first\nSo the app says that a slot isn't held for you until you arrive"],
       ["Two cars can't get the same slot", "The slot gets locked while it's being assigned so even if two requests come in together, only one gets it"],
       ["Payment is just a demo for now", "You can go through the whole flow but no real money moves"],
+      ["Plate numbers stay out of the files", "They can point to a person so the owner has to tick a box to include them\nEvery export also goes in the activity log"],
     ],
     path: ["Check which places have open slots", "Get the nearest slot when you arrive", "See the fee so far on your phone", "Pay there, no kiosk", "Leave before the time on the pass"],
     next: "If drivers would really check this before leaving, and if paying on the phone is really faster than the kiosk line",
+    exports: {
+      title: "Your numbers, in the tools you already use",
+      text: "Someone has to match the money at the end of the day\nPick payments, stays or the activity log, then the days and the lot",
+      formats: ["Excel", "CSV", "JSON"],
+      tools: ["Excel", "Google Sheets", "Power BI", "Tableau", "pandas", "Accounting tools"],
+      note: "I opened the files in Excel and pandas\nThe others can import the same Excel or CSV files, I just haven't tried each one yet",
+    },
   },
   roomledger: {
     line: "A simple room list for small hotels so you know what's free",
@@ -154,6 +169,13 @@ export const stories = {
       ["It saves in the browser", "So there's no server to set up just to list rooms"],
       ["Bad data doesn't break it", "If the saved list gets damaged, it keeps a backup and still opens"],
     ],
+    exports: {
+      title: "Your rooms, in the tools you already use",
+      text: "Reports and accounting don't happen in a room list\nSo export all the rooms or just what you filtered, and the totals come with it",
+      formats: ["Excel", "CSV", "JSON backup"],
+      tools: ["Excel", "Google Sheets", "Power BI", "Tableau", "pandas", "Accounting tools"],
+      note: "I opened the files in Excel and pandas\nThe others can import the same Excel or CSV files, I just haven't tried each one yet",
+    },
   },
   inkwell: {
     line: "A place for short posts, that's really it",

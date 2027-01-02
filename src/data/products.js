@@ -109,8 +109,8 @@ export const products = [
     accent: "#f0b429",
     ball: "#ffd766",
     slides: [
-      ["One table, Friends and AIs", "Everyone sits outside a sari-sari store while the chat goes on beside it"],
-      ["They answer you, And each other", "Claude and ChatGPT helping plan a long weekend\nThis is a sample chat"],
+      ["One table, Friends and AIs", "The chats on the left, and everyone outside a sari-sari store on the right"],
+      ["They answer you, And each other", "Claude, ChatGPT and Gemini helping plan a beach trip\nThis is a sample chat"],
       ["Tara, kuwentuhan!", "The sign-in page\nOnly invited people can get in"],
     ],
     project: project(18),
@@ -124,9 +124,9 @@ export const products = [
     accent: "#5fd38a",
     ball: "#d3f5df",
     slides: [
-      ["Claude can look, Only where you say", "A sample ferry page, and the choices for that site in Tanaw"],
+      ["Your AI can look, Only where you say", "A sample ferry page, and the choices for that site in Tanaw"],
       ["One yes, For the whole task", "Claude asks to do a task on the sample page\nYou see the goal and the site before you approve"],
-      ["It reads the page, Not what you typed", "What Claude gets from the sample page\nThe email and password are left out"],
+      ["It reads the page, Not what you typed", "What the AI gets from the sample page\nThe email and password are left out"],
       ["One click, And it stops looking", "Everything is paused, and only you can turn it back on"],
     ],
     project: project(19),
@@ -198,6 +198,7 @@ export const products = [
     slides: [
       ["Know there's a slot before you go", "Open slots in each place right now, and if a bigger car fits"],
       ["Pay on your phone, Skip the kiosk", "Drivers see the fee so far, then an exit pass with a leave-by time"],
+      ["Your numbers, in your spreadsheet", "Payments, stays or activity, as Excel, CSV or JSON\nThis one is open in Excel"],
       ["Every car to its nearest open slot", "The nearest slot that fits is highlighted before the car goes in"],
       ["A fee anyone can check", "The cashier sees each part of the fee\nDemo payment, no money moves"],
     ],
@@ -212,6 +213,7 @@ export const products = [
     ball: "#bfe0ee",
     slides: [
       ["Know what is free right now", "Availability first, then the full room list"],
+      ["From the room list to a report", "Export all rooms or only the filtered ones\nThis one is open in Excel"],
       ["The front desk, in your pocket", "The same list on a phone"],
     ],
     project: project(14),

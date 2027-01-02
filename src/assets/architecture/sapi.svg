@@ -26,8 +26,8 @@ text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helveti
 <text class="zsub" x="42" y="289">(GPL-3.0).</text>
 <rect class="zone" x="20" y="366" width="1200" height="127" rx="14"/>
 <text class="zlabel" x="42" y="412">SAFETY AND OUTPUT</text>
-<text class="zsub" x="42" y="435">Checked again before every</text>
-<text class="zsub" x="42" y="453">click or key press.</text>
+<text class="zsub" x="42" y="435">You taking over always counts.</text>
+<text class="zsub" x="42" y="453">The window check is optional.</text>
 <path class="edge" d="M42,523 L76,523" marker-end="url(#arrow)"/>
 <text class="legend" x="86" y="527.5">Call or data flow</text>
 <rect class="node key" x="211" y="515" width="24" height="16" rx="5"/>
@@ -47,7 +47,7 @@ text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helveti
 <rect class="node key" x="584.667" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="241.5">Run loop</text><text class="ntext" x="599.667" y="262.5">Runs the steps in order</text><text class="ntext" x="599.667" y="281.5">Pauses on lock, battery or blackout</text>
 <rect class="node" x="933.333" y="213" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="241.5">Run state and log</text><text class="ntext" x="948.333" y="262.5">Profile, loops and last pass</text><text class="ntext" x="948.333" y="281.5">A line for every start and stop</text>
 <rect class="node" x="236" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="251" y="414.5">Mouse and keyboard</text><text class="ntext" x="251" y="435.5">Click, scroll, move and type</text><text class="ntext" x="251" y="454.5">A dry run sends none of these</text>
-<rect class="node key" x="584.667" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="414.5">Safety checks</text><text class="ntext" x="599.667" y="435.5">Target window is in front</text><text class="ntext" x="599.667" y="454.5">You moved the mouse or typed</text>
+<rect class="node key" x="584.667" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="599.667" y="414.5">Safety checks</text><text class="ntext" x="599.667" y="435.5">You moved the mouse or typed</text><text class="ntext" x="599.667" y="454.5">Target window, if turned on</text>
 <rect class="node" x="933.333" y="386" width="264.667" height="87" rx="11"/><text class="ntitle" x="948.333" y="414.5">Screen checks</text><text class="ntext" x="948.333" y="435.5">Wait for a color or an image</text><text class="ntext" x="948.333" y="454.5">Then stop, restart or skip ahead</text>
 <rect class="pill" x="462.777" y="158" width="80.4" height="24" rx="7"/><text class="elabel" x="502.967" y="174.5" text-anchor="middle">start / stop</text>
 <rect class="pill" x="676.625" y="158" width="80.8" height="24" rx="7"/><text class="elabel" x="717" y="174.5" text-anchor="middle">commands</text>

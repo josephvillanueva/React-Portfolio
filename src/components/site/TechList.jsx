@@ -13,7 +13,7 @@ import { PiBell, PiCpu, PiFileCSharp, PiPlugsConnected, PiTerminalWindow, PiWind
 const LOGOS = [
   ["React Router", SiReactrouter, "#e5484d"],
   ["TanStack Query", SiReactquery, "#ff4154"],
-  ["TypeGraphQL", SiGraphql, "#e10098"],
+  ["Pothos", SiGraphql, "#e10098"],
   ["GraphQL", SiGraphql, "#e10098"],
   ["Next.js", SiNextdotjs],
   ["React", SiReact, "#22a9cf"],
@@ -38,6 +38,7 @@ const LOGOS = [
   ["Spoonacular API", PiPlugsConnected],
   ["Telegram", SiTelegram, "#26a5e4"],
   ["Claude", SiClaude, "#d97757"],
+  ["Codex", PiTerminalWindow],
   ["MCP", SiModelcontextprotocol],
   ["Chart.js", SiChartdotjs, "#ff6384"],
   ["TypeORM", SiTypeorm, "#e8590c"],
