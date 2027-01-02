@@ -8,7 +8,7 @@ import tanaw from "./tanaw.json";
 
 // The screens are recordings of the real apps with made-up data. The videos and
 // the .json files are generated together, so change them together.
-const note = "The real app with made-up data, just tap along";
+const note = "The real app with made-up data";
 export const demos = {
   desensitizer: { demo: desensitizer, title: "Take the names out,", highlight: "then give it to AI", note },
   bantay: { demo: bantay, title: "Stop refreshing,", highlight: "it'll message you", note },
