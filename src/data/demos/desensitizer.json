@@ -1,0 +1,233 @@
+{
+ "devices": {
+  "pc": {
+   "label": "Your computer",
+   "w": 1084,
+   "h": 921,
+   "kind": "wide"
+  }
+ },
+ "steps": [
+  {
+   "text": "You want AI to help with this document but it has names in it",
+   "at": 0.45,
+   "on": "pc",
+   "x": 0.1753,
+   "y": 0.456,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "action": "Drop it in"
+  },
+  {
+   "text": "It stays on your computer\nLet it look for the names",
+   "at": 3.85,
+   "on": "pc",
+   "x": 0.1697,
+   "y": 0.9142,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Scan selected document",
+   "box": [
+    0.0369,
+    0.8958,
+    0.2657,
+    0.0369
+   ]
+  },
+  {
+   "text": "It found 7 things to check\nThis one is a company you can keep",
+   "at": 10.75,
+   "on": "pc",
+   "x": 0.4013,
+   "y": 0.8219,
+   "show": [
+    "pc"
+   ],
+   "mood": "thinking",
+   "tap": "Decision for Example Trading Corp.",
+   "box": [
+    0.345,
+    0.8056,
+    0.1121,
+    0.0293
+   ]
+  },
+  {
+   "text": "Keep it as is",
+   "at": 12.25,
+   "on": "pc",
+   "x": 0.429,
+   "y": 0.8969,
+   "show": [
+    "pc"
+   ],
+   "mood": "thinking",
+   "tap": "Keep as is",
+   "box": [
+    0.3487,
+    0.8795,
+    0.1605,
+    0.0347
+   ]
+  },
+  {
+   "text": "Maria's name has to go",
+   "at": 15.117,
+   "on": "pc",
+   "x": 0.4013,
+   "y": 0.4745,
+   "show": [
+    "pc"
+   ],
+   "mood": "thinking",
+   "tap": "Decision for Maria Santos",
+   "box": [
+    0.345,
+    0.4593,
+    0.1125,
+    0.0299
+   ]
+  },
+  {
+   "text": "Swap it for a token",
+   "at": 16.55,
+   "on": "pc",
+   "x": 0.429,
+   "y": 0.5136,
+   "show": [
+    "pc"
+   ],
+   "mood": "thinking",
+   "tap": "Replace with token",
+   "box": [
+    0.3487,
+    0.4962,
+    0.1605,
+    0.0347
+   ]
+  },
+  {
+   "text": "It can miss things, like a project name\nAdd that yourself",
+   "at": 19.95,
+   "on": "pc",
+   "x": 0.9004,
+   "y": 0.2193,
+   "show": [
+    "pc"
+   ],
+   "mood": "oops",
+   "tap": "Add mapping",
+   "box": [
+    0.8409,
+    0.2003,
+    0.1185,
+    0.0369
+   ]
+  },
+  {
+   "text": "Type it in",
+   "at": 21.783,
+   "on": "pc",
+   "x": 0.5,
+   "y": 0.4408,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Sensitive value or phrase",
+   "box": [
+    0.3367,
+    0.4224,
+    0.3266,
+    0.0353
+   ]
+  },
+  {
+   "text": "Project Lantern is now on the list",
+   "at": 26.75,
+   "on": "pc",
+   "x": 0.6102,
+   "y": 0.5825,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Add mapping",
+   "box": [
+    0.5567,
+    0.5635,
+    0.107,
+    0.0375
+   ]
+  },
+  {
+   "text": "5 left to review",
+   "at": 29.983,
+   "on": "pc",
+   "x": 0.6033,
+   "y": 0.2704,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "5 Review",
+   "box": [
+    0.5646,
+    0.253,
+    0.0775,
+    0.0347
+   ]
+  },
+  {
+   "text": "These should all go",
+   "at": 32.45,
+   "on": "pc",
+   "x": 0.5378,
+   "y": 0.3246,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Replace filtered",
+   "box": [
+    0.4834,
+    0.3089,
+    0.1098,
+    0.0326
+   ]
+  },
+  {
+   "text": "Nothing left to review\nMake the copy",
+   "at": 36.083,
+   "on": "pc",
+   "x": 0.8773,
+   "y": 0.9142,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Export desensitized copy",
+   "box": [
+    0.7911,
+    0.8952,
+    0.1725,
+    0.038
+   ]
+  },
+  {
+   "text": "It checks the copy one last time, then it's ready\nStill read it before you share it",
+   "at": 41.75,
+   "on": "pc",
+   "x": 0.5,
+   "y": 0.4995,
+   "show": [
+    "pc"
+   ],
+   "mood": "cheer"
+  }
+ ]
+}

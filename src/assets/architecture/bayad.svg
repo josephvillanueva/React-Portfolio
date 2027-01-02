@@ -1,49 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 668" width="1240" height="668" role="img" aria-labelledby="t"><title id="t">Bayad architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 732" width="1390" height="732" role="img" aria-labelledby="t"><title id="t">Bayad architecture</title><style>svg{--bg:#1f1f38;--zone:#262650;--zoneStroke:#3a3a78;--zoneLabel:#4db5ff;--node:#2c2c6c;--nodeStroke:#45458f;--title:#ffffff;--text:#c3c3e0;--edge:#9a9ad0;--edgeText:#e6e6f5;--accent:#4db5ff;--pill:#1f1f38;}
 text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .bg{fill:var(--bg)}
-.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1;stroke-dasharray:5 4}
-.zlabel{fill:var(--zoneLabel);font-size:12px;font-weight:700;letter-spacing:.08em}
-.zsub{fill:var(--text);font-size:12px}
+.zone{fill:var(--zone);stroke:var(--zoneStroke);stroke-width:1}
+.zlabel{fill:var(--zoneLabel);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.zsub{fill:var(--text);font-size:13px}
 .node{fill:var(--node);stroke:var(--nodeStroke);stroke-width:1.2}
 .node.key{stroke:var(--accent);stroke-width:2}
-.ntitle{fill:var(--title);font-size:14px;font-weight:600}
-.ntext{fill:var(--text);font-size:12px}
-.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.ntitle{fill:var(--title);font-size:15.5px;font-weight:600}
+.ntext{fill:var(--text);font-size:13.5px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.6}
 .head{fill:var(--edge)}
 .pill{fill:var(--pill);stroke:var(--zoneStroke);stroke-width:1}
-.elabel{fill:var(--edgeText);font-size:11.5px}
-.legend{fill:var(--text);font-size:12px}
+.elabel{fill:var(--edgeText);font-size:12.5px}
+.legend{fill:var(--text);font-size:13px}
 </style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="bg" width="1240" height="668" rx="14"/>
-<rect class="zone" x="16" y="16" width="914" height="174" rx="12"/><text class="zlabel" x="36" y="46">PHONE</text><text class="zsub" x="36" y="66">An installable web app (PWA). Signed in with Google.</text>
-<rect class="zone" x="950" y="16" width="274" height="174" rx="12"/><text class="zlabel" x="970" y="46">GOOGLE CALENDAR</text><text class="zsub" x="970" y="66">Direct sync, or a private feed.</text>
-<rect class="zone" x="16" y="226" width="1208" height="150" rx="12"/><text class="zlabel" x="36" y="256">VERCEL</text><text class="zsub" x="36" y="276">Next.js 16 App Router.</text>
-<rect class="zone" x="16" y="412" width="1208" height="212" rx="12"/><text class="zlabel" x="36" y="442">SUPABASE</text><text class="zsub" x="36" y="462">Postgres with row-level security. Splits, balances and settle ups go through database functions.</text>
-<path class="edge" d="M148,170 L148,290" marker-end="url(#arrow)"/>
-<path class="edge" d="M213,364 L213,490" marker-end="url(#arrow)"/>
-<path class="edge" d="M378,527 L404,527" marker-end="url(#arrow)"/>
-<path class="edge" d="M494,490 L494,208 Q494,198 484,198 L378,198 Q368,198 368,188 L368,170" marker-end="url(#arrow)"/>
-<path class="edge" d="M735,490 L735,364" marker-end="url(#arrow)"/>
-<path class="edge" d="M810,290 L810,170" marker-end="url(#arrow)"/>
-<path class="edge" d="M1054,170 L1054,290" marker-end="url(#arrow)"/>
-<rect class="node" x="48" y="96" width="200" height="74" rx="10"/><text class="ntitle" x="64" y="123">Groups and spends</text><text class="ntext" x="64" y="144">Items, service charge, discount</text><text class="ntext" x="64" y="161">Split equal, some, custom</text>
-<rect class="node" x="268" y="96" width="200" height="74" rx="10"/><text class="ntitle" x="284" y="123">Settle up</text><text class="ntext" x="284" y="144">Pay by GCash, Maya, bank</text><text class="ntext" x="284" y="161">Proof, cash change, approvals</text>
-<rect class="node" x="488" y="96" width="200" height="74" rx="10"/><text class="ntitle" x="504" y="123">Plans and spending</text><text class="ntext" x="504" y="144">Plans, installments, accounts</text><text class="ntext" x="504" y="161">Cards and recurring interest</text>
-<rect class="node" x="708" y="96" width="202" height="74" rx="10"/><text class="ntitle" x="724" y="123">Service worker</text><text class="ntext" x="724" y="144">Installable app shell</text><text class="ntext" x="724" y="161">Bayad mo na! push alerts</text>
-<rect class="node" x="970" y="96" width="234" height="74" rx="10"/><text class="ntitle" x="986" y="123">Google Calendar</text><text class="ntext" x="986" y="144">A Bayad calendar kept up to</text><text class="ntext" x="986" y="161">date with dues and payments</text>
-<rect class="node key" x="48" y="290" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="317">Server components and actions</text><text class="ntext" x="64" y="338">Check the session, call database</text><text class="ntext" x="64" y="355">functions, save uploads to Storage</text>
-<rect class="node" x="560" y="290" width="300" height="74" rx="10"/><text class="ntitle" x="576" y="317">Cron endpoint</text><text class="ntext" x="576" y="338">/api/cron, guarded by a secret</text><text class="ntext" x="576" y="355">Reminders, interest, calendar sync</text>
-<rect class="node" x="904" y="290" width="300" height="74" rx="10"/><text class="ntitle" x="920" y="317">Calendar feed</text><text class="ntext" x="920" y="338">/api/calendar, private token link</text><text class="ntext" x="920" y="355">Payment plans as calendar events</text>
-<rect class="node key" x="48" y="490" width="330" height="74" rx="10"/><text class="ntitle" x="64" y="517">Database functions</text><text class="ntext" x="64" y="538">Splits, balances, settle ups</text><text class="ntext" x="64" y="555">Edits with approval, interest</text>
-<rect class="node" x="404" y="490" width="180" height="74" rx="10"/><text class="ntitle" x="420" y="517">Realtime</text><text class="ntext" x="420" y="538">Spends and payments</text><text class="ntext" x="420" y="555">refresh open screens</text>
-<rect class="node" x="610" y="490" width="250" height="74" rx="10"/><text class="ntitle" x="626" y="517">pg_cron and pg_net</text><text class="ntext" x="626" y="538">Runs reminders on a schedule</text><text class="ntext" x="626" y="555">Calls the cron endpoint</text>
-<rect class="node" x="904" y="490" width="300" height="74" rx="10"/><text class="ntitle" x="920" y="517">Auth and Storage</text><text class="ntext" x="920" y="538">Google sign-in</text><text class="ntext" x="920" y="555">Payment proofs, QR codes, receipts</text>
-<rect class="pill" x="118" y="220" width="60" height="20" rx="5"/><text class="elabel" x="148" y="234" text-anchor="middle">actions</text>
-<rect class="pill" x="183" y="417" width="60" height="20" rx="5"/><text class="elabel" x="213" y="431" text-anchor="middle">RPC</text>
-<rect class="pill" x="394" y="188" width="76" height="20" rx="5"/><text class="elabel" x="432" y="202" text-anchor="middle">live updates</text>
-<rect class="pill" x="695" y="417" width="80" height="20" rx="5"/><text class="elabel" x="735" y="431" text-anchor="middle">on schedule</text>
-<rect class="pill" x="775" y="220" width="70" height="20" rx="5"/><text class="elabel" x="810" y="234" text-anchor="middle">web push</text>
-<rect class="pill" x="1014" y="220" width="80" height="20" rx="5"/><text class="elabel" x="1054" y="234" text-anchor="middle">subscribes</text>
-<path class="edge" d="M36,642 L70,642" marker-end="url(#arrow)"/><text class="legend" x="80" y="646">Call, update or push (responses return the same way)</text>
-<rect class="node key" x="440" y="634" width="22" height="16" rx="4"/><text class="legend" x="470" y="646">Core logic</text>
-</svg>
+<rect class="bg" width="1390" height="732" rx="14"/>
+<rect class="zone" x="20" y="20" width="1350" height="127" rx="14"/>
+<text class="zlabel" x="42" y="66">PHONE</text>
+<text class="zsub" x="42" y="89">An installable web app (PWA).</text>
+<text class="zsub" x="42" y="107">Signed in with Google.</text>
+<rect class="zone" x="20" y="193" width="1350" height="127" rx="14"/>
+<text class="zlabel" x="42" y="248">VERCEL</text>
+<text class="zsub" x="42" y="271">Next.js 16 App Router.</text>
+<rect class="zone" x="20" y="366" width="1350" height="135" rx="14"/>
+<text class="zlabel" x="42" y="398">SUPABASE</text>
+<text class="zsub" x="42" y="421">Postgres with row-level</text>
+<text class="zsub" x="42" y="439">security. Splits, balances and</text>
+<text class="zsub" x="42" y="457">settle ups go through</text>
+<text class="zsub" x="42" y="475">database functions.</text>
+<rect class="zone" x="20" y="547" width="1350" height="127" rx="14"/>
+<text class="zlabel" x="42" y="602">GOOGLE CALENDAR</text>
+<text class="zsub" x="42" y="625">Direct sync, or a private feed.</text>
+<path class="edge" d="M42,704 L76,704" marker-end="url(#arrow)"/>
+<text class="legend" x="86" y="708.5">Call, update or push (responses return the same way)</text>
+<rect class="node key" x="422" y="696" width="24" height="16" rx="5"/>
+<text class="legend" x="456" y="708.5">Core logic</text>
+<path class="edge" d="M365.25,127 L365.25,213" marker-end="url(#arrow)"/>
+<path class="edge" d="M365.25,300 L365.25,390" marker-end="url(#arrow)"/>
+<path class="edge" d="M494.5,433.5 L520.5,433.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M649.75,390 L649.75,127" marker-end="url(#arrow)"/>
+<path class="edge" d="M1218.75,390 L1218.75,300" marker-end="url(#arrow)"/>
+<path class="edge" d="M1218.75,213 L1218.75,127" marker-end="url(#arrow)"/>
+<path class="edge" d="M934.25,567 L934.25,534 Q934.25,524 944.25,524 L1066.5,524 Q1076.5,524 1076.5,514 L1076.5,353 Q1076.5,343 1066.5,343 L944.25,343 Q934.25,343 934.25,333 L934.25,300" marker-end="url(#arrow)"/>
+<rect class="node" x="236" y="40" width="258.5" height="87" rx="11"/><text class="ntitle" x="251" y="68.5">Groups and spends</text><text class="ntext" x="251" y="89.5">Items, service charge, discount</text><text class="ntext" x="251" y="108.5">Split equal, some, custom</text>
+<rect class="node" x="520.5" y="40" width="258.5" height="87" rx="11"/><text class="ntitle" x="535.5" y="68.5">Settle up</text><text class="ntext" x="535.5" y="89.5">Pay by GCash, Maya, bank</text><text class="ntext" x="535.5" y="108.5">Proof, cash change, approvals</text>
+<rect class="node" x="805" y="40" width="258.5" height="87" rx="11"/><text class="ntitle" x="820" y="68.5">Plans and spending</text><text class="ntext" x="820" y="89.5">Plans, installments, accounts</text><text class="ntext" x="820" y="108.5">Cards and recurring interest</text>
+<rect class="node" x="1089.5" y="40" width="258.5" height="87" rx="11"/><text class="ntitle" x="1104.5" y="68.5">Service worker</text><text class="ntext" x="1104.5" y="89.5">Installable app shell</text><text class="ntext" x="1104.5" y="108.5">Bayad mo na! push alerts</text>
+<rect class="node key" x="236" y="213" width="258.5" height="87" rx="11"/><text class="ntitle" x="251" y="241.5">Server components and actions</text><text class="ntext" x="251" y="262.5">Check the session, call database</text><text class="ntext" x="251" y="281.5">functions, save uploads to Storage</text>
+<rect class="node" x="805" y="213" width="258.5" height="87" rx="11"/><text class="ntitle" x="820" y="241.5">Calendar feed</text><text class="ntext" x="820" y="262.5">/api/calendar, private token link</text><text class="ntext" x="820" y="281.5">Payment plans as calendar events</text>
+<rect class="node" x="1089.5" y="213" width="258.5" height="87" rx="11"/><text class="ntitle" x="1104.5" y="241.5">Cron endpoint</text><text class="ntext" x="1104.5" y="262.5">/api/cron, guarded by a secret</text><text class="ntext" x="1104.5" y="281.5">Reminders, interest, calendar sync</text>
+<rect class="node key" x="236" y="390" width="258.5" height="87" rx="11"/><text class="ntitle" x="251" y="418.5">Database functions</text><text class="ntext" x="251" y="439.5">Splits, balances, settle ups</text><text class="ntext" x="251" y="458.5">Edits with approval, interest</text>
+<rect class="node" x="520.5" y="390" width="258.5" height="87" rx="11"/><text class="ntitle" x="535.5" y="418.5">Realtime</text><text class="ntext" x="535.5" y="439.5">Spends and payments</text><text class="ntext" x="535.5" y="458.5">refresh open screens</text>
+<rect class="node" x="805" y="390" width="258.5" height="87" rx="11"/><text class="ntitle" x="820" y="418.5">Auth and Storage</text><text class="ntext" x="820" y="439.5">Google sign-in</text><text class="ntext" x="820" y="458.5">Payment proofs, QR codes, receipts</text>
+<rect class="node" x="1089.5" y="390" width="258.5" height="87" rx="11"/><text class="ntitle" x="1104.5" y="418.5">pg_cron and pg_net</text><text class="ntext" x="1104.5" y="439.5">Runs reminders on a schedule</text><text class="ntext" x="1104.5" y="458.5">Calls the cron endpoint</text>
+<rect class="node" x="805" y="567" width="258.5" height="87" rx="11"/><text class="ntitle" x="820" y="595.5">Google Calendar</text><text class="ntext" x="820" y="616.5">A Bayad calendar kept up to</text><text class="ntext" x="820" y="635.5">date with dues and payments</text>
+<rect class="pill" x="335.688" y="158" width="59.1" height="24" rx="7"/><text class="elabel" x="365.25" y="174.5" text-anchor="middle">actions</text>
+<rect class="pill" x="344.125" y="331" width="42.2" height="24" rx="7"/><text class="elabel" x="365.25" y="347.5" text-anchor="middle">RPC</text>
+<rect class="pill" x="606.689" y="158" width="86.1" height="24" rx="7"/><text class="elabel" x="649.75" y="174.5" text-anchor="middle">live updates</text>
+<rect class="pill" x="1175.5" y="331" width="86.5" height="24" rx="7"/><text class="elabel" x="1218.75" y="347.5" text-anchor="middle">on schedule</text>
+<rect class="pill" x="1182.19" y="158" width="73.1" height="24" rx="7"/><text class="elabel" x="1218.75" y="174.5" text-anchor="middle">web push</text>
+<rect class="pill" x="966.75" y="512" width="77.2" height="24" rx="7"/><text class="elabel" x="1005.38" y="528.5" text-anchor="middle">subscribes</text></svg>

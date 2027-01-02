@@ -1,0 +1,132 @@
+{
+ "devices": {
+  "pc": {
+   "label": "Your computer",
+   "w": 560,
+   "h": 700,
+   "kind": "tablet"
+  },
+  "phone": {
+   "label": "Your phone",
+   "w": 390,
+   "h": 700,
+   "kind": "phone"
+  }
+ },
+ "steps": [
+  {
+   "text": "You want these in size 9 but they're sold out\nRight-click that part and pick Track this",
+   "at": 0.25,
+   "on": "pc",
+   "x": 0.1768,
+   "y": 0.7329,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Sold out",
+   "box": [
+    0.0429,
+    0.6914,
+    0.2696,
+    0.0829
+   ]
+  },
+  {
+   "text": "Bantay opens with that part already picked\nGive it a name",
+   "at": 4.25,
+   "on": "pc",
+   "x": 0.5,
+   "y": 0.16,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Name",
+   "box": [
+    0.0304,
+    0.13,
+    0.9393,
+    0.06
+   ]
+  },
+  {
+   "text": "Now what should it do?",
+   "at": 6.283,
+   "on": "pc",
+   "x": 0.6223,
+   "y": 0.24,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "What happens",
+   "box": [
+    0.5188,
+    0.21,
+    0.2071,
+    0.06
+   ]
+  },
+  {
+   "text": "It goes to your phone\nYou can write the message yourself",
+   "at": 7.783,
+   "on": "pc",
+   "x": 0.5,
+   "y": 0.4529,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Message",
+   "box": [
+    0.0304,
+    0.4229,
+    0.9393,
+    0.06
+   ]
+  },
+  {
+   "text": "You see how it will look before you save",
+   "at": 10.917,
+   "on": "pc",
+   "x": 0.0852,
+   "y": 0.9486,
+   "show": [
+    "pc"
+   ],
+   "mood": "happy",
+   "tap": "Save",
+   "box": [
+    0.0304,
+    0.9214,
+    0.1089,
+    0.0543
+   ]
+  },
+  {
+   "text": "It checks every 5 minutes so you don't have to",
+   "at": 11.817,
+   "on": "pc",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "pc"
+   ],
+   "mood": "sleepy",
+   "action": "Wait for a restock"
+  },
+  {
+   "text": "It's back and your phone gets “Cloud Runner, Size 9: In stock”\nOpen it and you're on the page",
+   "at": 16.217,
+   "on": "pc",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "pc",
+    "phone"
+   ],
+   "mood": "cheer"
+  }
+ ]
+}

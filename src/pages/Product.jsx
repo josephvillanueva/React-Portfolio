@@ -3,11 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import Carousel from "../components/carousel/Carousel";
 import Mascot from "../components/mascot/Mascot";
 import { playEgg } from "../components/eggs/useEggs";
-import BayadDemo from "../components/bayad/BayadDemo";
-import SlotwiseDemo from "../components/slotwise/SlotwiseDemo";
+import RealDemo from "../components/demo/RealDemo";
 import TanawDemo from "../components/tanaw/TanawDemo";
 import TechList from "../components/site/TechList";
 import { usePage } from "../components/site/usePage";
+import { demos } from "../data/demos";
 import { findProduct, products } from "../data/products";
 import NotFound from "./NotFound";
 
@@ -27,7 +27,7 @@ function Dropdown({ title, children }) {
   );
 }
 
-const DEMOS = { bayad: BayadDemo, slotwise: SlotwiseDemo, tanaw: TanawDemo };
+const DEMOS = { tanaw: TanawDemo };
 // Tanaw's pictures show the same screen as its demo.
 const ONLY_DEMO = ["tanaw"];
 
@@ -41,7 +41,7 @@ function ProductPage({ product }) {
   const lastWord = firstWords.pop();
   const { architecture } = project;
   // A product with its own demo opens with it, and the pictures come after.
-  const Demo = DEMOS[product.slug];
+  const Demo = DEMOS[product.slug] ?? (demos[product.slug] && RealDemo);
 
   return (
     <article className="wrap page product" style={{ "--accent": product.accent }}>
@@ -67,7 +67,7 @@ function ProductPage({ product }) {
         )}
       </header>
 
-      {Demo && <Demo onPlay={() => playEgg(product.slug)} />}
+      {Demo && <Demo slug={product.slug} name={product.name} {...demos[product.slug]} onPlay={() => playEgg(product.slug)} />}
       {!ONLY_DEMO.includes(product.slug) && <Carousel slides={product.slides} name={product.name} eager={!Demo} />}
 
       {project.status && <p className="note">{project.status}</p>}

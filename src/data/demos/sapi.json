@@ -1,0 +1,95 @@
+{
+ "devices": {
+  "settings": {
+   "label": "Settings",
+   "w": 1140,
+   "h": 820,
+   "kind": "wide"
+  },
+  "card": {
+   "label": "While it runs",
+   "w": 952,
+   "h": 440,
+   "kind": "plain"
+  }
+ },
+ "steps": [
+  {
+   "text": "Say you download the same kind of file every month\nFirst step, point at the button",
+   "at": 0.25,
+   "on": "settings",
+   "x": 0.3772,
+   "y": 0.2195,
+   "show": [
+    "settings"
+   ],
+   "mood": "happy",
+   "action": "Add a click"
+  },
+  {
+   "text": "Then click it",
+   "at": 0.65,
+   "on": "settings",
+   "x": 0.3772,
+   "y": 0.2195,
+   "show": [
+    "settings"
+   ],
+   "mood": "happy",
+   "action": "Add a wait"
+  },
+  {
+   "text": "Then wait for the next one\nIt stops if Acme Desk isn't the window in front",
+   "at": 1.05,
+   "on": "settings",
+   "x": 0.3772,
+   "y": 0.8415,
+   "show": [
+    "settings"
+   ],
+   "mood": "happy",
+   "action": "Close settings"
+  },
+  {
+   "text": "Ready when you are",
+   "at": 1.45,
+   "on": "card",
+   "x": 0.8445,
+   "y": 0.5295,
+   "show": [
+    "card"
+   ],
+   "mood": "sleepy",
+   "tap": "Start",
+   "box": [
+    0.7479,
+    0.4386,
+    0.1933,
+    0.1818
+   ]
+  },
+  {
+   "text": "It's clicking for you now\nWant your mouse back? Just move it",
+   "at": 6.75,
+   "on": "card",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "card"
+   ],
+   "mood": "cheer",
+   "action": "Move the mouse"
+  },
+  {
+   "text": "It stopped and it tells you why",
+   "at": 7.55,
+   "on": "card",
+   "x": 0.5,
+   "y": 0.5,
+   "show": [
+    "card"
+   ],
+   "mood": "happy"
+  }
+ ]
+}

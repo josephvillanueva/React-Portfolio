@@ -9,12 +9,83 @@
 .demo_top h2 { font-size: clamp(1.6rem, 4.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
 .demo_top h2 span { color: var(--demo-hi); }
 .demo_top p { margin-top: var(--space-3); color: rgb(255 255 255 / 75%); }
-.demo + .note + .carousel, .demo + .carousel { margin-top: clamp(3rem, 7vw, 5rem); }
+.demo + .carousel { margin-top: clamp(3rem, 7vw, 5rem); }
 
-/* Each phone says whose it is. */
-.phone_wrap { display: flex; flex-direction: column; min-width: 0; }
-.phone_label { margin-bottom: 0.6rem; font-weight: 700; text-align: center; }
-.phone { display: flex; flex: 1; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 21rem; margin-inline: auto; padding: 1.25rem 1rem; border: 0.5rem solid #0b0d10; border-radius: 2.2rem; background: #fff; color: #17211d; font-size: var(--text-sm); line-height: 1.5; }
+/* Each product's colors, close to its own pictures. */
+.demo-bayad { --demo-bg: radial-gradient(120% 90% at 15% 0%, #067a56, #03402e 75%); --demo-hi: #86efc0; }
+.demo-slotwise { --demo-bg: radial-gradient(120% 90% at 15% 0%, #1f4f52, #0c2023 75%); --demo-hi: #f7cc4a; }
+.demo-kain { --demo-bg: radial-gradient(120% 90% at 15% 0%, #a93d06, #4a1a04 75%); --demo-hi: #ffc58f; }
+.demo-bantay { --demo-bg: radial-gradient(120% 90% at 15% 0%, #17614a, #0a2a20 75%); --demo-hi: #84e8bb; }
+.demo-sapi { --demo-bg: radial-gradient(120% 90% at 15% 0%, #2c2c5c, #15172b 75%); --demo-hi: #66ecce; }
+.demo-desensitizer { --demo-bg: radial-gradient(120% 90% at 15% 0%, #24439f, #0d1a47 75%); --demo-hi: #a9c4ff; }
+
+/* The real app: words on one side, the device or devices on the other. */
+.real { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.real_count { color: rgb(255 255 255 / 75%); font-size: var(--text-sm); font-weight: 600; }
+.real_say { min-height: 8.5rem; margin-top: 0.5rem; font-size: 1.3rem; font-weight: 600; line-height: 1.45; white-space: pre-line; text-wrap: pretty; }
+.real_buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; min-height: 3rem; margin-top: 1rem; }
+.real_go, .real_back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 99px; font-weight: 700; }
+.demo .real_go { background: var(--demo-hi); color: #101820; }
+.real_go:disabled { opacity: 0.55; }
+.real_back { background: rgb(255 255 255 / 12%); }
+.real_back:hover { background: rgb(255 255 255 / 20%); }
+.real_hint { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+.real_hint i { width: 1.1rem; height: 1.1rem; border: 3px solid #ff7a1a; border-radius: 0.35rem; }
+.real_bar { height: 0.3rem; margin-top: 1.5rem; border-radius: 99px; background: rgb(255 255 255 / 16%); }
+.real_bar i { display: block; height: 100%; border-radius: inherit; background: var(--demo-hi); transition: width 300ms ease; }
+.real_devices { display: flex; justify-content: center; align-items: flex-start; gap: clamp(1rem, 2.5vw, 2rem); min-width: 0; }
+.real_device { flex: 0 1 19.5rem; min-width: 0; animation: real-in 400ms ease; }
+.real_device[hidden] { display: none; }
+.real_device.is-tablet { flex-basis: 27rem; }
+.real_device.is-wide, .real_device.is-plain { flex-basis: 100%; }
+.real_device > p { margin-bottom: 0.6rem; font-weight: 700; text-align: center; }
+/* clip, not hidden: a hidden box can still be scrolled when its button gets focus. */
+.real_frame { container-type: inline-size; overflow: clip; min-height: 0; border: 0.45rem solid #0b0d10; border-radius: 2rem; background: #0b0d10; aspect-ratio: var(--ratio); box-sizing: content-box; }
+.real_device:not(.is-plain) .real_frame { width: calc(100% - 0.9rem); }
+.is-tablet .real_frame, .is-wide .real_frame { border-radius: 1.1rem; }
+.is-plain .real_frame { border: 0; background: none; }
+.real_screen { position: relative; }
+.real_screen video { display: block; width: 100%; height: auto; }
+/* Sits exactly on the real button, with a little extra room for fingers. */
+.real_tap { position: absolute; border-radius: 0.8rem; background: none; box-shadow: 0 0 0 3px #ff7a1a, 0 0 0 5px rgb(255 255 255 / 90%), 0 0 1.4rem 0.35rem rgb(255 122 26 / 65%); }
+.real_tap::before { content: ""; position: absolute; inset: -0.5rem; }
+.real_tap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: real-pulse 1.6s ease-out infinite; }
+.real_tap:hover { background: rgb(255 122 26 / 14%); }
+.real_tap:focus-visible { outline: 3px solid #1c2330; outline-offset: 6px; }
+.real_tap.is-missed { animation: real-miss 450ms ease; }
+@keyframes real-pulse { from { box-shadow: 0 0 0 3px rgb(255 122 26 / 80%); } to { box-shadow: 0 0 0 1.1rem rgb(255 122 26 / 0%); } }
+@keyframes real-miss { 40% { transform: scale(1.12); } }
+@keyframes real-in { from { opacity: 0; transform: translateY(12px); } }
+/* A whole desktop window needs the full width. */
+.real:has(.is-wide:not([hidden]), .is-plain:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+.real:has(.is-wide:not([hidden]), .is-plain:not([hidden])) .real_say { min-height: 4rem; }
+.is-plain .real_frame { max-width: 46rem; margin-inline: auto; }
+@media (max-width: 900px) { .real { grid-template-columns: minmax(0, 1fr); } .real_say { min-height: 5.7rem; } }
+@media (max-width: 600px) {
+  /* The words stay in view while the phone below is tapped. */
+  .real { gap: 1rem; }
+  .real_text { position: sticky; top: 4.25rem; z-index: 3; margin-inline: -0.5rem; padding: 0.75rem 0.85rem; border-radius: 1rem; background: #0d131f; box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 30%); }
+  .real_count { display: none; }
+  .real_say, .real:has(.is-wide:not([hidden]), .is-plain:not([hidden])) .real_say { margin: 0; font-size: 1.05rem; line-height: 1.4; min-height: 4.4rem; }
+  .real_buttons { flex-wrap: nowrap; justify-content: space-between; margin-top: 0.4rem; }
+  .real_back { width: 2.75rem; flex: none; justify-content: center; padding: 0; }
+  .real_back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .real_go { white-space: nowrap; }
+  .real_bar { margin-top: 0.6rem; }
+  .real_device { scroll-margin-top: 15.5rem; }
+  .real_devices { flex-direction: column; align-items: center; }
+  .real_device { flex: none; width: min(100%, 19.5rem); }
+  .real_device.is-tablet, .real_device.is-wide, .real_device.is-plain { width: 100%; }
+  .real_device.is-main { order: -1; }
+  .is-wide .real_frame { --zoom: 2.3; --tall: 105cqw; aspect-ratio: 1 / 1.05; }
+  .is-wide .real_screen {
+    --full: calc(var(--zoom) * 100cqw / var(--ratio));
+    --tall: 105cqw;
+    width: calc(var(--zoom) * 100%);
+    transform: translate(clamp(100cqw - var(--zoom) * 100cqw, 50cqw - var(--x, 0.5) * var(--zoom) * 100cqw, 0px), clamp(var(--tall) - var(--full), var(--tall) / 2 - var(--y, 0.5) * var(--full), 0px));
+    transition: transform 500ms ease;
+  }
+}
 
 @media (max-width: 720px) { .demo_mascot { --mascot: 6rem; } }
 @media (prefers-reduced-motion: reduce) { .demo *, .demo *::before { transition: none !important; animation: none !important; } }
