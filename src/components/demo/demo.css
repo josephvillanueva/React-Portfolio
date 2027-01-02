@@ -24,6 +24,9 @@
 .demo-tanaw { --demo-bg: radial-gradient(120% 90% at 15% 0%, #1d4a35, #0c1f16 75%); --demo-hi: #86efac; }
 .demo-sapi { --demo-bg: radial-gradient(120% 90% at 15% 0%, #2c2c5c, #15172b 75%); --demo-hi: #66ecce; }
 .demo-desensitizer { --demo-bg: radial-gradient(120% 90% at 15% 0%, #24439f, #0d1a47 75%); --demo-hi: #a9c4ff; }
+.demo-galaw { --demo-bg: radial-gradient(120% 90% at 15% 0%, #04605b, #022a28 75%); --demo-hi: #9be86f; }
+.demo-inkwell { --demo-bg: radial-gradient(120% 90% at 15% 0%, #3a3431, #161311 75%); --demo-hi: #ff8d78; }
+.demo-roomledger { --demo-bg: radial-gradient(120% 90% at 15% 0%, #1e5a70, #0f2833 75%); --demo-hi: #f2bb66; }
 
 /* The real app: words on one side, the device or devices on the other. */
 .real { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3rem); }
@@ -97,5 +100,6 @@
   }
 }
 
-@media (max-width: 720px) { .demo_mascot { --mascot: 6rem; } }
+@media (max-width: 720px) { .demo_mascot { --mascot: 4.9rem; } }
 @media (prefers-reduced-motion: reduce) { .demo *, .demo *::before { transition: none !important; animation: none !important; } }
+@media (max-width: 400px) { .demo_mascot { --mascot: 4.2rem; right: 0.6rem; } .product_head.has-demo { padding-right: 4.5rem; } .product_head.has-demo .actions { margin-right: -4.5rem; } .product_head.has-demo .btn { padding-inline: 0.95rem; } }
